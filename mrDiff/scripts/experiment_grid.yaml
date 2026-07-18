@@ -1,0 +1,111 @@
+# mr-Diff paper-protocol grid search configuration
+
+L_candidates: [96, 192, 336, 720, 1440]
+
+# Phase 1 default; Phase 2 searches all S_candidates
+default_smoothed_factors: [5, 25, 51]
+
+S_candidates:
+  - [5]
+  - [25]
+  - [5, 25]
+  - [25, 51]
+  - [51, 201]
+  - [5, 25, 51]
+  - [25, 51, 201]
+  - [5, 25, 51, 201]
+
+# Execution order: short pred_len first
+datasets:
+  - name: Exchange
+    dataset: autoformer_exchange
+    dataset_m: autoformer_exchange
+    pred_len: 14
+    batch_size: 64
+    batch_size_m: 64
+
+  - name: ETTh1
+    dataset: ETTh1
+    dataset_m: ETTh1
+    pred_len: 168
+    batch_size: 64
+    batch_size_m: 64
+
+  - name: ETTm1
+    dataset: ETTm1
+    dataset_m: ETTm1
+    pred_len: 192
+    batch_size: 64
+    batch_size_m: 64
+
+  - name: Electricity
+    dataset: autoformer_ECL
+    dataset_m: autoformer_ECL
+    pred_len: 168
+    batch_size: 64
+    batch_size_m: 8
+
+  - name: Traffic
+    dataset: autoformer_traffic
+    dataset_m: autoformer_traffic
+    pred_len: 168
+    batch_size: 64
+    batch_size_m: 8
+
+  - name: Wind
+    dataset: autoformer_wind
+    dataset_m: autoformer_wind
+    pred_len: 192
+    batch_size: 64
+    batch_size_m: 64
+
+  - name: Weather
+    dataset: autoformer_weather
+    dataset_m: autoformer_weather
+    pred_len: 672
+    batch_size: 64
+    batch_size_m: 32
+
+  - name: Caiso
+    dataset: caiso
+    dataset_m: caiso_m
+    pred_len: 720
+    batch_size: 32
+    batch_size_m: 32
+
+  - name: NorPool
+    dataset: production
+    dataset_m: production_m
+    pred_len: 720
+    batch_size: 32
+    batch_size_m: 32
+
+paper_targets:
+  univariate:
+    NorPool: 0.609
+    Caiso: 0.212
+    Traffic: 0.197
+    Electricity: 0.332
+    Weather: 0.032
+    Exchange: 0.094
+    ETTh1: 0.196
+    ETTm1: 0.149
+    Wind: 1.168
+  multivariate:
+    NorPool: 0.604
+    Caiso: 0.219
+    Traffic: 0.320
+    Electricity: 0.252
+    Weather: 0.324
+    Exchange: 0.082
+    ETTh1: 0.422
+    ETTm1: 0.373
+    Wind: 0.675
+
+training:
+  train_epochs: 200
+  learning_rate: 0.001
+  patience: 10
+  gpu: 0
+  min_batch_size: 4
+  workers: 3  # parallel jobs on one GPU; reduce to 2 if OOM
