@@ -6,6 +6,8 @@ import numpy as np
 
 from models_diffusion.DDPM_CNNNet import *
 from models_diffusion.DDPM_diffusion_worker import *
+from models_diffusion.spectral_decomposer import AdaptiveSpectralDecomposer
+from models_diffusion.spectral_guidance import SpectralGuidanceEncoder
 
 from layers.RevIN import *
 
@@ -157,10 +159,17 @@ class Model(nn.Module):
         self.smoothed_factors = args.smoothed_factors 
         self.linear_history_len = args.seq_len # args.linear_history_lens
         
-        self.num_bridges = len(args.smoothed_factors) + 1
+        self.use_asr = getattr(args, "use_asr", False)
+        self.num_stages = int(getattr(args, "num_stages", 1))
+        self.num_bridges = self.num_stages if self.use_asr else len(args.smoothed_factors) + 1
         
         self.base_models = nn.ModuleList([BaseMapping(args, seq_len=self.linear_history_len, pred_len=self.pred_len) for i in range(self.num_bridges)])
         self.decompsitions = nn.ModuleList([series_decomp(i) for i in self.smoothed_factors])
+        if self.use_asr:
+            self.spectral_decomposer = AdaptiveSpectralDecomposer(self.num_stages)
+            self.spectral_guidance = SpectralGuidanceEncoder(
+                self.seq_len, self.pred_len, self.num_vars, self.num_stages
+            )
         
         if args.u_net_type == "v0":
             self.u_nets = nn.ModuleList([My_DiffusionUnet_v0(args, self.num_vars, self.seq_len, self.pred_len, net_id=i) for i in range(self.num_bridges)])
@@ -249,6 +258,11 @@ class Model(nn.Module):
                 return linear_guess
 
     def train_forward(self, x_enc, x_mark_enc, x_dec, x_mark_dec, return_mean=True, meta_weights=None, train_val=False):
+        if self.use_asr:
+            return self.asr_train_forward(
+                x_enc, x_mark_enc, x_dec, x_mark_dec,
+                return_mean=return_mean, meta_weights=meta_weights
+            )
       
         
         if self.args.use_window_normalization:
@@ -344,6 +358,8 @@ class Model(nn.Module):
         return total_loss
 
     def test_forward(self, x_enc, x_mark_enc, x_dec, x_mark_dec):
+        if self.use_asr:
+            return self.asr_test_forward(x_enc, x_mark_enc, x_dec, x_mark_dec)
 
         if self.args.use_window_normalization:
             x_enc_i = self.rev(x_enc, 'norm')
@@ -468,6 +484,95 @@ class Model(nn.Module):
         outputs = outputs[:, -self.args.pred_len:, f_dim:]
 
         return outputs
+
+    def asr_train_forward(self, x_enc, x_mark_enc, x_dec, x_mark_dec, return_mean=True, meta_weights=None):
+        if self.args.use_window_normalization:
+            x_enc_i = self.rev(x_enc, 'norm')
+            x_dec_i = self.rev(x_dec[:, -self.pred_len:, :], 'test_norm')
+        else:
+            x_enc_i = x_enc
+            x_dec_i = x_dec
+
+        x_past = x_enc_i
+        x_future = x_dec_i[:, -self.pred_len:, :]
+
+        target_components = self.spectral_decomposer(x_future, self.num_stages)
+        history_components = self.spectral_decomposer(x_past, self.num_stages)
+
+        prev_sum = torch.zeros_like(x_future).permute(0, 2, 1)
+        losses = []
+        for stage_id in range(self.num_stages):
+            target_i = target_components[stage_id].permute(0, 2, 1)
+            guidance_i = self.spectral_guidance(history_components, stage_id)
+            cond = torch.cat([x_past.permute(0, 2, 1), prev_sum.detach() + guidance_i], dim=-1)
+            mask = torch.ones((target_i.size(0), self.num_vars, self.pred_len), device=self.device)
+            loss_i = self.diffusion_workers[stage_id].train_forward(
+                target_i, prev_sum, mask=mask, condition=cond, ar_init=None,
+                return_mean=return_mean
+            )
+            losses.append(loss_i)
+            prev_sum = prev_sum + target_i.detach()
+
+        if return_mean:
+            return torch.stack(losses).sum()
+        if meta_weights is not None:
+            losses = torch.stack(losses).reshape(-1)
+            return sum(w * losses[i] for i, w in enumerate(meta_weights))
+        return torch.stack(losses).reshape(-1)
+
+    @torch.no_grad()
+    def asr_test_forward(self, x_enc, x_mark_enc, x_dec, x_mark_dec):
+        if self.args.use_window_normalization:
+            x_enc_i = self.rev(x_enc, 'norm')
+        else:
+            x_enc_i = x_enc
+
+        x_past = x_enc_i
+        history_components = self.spectral_decomposer(x_past, self.num_stages)
+
+        B, nF, nL = np.shape(x_past)[0], self.num_vars, self.pred_len
+        if self.args.features in ['MS']:
+            nF = 1
+        shape = [nF, nL]
+
+        all_outs = []
+        for _ in range(self.args.sample_times):
+            prev_sum = torch.zeros((B, nF, nL), device=self.device)
+            for stage_id in range(self.num_stages):
+                guidance_i = self.spectral_guidance(history_components, stage_id)
+                if guidance_i.size(1) != nF:
+                    guidance_i = guidance_i[:, -nF:, :]
+                cond = torch.cat([x_past.permute(0, 2, 1)[:, -nF:, :], prev_sum + guidance_i], dim=-1)
+                mask = torch.ones((B, nF, nL), device=self.device)
+
+                if self.args.type_sampler == "none":
+                    x1 = torch.randn((B, nF, nL), device=self.device)
+                    stage_out = self.diffusion_workers[stage_id].ddpm_sampling(
+                        x1, mask=mask, cond=cond, ar_init=None
+                    )
+                else:
+                    start_code = torch.randn((B, nF, nL), device=self.device)
+                    S = 50 if self.args.dataset == 'lorenz' else 20
+                    stage_out, _ = self.samplers[stage_id].sample(
+                        S=S,
+                        conditioning=cond,
+                        batch_size=B,
+                        shape=shape,
+                        verbose=False,
+                        unconditional_guidance_scale=1.0,
+                        unconditional_conditioning=None,
+                        eta=0.,
+                        x_T=start_code,
+                    )
+                prev_sum = prev_sum + stage_out
+
+            outs_i = prev_sum.permute(0, 2, 1).to(self.device)
+            outs_i = self.rev(outs_i, 'denorm') if self.args.use_window_normalization else outs_i
+            all_outs.append(outs_i)
+
+        outputs = torch.stack(all_outs, dim=0).mean(0)
+        f_dim = -1 if self.args.features == 'MS' else 0
+        return outputs[:, -self.args.pred_len:, f_dim:]
      
     
 

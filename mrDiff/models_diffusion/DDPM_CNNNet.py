@@ -228,7 +228,8 @@ class My_DiffusionUnet_v0(nn.Module):
 
         self.net_id = net_id
         self.smoothed_factors = args.smoothed_factors 
-        self.num_bridges = len(self.smoothed_factors) + 1
+        self.use_asr = getattr(args, "use_asr", False)
+        self.num_bridges = args.num_stages if self.use_asr else len(self.smoothed_factors) + 1
 
         self.dim_diff_step = args.ddpm_dim_diff_steps
         time_embed_dim = self.dim_diff_step
@@ -273,7 +274,12 @@ class My_DiffusionUnet_v0(nn.Module):
             self.cnn_cond_projections = InputConvNetwork(args, self.num_vars, self.pred_len, num_layers=args.cond_ddpm_num_layers, ddpm_channels_conv=args.cond_ddpm_channels_conv)
             self.cnn_linear = nn.Linear(self.seq_len, self.num_vars)
         
-        if self.net_id == self.num_bridges-1:
+        if self.use_asr:
+            if args.use_ar_init:
+                self.combine_conv = InputConvNetwork(args, self.dim_intermediate_enc+3*self.num_vars, self.num_vars, num_layers=args.ddpm_layers_II, ddpm_channels_conv=args.dec_channel_nums)
+            else:
+                self.combine_conv = InputConvNetwork(args, self.dim_intermediate_enc+2*self.num_vars, self.num_vars, num_layers=args.ddpm_layers_II, ddpm_channels_conv=args.dec_channel_nums)
+        elif self.net_id == self.num_bridges-1:
             if args.use_ar_init:
                 self.combine_conv = InputConvNetwork(args, self.dim_intermediate_enc+2*self.num_vars, self.num_vars, num_layers=args.ddpm_layers_II, ddpm_channels_conv=args.dec_channel_nums)
             else:
@@ -295,7 +301,9 @@ class My_DiffusionUnet_v0(nn.Module):
         if ar_init is None:
             ar_init = cond[:,:,-self.pred_len:]
 
-        if self.net_id == self.num_bridges-1:
+        if self.use_asr:
+            prev_scale_out = cond[:,:,self.seq_len:self.seq_len+self.pred_len]
+        elif self.net_id == self.num_bridges-1:
             prev_scale_out = None
         else:
             prev_scale_out = cond[:,:,self.seq_len:self.seq_len+self.pred_len]    
@@ -357,7 +365,12 @@ class My_DiffusionUnet_v0(nn.Module):
             pred_out = rand_for_mask * pred_out + (1-rand_for_mask) * future_gt[:,:,-self.pred_len:]
         
         # ar_init = None
-        if self.args.use_ar_init:
+        if self.use_asr:
+            if self.args.use_ar_init:
+                out = torch.cat([out, pred_out, ar_init, prev_scale_out], dim=1)
+            else:
+                out = torch.cat([out, pred_out, prev_scale_out], dim=1)
+        elif self.args.use_ar_init:
             if self.net_id == self.num_bridges-1:
                 out = torch.cat([out, pred_out, ar_init], dim=1)
             else:

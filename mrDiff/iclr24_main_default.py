@@ -8,6 +8,16 @@ import random
 import numpy as np
 
 
+def str2bool(v):
+    if isinstance(v, bool):
+        return v
+    if v.lower() in ('yes', 'true', 't', '1'):
+        return True
+    if v.lower() in ('no', 'false', 'f', '0'):
+        return False
+    raise argparse.ArgumentTypeError('Boolean value expected.')
+
+
 parser = argparse.ArgumentParser(description='Multivariate Time Series Forecasting')
 
 parser.add_argument('--random_seed', type=int, default=2023, help='random seed')
@@ -51,6 +61,9 @@ parser.add_argument('--training_mode', type=str, default='ONE')
 # =================================================
 # Diffusion models
 parser.add_argument('--smoothed_factors', default=[5, 25, 51], nargs='+', type=int)
+parser.add_argument('--use_asr', type=str2bool, default=False, help='enable Adaptive Spectral Refinement Diffusion')
+parser.add_argument('--num_stages', type=int, default=3, help='number of ASR spectral refinement stages')
+parser.add_argument('--lambda_freq', type=float, default=0.01, help='reserved for ASR frequency reconstruction loss; unused in first ASR version')
 # parser.add_argument('--linear_history_lens', default=[336], nargs='+', type=int)
 parser.add_argument('--interval', type=int, default=1000, help='number of diffusion steps')
 parser.add_argument('--ot-ode', default=True, help='use OT-ODE model')
@@ -254,6 +267,8 @@ if args.evaluate:
     
     d_name = args.data
     setting = '{}_{}_ft{}_sl{}_ll{}_pl{}_lr{}_bs{}_inv{}_itr{}'.format(args.model, d_name, args.features, args.seq_len, args.label_len, args.pred_len, args.learning_rate,args.batch_size, args.inverse, ii)
+    if args.use_asr:
+        setting += "_asrK{}".format(args.num_stages)
     if args.tag is not None:
         setting += "_{}".format(args.tag)
 
@@ -290,6 +305,8 @@ else:
 
             d_name = args.data
             setting = '{}_{}_ft{}_sl{}_ll{}_pl{}_lr{}_bs{}_inv{}_itr{}'.format(args.model,d_name, args.features, args.seq_len, args.label_len, args.pred_len, args.learning_rate,args.batch_size, args.inverse, ii)
+            if args.use_asr:
+                setting += "_asrK{}".format(args.num_stages)
             if args.tag is not None:
                 setting += "_{}".format(args.tag)
 
