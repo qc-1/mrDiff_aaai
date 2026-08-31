@@ -1,8 +1,8 @@
 # 数据集和压缩包
 # *.zip
 *.csv
-datasets/
-data/
+# datasets/
+# data/
 
 # 模型检查点
 checkpoints/
