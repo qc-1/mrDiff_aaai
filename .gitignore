@@ -3,6 +3,7 @@
 *.csv
 # datasets/
 # data/
+/checkpoints.tar.zst
 
 # 模型检查点
 checkpoints/
