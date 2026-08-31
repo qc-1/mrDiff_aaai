@@ -1,0 +1,419 @@
+=== mr-Diff grid search (parallel) ===
+Root: /root/autodl-tmp/mrDiff
+Workers: 3
+Pipeline: 1
+Started: Wed Jul 15 11:04:45 CST 2026
+Grid search root: /root/autodl-tmp/mrDiff
+Results CSV: /root/autodl-tmp/mrDiff/results/grid_search.csv
+Phase: all | workers: 3 | gpu: 0 | pipeline: True
+  [wait] ETTh1: L grid incomplete, skipping S jobs
+  [wait] ETTm1: L grid incomplete, skipping S jobs
+  [wait] Electricity: L grid incomplete, skipping S jobs
+  [wait] Traffic: L grid incomplete, skipping S jobs
+  [wait] Wind: L grid incomplete, skipping S jobs
+  [wait] Weather: L grid incomplete, skipping S jobs
+  [wait] Caiso: L grid incomplete, skipping S jobs
+  [wait] NorPool: L grid incomplete, skipping S jobs
+
+=== Running 48 jobs with 3 parallel workers (gpu=0) ===
+
+>>> START L/ETTh1 L=96 tag=grid_ETTh1_L96_S5_25_51_ftS_L
+
+>>> START L/ETTh1 L=192 tag=grid_ETTh1_L192_S5_25_51_ftS_L
+
+>>> START L/ETTh1 L=336 tag=grid_ETTh1_L336_S5_25_51_ftS_L
+  [run] grid_ETTh1_L192_S5_25_51_ftS_L bs=64 gpu=0
+  [run] grid_ETTh1_L96_S5_25_51_ftS_L bs=64 gpu=0
+  [run] grid_ETTh1_L336_S5_25_51_ftS_L bs=64 gpu=0
+<<< DONE  L/ETTh1 L=96 tag=grid_ETTh1_L96_S5_25_51_ftS_L status=success vali=0.119706 mae=0.22808697819709778
+
+>>> START L/ETTh1 L=720 tag=grid_ETTh1_L720_S5_25_51_ftS_L
+  [run] grid_ETTh1_L720_S5_25_51_ftS_L bs=64 gpu=0
+<<< DONE  L/ETTh1 L=192 tag=grid_ETTh1_L192_S5_25_51_ftS_L status=success vali=0.1124555 mae=0.23350372910499573
+
+>>> START L/ETTh1 L=1440 tag=grid_ETTh1_L1440_S5_25_51_ftS_L
+  [run] grid_ETTh1_L1440_S5_25_51_ftS_L bs=64 gpu=0
+<<< DONE  L/ETTh1 L=336 tag=grid_ETTh1_L336_S5_25_51_ftS_L status=success vali=0.1134389 mae=0.22512488067150116
+
+>>> START L/ETTm1 L=96 tag=grid_ETTm1_L96_S5_25_51_ftS_L
+  [run] grid_ETTm1_L96_S5_25_51_ftS_L bs=64 gpu=0
+<<< DONE  L/ETTh1 L=720 tag=grid_ETTh1_L720_S5_25_51_ftS_L status=success vali=0.1115608 mae=0.22957614064216614
+
+>>> START L/ETTm1 L=192 tag=grid_ETTm1_L192_S5_25_51_ftS_L
+  [run] grid_ETTm1_L192_S5_25_51_ftS_L bs=64 gpu=0
+<<< DONE  L/ETTh1 L=1440 tag=grid_ETTh1_L1440_S5_25_51_ftS_L status=success vali=0.1159586 mae=0.22740313410758972
+
+>>> START L/ETTm1 L=336 tag=grid_ETTm1_L336_S5_25_51_ftS_L
+  [run] grid_ETTm1_L336_S5_25_51_ftS_L bs=64 gpu=0
+<<< DONE  L/ETTm1 L=192 tag=grid_ETTm1_L192_S5_25_51_ftS_L status=success vali=0.0859744 mae=0.17138297855854034
+
+>>> START L/ETTm1 L=720 tag=grid_ETTm1_L720_S5_25_51_ftS_L
+  [run] grid_ETTm1_L720_S5_25_51_ftS_L bs=64 gpu=0
+<<< DONE  L/ETTm1 L=336 tag=grid_ETTm1_L336_S5_25_51_ftS_L status=success vali=0.0813866 mae=0.17292074859142303
+
+>>> START L/ETTm1 L=1440 tag=grid_ETTm1_L1440_S5_25_51_ftS_L
+  [run] grid_ETTm1_L1440_S5_25_51_ftS_L bs=64 gpu=0
+<<< DONE  L/ETTm1 L=96 tag=grid_ETTm1_L96_S5_25_51_ftS_L status=success vali=0.0933226 mae=0.19498351216316223
+
+>>> START L/Electricity L=96 tag=grid_Electricity_L96_S5_25_51_ftS_L
+  [run] grid_Electricity_L96_S5_25_51_ftS_L bs=64 gpu=0
+<<< DONE  L/Electricity L=96 tag=grid_Electricity_L96_S5_25_51_ftS_L status=success vali=0.3366226 mae=0.5197803378105164
+
+>>> START L/Electricity L=192 tag=grid_Electricity_L192_S5_25_51_ftS_L
+  [run] grid_Electricity_L192_S5_25_51_ftS_L bs=64 gpu=0
+<<< DONE  L/Electricity L=192 tag=grid_Electricity_L192_S5_25_51_ftS_L status=success vali=0.2384105 mae=0.41863152384757996
+
+>>> START L/Electricity L=336 tag=grid_Electricity_L336_S5_25_51_ftS_L
+  [run] grid_Electricity_L336_S5_25_51_ftS_L bs=64 gpu=0
+<<< DONE  L/ETTm1 L=720 tag=grid_ETTm1_L720_S5_25_51_ftS_L status=success vali=0.0765716 mae=0.18738169968128204
+
+>>> START L/Electricity L=720 tag=grid_Electricity_L720_S5_25_51_ftS_L
+  [run] grid_Electricity_L720_S5_25_51_ftS_L bs=64 gpu=0
+<<< DONE  L/Electricity L=336 tag=grid_Electricity_L336_S5_25_51_ftS_L status=success vali=0.2135452 mae=0.4114217460155487
+
+>>> START L/Electricity L=1440 tag=grid_Electricity_L1440_S5_25_51_ftS_L
+  [run] grid_Electricity_L1440_S5_25_51_ftS_L bs=64 gpu=0
+<<< DONE  L/ETTm1 L=1440 tag=grid_ETTm1_L1440_S5_25_51_ftS_L status=success vali=0.0759632 mae=0.16294944286346436
+
+>>> START L/Traffic L=96 tag=grid_Traffic_L96_S5_25_51_ftS_L
+  [run] grid_Traffic_L96_S5_25_51_ftS_L bs=64 gpu=0
+<<< DONE  L/Electricity L=720 tag=grid_Electricity_L720_S5_25_51_ftS_L status=success vali=0.2031591 mae=0.40862205624580383
+
+>>> START L/Traffic L=192 tag=grid_Traffic_L192_S5_25_51_ftS_L
+  [run] grid_Traffic_L192_S5_25_51_ftS_L bs=64 gpu=0
+<<< DONE  L/Electricity L=1440 tag=grid_Electricity_L1440_S5_25_51_ftS_L status=success vali=0.2435759 mae=0.4326361417770386
+
+>>> START L/Traffic L=336 tag=grid_Traffic_L336_S5_25_51_ftS_L
+  [run] grid_Traffic_L336_S5_25_51_ftS_L bs=64 gpu=0
+<<< DONE  L/Traffic L=96 tag=grid_Traffic_L96_S5_25_51_ftS_L status=success vali=0.1477174 mae=0.3392544686794281
+
+>>> START L/Traffic L=720 tag=grid_Traffic_L720_S5_25_51_ftS_L
+  [run] grid_Traffic_L720_S5_25_51_ftS_L bs=64 gpu=0
+<<< DONE  L/Traffic L=720 tag=grid_Traffic_L720_S5_25_51_ftS_L status=success vali=0.0746634 mae=0.25605884194374084
+
+>>> START L/Traffic L=1440 tag=grid_Traffic_L1440_S5_25_51_ftS_L
+  [run] grid_Traffic_L1440_S5_25_51_ftS_L bs=64 gpu=0
+<<< DONE  L/Traffic L=336 tag=grid_Traffic_L336_S5_25_51_ftS_L status=success vali=0.081026 mae=0.2488982081413269
+
+>>> START L/Wind L=96 tag=grid_Wind_L96_S5_25_51_ftS_L
+  [run] grid_Wind_L96_S5_25_51_ftS_L bs=64 gpu=0
+<<< DONE  L/Traffic L=192 tag=grid_Traffic_L192_S5_25_51_ftS_L status=success vali=0.0897213 mae=0.26111868023872375
+
+>>> START L/Wind L=192 tag=grid_Wind_L192_S5_25_51_ftS_L
+  [run] grid_Wind_L192_S5_25_51_ftS_L bs=64 gpu=0
+<<< DONE  L/Traffic L=1440 tag=grid_Traffic_L1440_S5_25_51_ftS_L status=success vali=0.0726394 mae=0.2262096405029297
+
+>>> START L/Wind L=336 tag=grid_Wind_L336_S5_25_51_ftS_L
+  [run] grid_Wind_L336_S5_25_51_ftS_L bs=64 gpu=0
+<<< DONE  L/Wind L=192 tag=grid_Wind_L192_S5_25_51_ftS_L status=success vali=2.3538339 mae=1.3935779333114624
+
+>>> START L/Wind L=720 tag=grid_Wind_L720_S5_25_51_ftS_L
+  [run] grid_Wind_L720_S5_25_51_ftS_L bs=64 gpu=0
+<<< DONE  L/Wind L=336 tag=grid_Wind_L336_S5_25_51_ftS_L status=success vali=2.3567343 mae=1.293216586112976
+
+>>> START L/Wind L=1440 tag=grid_Wind_L1440_S5_25_51_ftS_L
+  [run] grid_Wind_L1440_S5_25_51_ftS_L bs=64 gpu=0
+<<< DONE  L/Wind L=96 tag=grid_Wind_L96_S5_25_51_ftS_L status=success vali=2.4654007 mae=2.7074334621429443
+
+>>> START L/Weather L=96 tag=grid_Weather_L96_S5_25_51_ftS_L
+  [run] grid_Weather_L96_S5_25_51_ftS_L bs=64 gpu=0
+<<< DONE  L/Wind L=720 tag=grid_Wind_L720_S5_25_51_ftS_L status=success vali=2.1369905 mae=1.2823865413665771
+
+>>> START L/Weather L=192 tag=grid_Weather_L192_S5_25_51_ftS_L
+  [run] grid_Weather_L192_S5_25_51_ftS_L bs=64 gpu=0
+<<< DONE  L/Wind L=1440 tag=grid_Wind_L1440_S5_25_51_ftS_L status=success vali=2.1591909 mae=1.2975817918777466
+
+>>> START L/Weather L=336 tag=grid_Weather_L336_S5_25_51_ftS_L
+  [run] grid_Weather_L336_S5_25_51_ftS_L bs=64 gpu=0
+  [oom] grid_Weather_L336_S5_25_51_ftS_L batch_size 64 -> 32
+  [run] grid_Weather_L336_S5_25_51_ftS_L bs=32 gpu=0
+<<< DONE  L/Weather L=96 tag=grid_Weather_L96_S5_25_51_ftS_L status=success vali=0.0043586 mae=0.05715951323509216
+
+>>> START L/Weather L=720 tag=grid_Weather_L720_S5_25_51_ftS_L
+  [run] grid_Weather_L720_S5_25_51_ftS_L bs=64 gpu=0
+<<< DONE  L/Weather L=192 tag=grid_Weather_L192_S5_25_51_ftS_L status=success vali=0.0050863 mae=0.08189485967159271
+
+>>> START L/Weather L=1440 tag=grid_Weather_L1440_S5_25_51_ftS_L
+  [run] grid_Weather_L1440_S5_25_51_ftS_L bs=64 gpu=0
+<<< DONE  L/Weather L=1440 tag=grid_Weather_L1440_S5_25_51_ftS_L status=success vali=0.0074272 mae=0.13455481827259064
+
+>>> START L/Caiso L=96 tag=grid_Caiso_L96_S5_25_51_ftS_L
+  [run] grid_Caiso_L96_S5_25_51_ftS_L bs=32 gpu=0
+<<< DONE  L/Weather L=336 tag=grid_Weather_L336_S5_25_51_ftS_L status=success vali=0.0168584 mae=0.15465660393238068
+
+>>> START L/Caiso L=192 tag=grid_Caiso_L192_S5_25_51_ftS_L
+  [run] grid_Caiso_L192_S5_25_51_ftS_L bs=32 gpu=0
+<<< DONE  L/Caiso L=96 tag=grid_Caiso_L96_S5_25_51_ftS_L status=success vali=0.2160287 mae=0.2637508809566498
+
+>>> START L/Caiso L=336 tag=grid_Caiso_L336_S5_25_51_ftS_L
+  [run] grid_Caiso_L336_S5_25_51_ftS_L bs=32 gpu=0
+<<< DONE  L/Caiso L=192 tag=grid_Caiso_L192_S5_25_51_ftS_L status=success vali=0.2121442 mae=0.25336793065071106
+
+>>> START L/Caiso L=720 tag=grid_Caiso_L720_S5_25_51_ftS_L
+  [run] grid_Caiso_L720_S5_25_51_ftS_L bs=32 gpu=0
+<<< DONE  L/Weather L=720 tag=grid_Weather_L720_S5_25_51_ftS_L status=success vali=0.0016714 mae=0.12716595828533173
+
+>>> START L/Caiso L=1440 tag=grid_Caiso_L1440_S5_25_51_ftS_L
+  [run] grid_Caiso_L1440_S5_25_51_ftS_L bs=32 gpu=0
+<<< DONE  L/Caiso L=336 tag=grid_Caiso_L336_S5_25_51_ftS_L status=success vali=0.2340872 mae=0.25279122591018677
+
+>>> START L/NorPool L=96 tag=grid_NorPool_L96_S5_25_51_ftS_L
+  [run] grid_NorPool_L96_S5_25_51_ftS_L bs=32 gpu=0
+<<< DONE  L/Caiso L=720 tag=grid_Caiso_L720_S5_25_51_ftS_L status=success vali=0.189242 mae=0.238201305270195
+
+>>> START L/NorPool L=192 tag=grid_NorPool_L192_S5_25_51_ftS_L
+  [run] grid_NorPool_L192_S5_25_51_ftS_L bs=32 gpu=0
+<<< DONE  L/Caiso L=1440 tag=grid_Caiso_L1440_S5_25_51_ftS_L status=success vali=0.207544 mae=0.3655671179294586
+
+>>> START L/NorPool L=336 tag=grid_NorPool_L336_S5_25_51_ftS_L
+  [run] grid_NorPool_L336_S5_25_51_ftS_L bs=32 gpu=0
+<<< DONE  L/NorPool L=96 tag=grid_NorPool_L96_S5_25_51_ftS_L status=success vali=0.9020766 mae=0.8453153371810913
+
+>>> START L/NorPool L=720 tag=grid_NorPool_L720_S5_25_51_ftS_L
+  [run] grid_NorPool_L720_S5_25_51_ftS_L bs=32 gpu=0
+<<< DONE  L/NorPool L=192 tag=grid_NorPool_L192_S5_25_51_ftS_L status=success vali=0.7939749 mae=0.7596171498298645
+
+>>> START L/NorPool L=1440 tag=grid_NorPool_L1440_S5_25_51_ftS_L
+  [run] grid_NorPool_L1440_S5_25_51_ftS_L bs=32 gpu=0
+<<< DONE  L/NorPool L=336 tag=grid_NorPool_L336_S5_25_51_ftS_L status=success vali=0.6866764 mae=0.7076886296272278
+
+>>> START S/Exchange L=96 tag=grid_Exchange_L96_S5_ftS_S
+  [run] grid_Exchange_L96_S5_ftS_S bs=64 gpu=0
+<<< DONE  S/Exchange L=96 tag=grid_Exchange_L96_S5_ftS_S status=success vali=0.0284536 mae=0.1088600605726242
+
+>>> START S/Exchange L=96 tag=grid_Exchange_L96_S25_ftS_S
+  [run] grid_Exchange_L96_S25_ftS_S bs=64 gpu=0
+<<< DONE  L/NorPool L=720 tag=grid_NorPool_L720_S5_25_51_ftS_L status=success vali=0.670969 mae=0.7138516902923584
+
+>>> START S/Exchange L=96 tag=grid_Exchange_L96_S5_25_ftS_S
+  [run] grid_Exchange_L96_S5_25_ftS_S bs=64 gpu=0
+<<< DONE  S/Exchange L=96 tag=grid_Exchange_L96_S25_ftS_S status=success vali=0.0289183 mae=0.10622736811637878
+
+>>> START S/Exchange L=96 tag=grid_Exchange_L96_S25_51_ftS_S
+  [run] grid_Exchange_L96_S25_51_ftS_S bs=64 gpu=0
+<<< DONE  S/Exchange L=96 tag=grid_Exchange_L96_S5_25_ftS_S status=success vali=0.0292878 mae=0.10591626167297363
+
+>>> START S/Exchange L=96 tag=grid_Exchange_L96_S51_201_ftS_S
+  [run] grid_Exchange_L96_S51_201_ftS_S bs=64 gpu=0
+<<< DONE  S/Exchange L=96 tag=grid_Exchange_L96_S25_51_ftS_S status=success vali=0.0288954 mae=0.10204898566007614
+
+>>> START S/Exchange L=96 tag=grid_Exchange_L96_S5_25_51_ftS_S
+  [run] grid_Exchange_L96_S5_25_51_ftS_S bs=64 gpu=0
+<<< DONE  L/NorPool L=1440 tag=grid_NorPool_L1440_S5_25_51_ftS_L status=success vali=0.5863169 mae=0.7100583910942078
+
+>>> START S/Exchange L=96 tag=grid_Exchange_L96_S25_51_201_ftS_S
+  [run] grid_Exchange_L96_S25_51_201_ftS_S bs=64 gpu=0
+<<< DONE  S/Exchange L=96 tag=grid_Exchange_L96_S25_51_201_ftS_S status=success vali=0.0288658 mae=0.10748486965894699
+
+>>> START S/Exchange L=96 tag=grid_Exchange_L96_S5_25_51_201_ftS_S
+  [run] grid_Exchange_L96_S5_25_51_201_ftS_S bs=64 gpu=0
+<<< DONE  S/Exchange L=96 tag=grid_Exchange_L96_S51_201_ftS_S status=success vali=0.0279794 mae=0.10181800276041031
+<<< DONE  S/Exchange L=96 tag=grid_Exchange_L96_S5_25_51_ftS_S status=success vali=0.0284196 mae=0.10574425756931305
+<<< DONE  S/Exchange L=96 tag=grid_Exchange_L96_S5_25_51_201_ftS_S status=success vali=0.0286385 mae=0.10654447972774506
+
+=== Running 65 jobs with 3 parallel workers (gpu=0) ===
+
+>>> START S/ETTh1 L=720 tag=grid_ETTh1_L720_S5_ftS_S
+
+>>> START S/ETTh1 L=720 tag=grid_ETTh1_L720_S25_ftS_S
+
+>>> START S/ETTh1 L=720 tag=grid_ETTh1_L720_S5_25_ftS_S
+  [run] grid_ETTh1_L720_S5_ftS_S bs=64 gpu=0
+  [run] grid_ETTh1_L720_S25_ftS_S bs=64 gpu=0
+  [run] grid_ETTh1_L720_S5_25_ftS_S bs=64 gpu=0
+<<< DONE  S/ETTh1 L=720 tag=grid_ETTh1_L720_S25_ftS_S status=success vali=0.1087877 mae=0.2162790447473526
+
+>>> START S/ETTh1 L=720 tag=grid_ETTh1_L720_S25_51_ftS_S
+  [run] grid_ETTh1_L720_S25_51_ftS_S bs=64 gpu=0
+<<< DONE  S/ETTh1 L=720 tag=grid_ETTh1_L720_S5_ftS_S status=success vali=0.1085976 mae=0.21679265797138214
+
+>>> START S/ETTh1 L=720 tag=grid_ETTh1_L720_S51_201_ftS_S
+  [run] grid_ETTh1_L720_S51_201_ftS_S bs=64 gpu=0
+<<< DONE  S/ETTh1 L=720 tag=grid_ETTh1_L720_S5_25_ftS_S status=success vali=0.1122654 mae=0.21607044339179993
+
+>>> START S/ETTh1 L=720 tag=grid_ETTh1_L720_S5_25_51_ftS_S
+  [run] grid_ETTh1_L720_S5_25_51_ftS_S bs=64 gpu=0
+<<< DONE  S/ETTh1 L=720 tag=grid_ETTh1_L720_S51_201_ftS_S status=success vali=0.1126412 mae=0.21394294500350952
+
+>>> START S/ETTh1 L=720 tag=grid_ETTh1_L720_S25_51_201_ftS_S
+  [run] grid_ETTh1_L720_S25_51_201_ftS_S bs=64 gpu=0
+<<< DONE  S/ETTh1 L=720 tag=grid_ETTh1_L720_S25_51_ftS_S status=success vali=0.1117072 mae=0.21471168100833893
+
+>>> START S/ETTh1 L=720 tag=grid_ETTh1_L720_S5_25_51_201_ftS_S
+  [run] grid_ETTh1_L720_S5_25_51_201_ftS_S bs=64 gpu=0
+<<< DONE  S/ETTh1 L=720 tag=grid_ETTh1_L720_S5_25_51_ftS_S status=success vali=0.1115608 mae=0.22957614064216614
+
+>>> START S/ETTm1 L=1440 tag=grid_ETTm1_L1440_S5_ftS_S
+  [run] grid_ETTm1_L1440_S5_ftS_S bs=64 gpu=0
+<<< DONE  S/ETTh1 L=720 tag=grid_ETTh1_L720_S25_51_201_ftS_S status=success vali=0.1110049 mae=0.21436099708080292
+
+>>> START S/ETTm1 L=1440 tag=grid_ETTm1_L1440_S25_ftS_S
+  [run] grid_ETTm1_L1440_S25_ftS_S bs=64 gpu=0
+<<< DONE  S/ETTh1 L=720 tag=grid_ETTh1_L720_S5_25_51_201_ftS_S status=success vali=0.1079418 mae=0.23007237911224365
+
+>>> START S/ETTm1 L=1440 tag=grid_ETTm1_L1440_S5_25_ftS_S
+  [run] grid_ETTm1_L1440_S5_25_ftS_S bs=64 gpu=0
+<<< DONE  S/ETTm1 L=1440 tag=grid_ETTm1_L1440_S5_ftS_S status=success vali=0.0771849 mae=0.1635461300611496
+
+>>> START S/ETTm1 L=1440 tag=grid_ETTm1_L1440_S25_51_ftS_S
+  [run] grid_ETTm1_L1440_S25_51_ftS_S bs=64 gpu=0
+<<< DONE  S/ETTm1 L=1440 tag=grid_ETTm1_L1440_S25_ftS_S status=success vali=0.0776644 mae=0.16361281275749207
+
+>>> START S/ETTm1 L=1440 tag=grid_ETTm1_L1440_S51_201_ftS_S
+  [run] grid_ETTm1_L1440_S51_201_ftS_S bs=64 gpu=0
+<<< DONE  S/ETTm1 L=1440 tag=grid_ETTm1_L1440_S5_25_ftS_S status=success vali=0.0758826 mae=0.16199420392513275
+
+>>> START S/ETTm1 L=1440 tag=grid_ETTm1_L1440_S5_25_51_ftS_S
+  [run] grid_ETTm1_L1440_S5_25_51_ftS_S bs=64 gpu=0
+<<< DONE  S/ETTm1 L=1440 tag=grid_ETTm1_L1440_S25_51_ftS_S status=success vali=0.0768818 mae=0.16261467337608337
+
+>>> START S/ETTm1 L=1440 tag=grid_ETTm1_L1440_S25_51_201_ftS_S
+  [run] grid_ETTm1_L1440_S25_51_201_ftS_S bs=64 gpu=0
+<<< DONE  S/ETTm1 L=1440 tag=grid_ETTm1_L1440_S51_201_ftS_S status=success vali=0.0782323 mae=0.1637643426656723
+
+>>> START S/ETTm1 L=1440 tag=grid_ETTm1_L1440_S5_25_51_201_ftS_S
+  [run] grid_ETTm1_L1440_S5_25_51_201_ftS_S bs=64 gpu=0
+<<< DONE  S/ETTm1 L=1440 tag=grid_ETTm1_L1440_S5_25_51_ftS_S status=success vali=0.0759632 mae=0.16294944286346436
+
+>>> START S/Electricity L=720 tag=grid_Electricity_L720_S5_ftS_S
+  [run] grid_Electricity_L720_S5_ftS_S bs=64 gpu=0
+<<< DONE  S/Electricity L=720 tag=grid_Electricity_L720_S5_ftS_S status=success vali=0.2153569 mae=0.39010801911354065
+
+>>> START S/Electricity L=720 tag=grid_Electricity_L720_S25_ftS_S
+  [run] grid_Electricity_L720_S25_ftS_S bs=64 gpu=0
+<<< DONE  S/Electricity L=720 tag=grid_Electricity_L720_S25_ftS_S status=success vali=0.2325248 mae=0.3882717788219452
+
+>>> START S/Electricity L=720 tag=grid_Electricity_L720_S5_25_ftS_S
+  [run] grid_Electricity_L720_S5_25_ftS_S bs=64 gpu=0
+<<< DONE  S/ETTm1 L=1440 tag=grid_ETTm1_L1440_S25_51_201_ftS_S status=success vali=0.0753706 mae=0.16258233785629272
+
+>>> START S/Electricity L=720 tag=grid_Electricity_L720_S25_51_ftS_S
+  [run] grid_Electricity_L720_S25_51_ftS_S bs=64 gpu=0
+<<< DONE  S/Electricity L=720 tag=grid_Electricity_L720_S5_25_ftS_S status=success vali=0.2262292 mae=0.41310060024261475
+
+>>> START S/Electricity L=720 tag=grid_Electricity_L720_S51_201_ftS_S
+  [run] grid_Electricity_L720_S51_201_ftS_S bs=64 gpu=0
+<<< DONE  S/Electricity L=720 tag=grid_Electricity_L720_S25_51_ftS_S status=success vali=0.2021437 mae=0.38829734921455383
+
+>>> START S/Electricity L=720 tag=grid_Electricity_L720_S5_25_51_ftS_S
+  [run] grid_Electricity_L720_S5_25_51_ftS_S bs=64 gpu=0
+<<< DONE  S/ETTm1 L=1440 tag=grid_ETTm1_L1440_S5_25_51_201_ftS_S status=success vali=0.0758338 mae=0.16048333048820496
+
+>>> START S/Electricity L=720 tag=grid_Electricity_L720_S25_51_201_ftS_S
+  [run] grid_Electricity_L720_S25_51_201_ftS_S bs=64 gpu=0
+<<< DONE  S/Electricity L=720 tag=grid_Electricity_L720_S5_25_51_ftS_S status=success vali=0.2028678 mae=0.40792369842529297
+
+>>> START S/Electricity L=720 tag=grid_Electricity_L720_S5_25_51_201_ftS_S
+  [run] grid_Electricity_L720_S5_25_51_201_ftS_S bs=64 gpu=0
+<<< DONE  S/Electricity L=720 tag=grid_Electricity_L720_S51_201_ftS_S status=success vali=0.2043904 mae=0.3686731159687042
+
+>>> START S/Traffic L=1440 tag=grid_Traffic_L1440_S5_ftS_S
+  [run] grid_Traffic_L1440_S5_ftS_S bs=64 gpu=0
+<<< DONE  S/Traffic L=1440 tag=grid_Traffic_L1440_S5_ftS_S status=success vali=0.0670155 mae=0.2196834534406662
+
+>>> START S/Traffic L=1440 tag=grid_Traffic_L1440_S25_ftS_S
+  [run] grid_Traffic_L1440_S25_ftS_S bs=64 gpu=0
+<<< DONE  S/Electricity L=720 tag=grid_Electricity_L720_S25_51_201_ftS_S status=success vali=0.2072393 mae=0.3878518342971802
+
+>>> START S/Traffic L=1440 tag=grid_Traffic_L1440_S5_25_ftS_S
+  [run] grid_Traffic_L1440_S5_25_ftS_S bs=64 gpu=0
+<<< DONE  S/Traffic L=1440 tag=grid_Traffic_L1440_S25_ftS_S status=success vali=0.0661092 mae=0.2061806321144104
+
+>>> START S/Traffic L=1440 tag=grid_Traffic_L1440_S25_51_ftS_S
+  [run] grid_Traffic_L1440_S25_51_ftS_S bs=64 gpu=0
+<<< DONE  S/Traffic L=1440 tag=grid_Traffic_L1440_S5_25_ftS_S status=success vali=0.0717575 mae=0.22918948531150818
+
+>>> START S/Traffic L=1440 tag=grid_Traffic_L1440_S51_201_ftS_S
+  [run] grid_Traffic_L1440_S51_201_ftS_S bs=64 gpu=0
+<<< DONE  S/Electricity L=720 tag=grid_Electricity_L720_S5_25_51_201_ftS_S status=success vali=0.2171213 mae=0.3950567841529846
+
+>>> START S/Traffic L=1440 tag=grid_Traffic_L1440_S5_25_51_ftS_S
+  [run] grid_Traffic_L1440_S5_25_51_ftS_S bs=64 gpu=0
+<<< DONE  S/Traffic L=1440 tag=grid_Traffic_L1440_S25_51_ftS_S status=success vali=0.0668823 mae=0.20441824197769165
+
+>>> START S/Traffic L=1440 tag=grid_Traffic_L1440_S25_51_201_ftS_S
+  [run] grid_Traffic_L1440_S25_51_201_ftS_S bs=64 gpu=0
+<<< DONE  S/Traffic L=1440 tag=grid_Traffic_L1440_S51_201_ftS_S status=success vali=0.0653938 mae=0.20281192660331726
+
+>>> START S/Traffic L=1440 tag=grid_Traffic_L1440_S5_25_51_201_ftS_S
+  [run] grid_Traffic_L1440_S5_25_51_201_ftS_S bs=64 gpu=0
+<<< DONE  S/Traffic L=1440 tag=grid_Traffic_L1440_S5_25_51_ftS_S status=success vali=0.0726394 mae=0.2262096405029297
+
+>>> START S/Wind L=720 tag=grid_Wind_L720_S5_ftS_S
+  [run] grid_Wind_L720_S5_ftS_S bs=64 gpu=0
+<<< DONE  S/Traffic L=1440 tag=grid_Traffic_L1440_S25_51_201_ftS_S status=success vali=0.066422 mae=0.20229674875736237
+
+>>> START S/Wind L=720 tag=grid_Wind_L720_S25_ftS_S
+  [run] grid_Wind_L720_S25_ftS_S bs=64 gpu=0
+<<< DONE  S/Wind L=720 tag=grid_Wind_L720_S5_ftS_S status=success vali=2.4485247 mae=1.2960695028305054
+
+>>> START S/Wind L=720 tag=grid_Wind_L720_S5_25_ftS_S
+  [run] grid_Wind_L720_S5_25_ftS_S bs=64 gpu=0
+<<< DONE  S/Traffic L=1440 tag=grid_Traffic_L1440_S5_25_51_201_ftS_S status=success vali=0.072559 mae=0.2275846302509308
+
+>>> START S/Wind L=720 tag=grid_Wind_L720_S25_51_ftS_S
+  [run] grid_Wind_L720_S25_51_ftS_S bs=64 gpu=0
+<<< DONE  S/Wind L=720 tag=grid_Wind_L720_S25_ftS_S status=success vali=2.1422462 mae=1.2323793172836304
+
+>>> START S/Wind L=720 tag=grid_Wind_L720_S51_201_ftS_S
+  [run] grid_Wind_L720_S51_201_ftS_S bs=64 gpu=0
+<<< DONE  S/Wind L=720 tag=grid_Wind_L720_S5_25_ftS_S status=success vali=2.3093834 mae=1.2863703966140747
+
+>>> START S/Wind L=720 tag=grid_Wind_L720_S5_25_51_ftS_S
+  [run] grid_Wind_L720_S5_25_51_ftS_S bs=64 gpu=0
+<<< DONE  S/Wind L=720 tag=grid_Wind_L720_S25_51_ftS_S status=success vali=2.1944401 mae=1.220622181892395
+
+>>> START S/Wind L=720 tag=grid_Wind_L720_S25_51_201_ftS_S
+  [run] grid_Wind_L720_S25_51_201_ftS_S bs=64 gpu=0
+<<< DONE  S/Wind L=720 tag=grid_Wind_L720_S51_201_ftS_S status=success vali=2.2885125 mae=1.2272611856460571
+
+>>> START S/Wind L=720 tag=grid_Wind_L720_S5_25_51_201_ftS_S
+  [run] grid_Wind_L720_S5_25_51_201_ftS_S bs=64 gpu=0
+<<< DONE  S/Wind L=720 tag=grid_Wind_L720_S5_25_51_ftS_S status=success vali=2.1369905 mae=1.2823865413665771
+
+>>> START S/Weather L=720 tag=grid_Weather_L720_S5_ftS_S
+  [run] grid_Weather_L720_S5_ftS_S bs=64 gpu=0
+<<< DONE  S/Wind L=720 tag=grid_Wind_L720_S25_51_201_ftS_S status=success vali=2.0855145 mae=1.2220070362091064
+
+>>> START S/Weather L=720 tag=grid_Weather_L720_S25_ftS_S
+  [run] grid_Weather_L720_S25_ftS_S bs=64 gpu=0
+<<< DONE  S/Wind L=720 tag=grid_Wind_L720_S5_25_51_201_ftS_S status=success vali=2.077368 mae=1.290484070777893
+
+>>> START S/Weather L=720 tag=grid_Weather_L720_S5_25_ftS_S
+  [run] grid_Weather_L720_S5_25_ftS_S bs=64 gpu=0
+<<< DONE  S/Weather L=720 tag=grid_Weather_L720_S5_ftS_S status=success vali=0.0043337 mae=0.09930827468633652
+
+>>> START S/Weather L=720 tag=grid_Weather_L720_S25_51_ftS_S
+  [run] grid_Weather_L720_S25_51_ftS_S bs=64 gpu=0
+<<< DONE  S/Weather L=720 tag=grid_Weather_L720_S5_25_ftS_S status=success vali=0.0035944 mae=0.1021367684006691
+
+>>> START S/Weather L=720 tag=grid_Weather_L720_S51_201_ftS_S
+  [run] grid_Weather_L720_S51_201_ftS_S bs=64 gpu=0
+<<< DONE  S/Weather L=720 tag=grid_Weather_L720_S25_ftS_S status=success vali=0.0022701 mae=0.07339707016944885
+
+>>> START S/Weather L=720 tag=grid_Weather_L720_S5_25_51_ftS_S
+  [run] grid_Weather_L720_S5_25_51_ftS_S bs=64 gpu=0
+<<< DONE  S/Weather L=720 tag=grid_Weather_L720_S51_201_ftS_S status=success vali=0.0047098 mae=0.12546202540397644
+
+>>> START S/Weather L=720 tag=grid_Weather_L720_S25_51_201_ftS_S
+  [run] grid_Weather_L720_S25_51_201_ftS_S bs=64 gpu=0
+  [oom] grid_Weather_L720_S25_51_201_ftS_S batch_size 64 -> 32
+  [run] grid_Weather_L720_S25_51_201_ftS_S bs=32 gpu=0
+<<< DONE  S/Weather L=720 tag=grid_Weather_L720_S25_51_ftS_S status=success vali=0.0020593 mae=0.10424764454364777
+
+>>> START S/Weather L=720 tag=grid_Weather_L720_S5_25_51_201_ftS_S
+  [run] grid_Weather_L720_S5_25_51_201_ftS_S bs=64 gpu=0
+  [oom] grid_Weather_L720_S5_25_51_201_ftS_S batch_size 64 -> 32
+  [run] grid_Weather_L720_S5_25_51_201_ftS_S bs=32 gpu=0
+<<< DONE  S/Weather L=720 tag=grid_Weather_L720_S5_25_51_ftS_S status=success vali=0.0034613 mae=0.26592254638671875
+
+>>> START S/Caiso L=720 tag=grid_Caiso_L720_S5_ftS_S
+  [run] grid_Caiso_L720_S5_ftS_S bs=32 gpu=0
+<<< DONE  S/Caiso L=720 tag=grid_Caiso_L720_S5_ftS_S status=success vali=0.2218727 mae=0.24147753417491913
+
+>>> START S/Caiso L=720 tag=grid_Caiso_L720_S25_ftS_S
+  [run] grid_Caiso_L720_S25_ftS_S bs=32 gpu=0
+<<< DONE  S/Caiso L=720 tag=grid_Caiso_L720_S25_ftS_S status=success vali=0.2144715 mae=0.23676536977291107
+
+>>> START S/Caiso L=720 tag=grid_Caiso_L720_S5_25_ftS_S
+  [run] grid_Caiso_L720_S5_25_ftS_S bs=32 gpu=0

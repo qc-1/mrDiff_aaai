@@ -1,0 +1,107 @@
+Args in experiment:
+Namespace(random_seed=2023, itr=1, pretrain_epochs=2, train_epochs=200, sample_times=1, id_worst=-1, focus_variate=-1, evaluate=False, evaluate_vali=False, tag='fixed_safe_grid_Caiso_R0_a0p5_r0p1', save_test_artifacts=False, test_checkpoint='checkpoint.pth', dataset='caiso', features='S', seq_len=720, label_len=720, pred_len=720, opt_loss_type='mse', model='DDPM', base_model='Linear', u_net_type='v0', vis_MTS_analysis=0, use_window_normalization=True, use_future_mixup=True, use_X0_in_THiDi=False, channel_independence=False, training_mode='ONE', smoothed_factors=[25, 51, 201], use_asr=True, num_stages=1, num_refine=0, use_asr_v3=False, residual_energy_ratio=0.8, use_asg=True, asg_mode='safe', spectral_alpha=0.5, spectral_rho=0.1, rho_init=0.25, lambda_gate=0.001, lambda_freq=0.01, interval=1000, ot_ode=True, beta_max=1.0, t0=0.0001, T=0.02, nfe=20, ablation_study_F_type='Linear', beta_schedule='cosine', beta_dist_alpha=-1, ablation_study_masking_type='none', ablation_study_masking_tau=0.9, beta_start=0.0001, beta_end=0.02, diff_steps=100, ddpm_inp_embed=64, ddpm_layers_inp=10, ddpm_dim_diff_steps=256, ddpm_channels_conv=128, ddpm_channels_fusion_I=256, ddpm_layers_I=5, ddpm_layers_II=10, dec_channel_nums=256, cond_ddpm_num_layers=5, cond_ddpm_channels_conv=256, type_sampler='dpm', parameterization='x_start', our_ddpm_clip=100, freq='h', embed='timeF', cols=None, target=-1, checkpoints='./checkpoints/', learning_rate=0.001, weight_decay=1e-05, lradj='3', pct_start=0.3, batch_size=32, test_batch_size=32, patience=10, num_workers=0, use_gpu=True, gpu=0, use_multi_gpu=False, devices='0', individual=True, kernel_size=25, affine=0, subtract_last=1, subtract_short_terms=0, inverse=False, use_ar_init=False, use_residual=True, uncertainty=False, norm_method='z_score', normtype=0)
+Use GPU: cuda:0 (visible as cuda:0)
+>>>>>>>start training : DDPM_caiso_ftS_sl720_ll720_pl720_lr0.001_bs32_invFalse_itr0_asrR0_asgG0p001_asgsafe_a0p5_r0p1_fixed_safe_grid_Caiso_R0_a0p5_r0p1>>>>>>>>>>>>>>>>>>>>>>>>>>
+>>> values (10, 74472)
+train/val/test:61344/6576/6552
+train 5000
+>>> values (10, 74472)
+train/val/test:61344/6576/6552
+val 65760
+>>> values (10, 74472)
+train/val/test:61344/6576/6552
+test 65520
+	iters: 100, epoch: 1 | loss: 0.4417073
+	speed: 0.0229s/iter; left time: 713.1826s
+Epoch: 1 cost time: 3.262110710144043
+Epoch: 1, Steps: 156 | Train Loss: 0.5077334 Vali Loss: 0.2558828 Vali MSE: 0.2558828 Vali MAE: 0.3264967
+Validation loss decreased (inf --> 0.255883).  Saving model ...
+Validation MAE decreased (inf --> 0.326497).  Saving MAE-selected model ...
+Updating learning rate to 0.001
+	iters: 100, epoch: 2 | loss: 0.2584946
+	speed: 0.0383s/iter; left time: 1185.0181s
+Epoch: 2 cost time: 2.5611417293548584
+Epoch: 2, Steps: 156 | Train Loss: 0.2666922 Vali Loss: 0.2527005 Vali MSE: 0.2527005 Vali MAE: 0.3162272
+Validation loss decreased (0.255883 --> 0.252701).  Saving model ...
+Validation MAE decreased (0.326497 --> 0.316227).  Saving MAE-selected model ...
+Updating learning rate to 0.001
+	iters: 100, epoch: 3 | loss: 0.3011757
+	speed: 0.0352s/iter; left time: 1084.4881s
+Epoch: 3 cost time: 2.531193494796753
+Epoch: 3, Steps: 156 | Train Loss: 0.2340020 Vali Loss: 0.2883189 Vali MSE: 0.2883189 Vali MAE: 0.3341782
+EarlyStopping counter: 1 out of 10
+Updating learning rate to 0.001
+	iters: 100, epoch: 4 | loss: 0.4027691
+	speed: 0.0362s/iter; left time: 1109.6150s
+Epoch: 4 cost time: 2.6979169845581055
+Epoch: 4, Steps: 156 | Train Loss: 0.6167255 Vali Loss: 0.2828127 Vali MSE: 0.2828127 Vali MAE: 0.3329501
+EarlyStopping counter: 2 out of 10
+Updating learning rate to 0.001
+	iters: 100, epoch: 5 | loss: 0.1638193
+	speed: 0.0369s/iter; left time: 1124.8479s
+Epoch: 5 cost time: 2.505786180496216
+Epoch: 5, Steps: 156 | Train Loss: 0.1679360 Vali Loss: 0.2662939 Vali MSE: 0.2662939 Vali MAE: 0.3191679
+EarlyStopping counter: 3 out of 10
+Updating learning rate to 0.001
+	iters: 100, epoch: 6 | loss: 0.0942184
+	speed: 0.0399s/iter; left time: 1208.9040s
+Epoch: 6 cost time: 2.9841551780700684
+Epoch: 6, Steps: 156 | Train Loss: 0.1128578 Vali Loss: 0.2575468 Vali MSE: 0.2575468 Vali MAE: 0.3283491
+EarlyStopping counter: 4 out of 10
+Updating learning rate to 0.001
+	iters: 100, epoch: 7 | loss: 0.1022150
+	speed: 0.0354s/iter; left time: 1069.0614s
+Epoch: 7 cost time: 2.66536283493042
+Epoch: 7, Steps: 156 | Train Loss: 0.1252383 Vali Loss: 0.5243008 Vali MSE: 0.5243008 Vali MAE: 0.3665280
+EarlyStopping counter: 5 out of 10
+Updating learning rate to 0.001
+	iters: 100, epoch: 8 | loss: 0.0882911
+	speed: 0.0376s/iter; left time: 1128.1376s
+Epoch: 8 cost time: 2.647001028060913
+Epoch: 8, Steps: 156 | Train Loss: 0.0969776 Vali Loss: 0.2544573 Vali MSE: 0.2544573 Vali MAE: 0.3210652
+EarlyStopping counter: 6 out of 10
+Updating learning rate to 0.001
+	iters: 100, epoch: 9 | loss: 0.0944569
+	speed: 0.0371s/iter; left time: 1107.0785s
+Epoch: 9 cost time: 2.764216423034668
+Epoch: 9, Steps: 156 | Train Loss: 0.0963747 Vali Loss: 0.2775665 Vali MSE: 0.2775665 Vali MAE: 0.3401894
+EarlyStopping counter: 7 out of 10
+Updating learning rate to 0.001
+	iters: 100, epoch: 10 | loss: 0.1641656
+	speed: 0.0378s/iter; left time: 1123.7084s
+Epoch: 10 cost time: 2.8605525493621826
+Epoch: 10, Steps: 156 | Train Loss: 0.0888117 Vali Loss: 0.3043989 Vali MSE: 0.3043989 Vali MAE: 0.3595006
+EarlyStopping counter: 8 out of 10
+Updating learning rate to 0.0001
+	iters: 100, epoch: 11 | loss: 0.0584543
+	speed: 0.0390s/iter; left time: 1153.5665s
+Epoch: 11 cost time: 2.7165420055389404
+Epoch: 11, Steps: 156 | Train Loss: 0.0746200 Vali Loss: 0.3012612 Vali MSE: 0.3012612 Vali MAE: 0.3525186
+EarlyStopping counter: 9 out of 10
+Updating learning rate to 0.0001
+	iters: 100, epoch: 12 | loss: 0.1027426
+	speed: 0.0392s/iter; left time: 1151.1149s
+Epoch: 12 cost time: 2.7877039909362793
+Epoch: 12, Steps: 156 | Train Loss: 0.0715903 Vali Loss: 0.2952981 Vali MSE: 0.2952981 Vali MAE: 0.3414094
+EarlyStopping counter: 10 out of 10
+Early stopping
+>>>>>>>testing : DDPM_caiso_ftS_sl720_ll720_pl720_lr0.001_bs32_invFalse_itr0_asrR0_asgG0p001_asgsafe_a0p5_r0p1_fixed_safe_grid_Caiso_R0_a0p5_r0p1<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<
+>>> values (10, 74472)
+train/val/test:61344/6576/6552
+test 65520
+loading model
+Elapsed time: 5.05 ms
+Elapsed time: 5.22 ms
+Elapsed time: 4.99 ms
+Elapsed time: 4.99 ms
+Elapsed time: 5.09 ms
+>>------------------> (65520, 720, 1) (65520, 720, 1)
+mae: 0.24152004718780518, mse: 0.15549242496490479, rmse: 0.39432528614997864, mape: 1.1639457941055298, mspe: 2186.89892578125, rse: 0.4857594072818756, corr: 1.544908881187439, nrmse: 0.026194872334599495
+Final mean normed: 
+> mae:0.2415, std:0.0000
+> mse:0.1555, std:0.0000
+> rmse:0.3943, std:0.0000
+> mape:1.1639, std:0.0000
+> rse:0.4858, std:0.0000
+> corr:1.5449, std:0.0000
+> nrmse:0.0262, std:0.0000

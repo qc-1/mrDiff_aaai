@@ -1,0 +1,79 @@
+=== mr-Diff Phase S only (no Phase M) ===
+Workers: 3
+Started: Thu Jul 16 12:47:19 CST 2026
+Grid search root: /root/autodl-tmp/mrDiff
+Results CSV: /root/autodl-tmp/mrDiff/results/grid_search.csv
+Phase: S | workers: 3 | gpu: 0 | pipeline: False
+
+=== Running 16 jobs with 3 parallel workers (gpu=0) ===
+
+>>> START S/Weather L=720 tag=grid_Weather_L720_S25_51_201_ftS_S
+
+>>> START S/Weather L=720 tag=grid_Weather_L720_S5_25_51_201_ftS_S
+
+>>> START S/Caiso L=720 tag=grid_Caiso_L720_S5_25_ftS_S
+  [run] grid_Weather_L720_S25_51_201_ftS_S bs=64 gpu=0
+  [run] grid_Weather_L720_S5_25_51_201_ftS_S bs=64 gpu=0
+  [skip] checkpoint exists: DDPM_caiso_ftS_sl720_ll720_pl720_lr0.001_bs32_invFalse_itr0_grid_Caiso_L720_S5_25_ftS_S
+<<< DONE  S/Caiso L=720 tag=grid_Caiso_L720_S5_25_ftS_S status=skipped vali=0.2421766 mae=0.24074150621891022
+
+>>> START S/Caiso L=720 tag=grid_Caiso_L720_S25_51_ftS_S
+  [run] grid_Caiso_L720_S25_51_ftS_S bs=32 gpu=0
+  [oom] grid_Caiso_L720_S25_51_ftS_S batch_size 32 -> 16
+  [run] grid_Caiso_L720_S25_51_ftS_S bs=16 gpu=0
+<<< DONE  S/Weather L=720 tag=grid_Weather_L720_S5_25_51_201_ftS_S status=success vali=0.0060768 mae=0.07503422349691391
+
+>>> START S/Caiso L=720 tag=grid_Caiso_L720_S51_201_ftS_S
+  [run] grid_Caiso_L720_S51_201_ftS_S bs=32 gpu=0
+<<< DONE  S/Caiso L=720 tag=grid_Caiso_L720_S25_51_ftS_S status=success vali=0.2130089 mae=0.23962032794952393
+
+>>> START S/Caiso L=720 tag=grid_Caiso_L720_S5_25_51_ftS_S
+  [run] grid_Caiso_L720_S5_25_51_ftS_S bs=32 gpu=0
+<<< DONE  S/Weather L=720 tag=grid_Weather_L720_S25_51_201_ftS_S status=success vali=0.0018041 mae=0.10494212806224823
+
+>>> START S/Caiso L=720 tag=grid_Caiso_L720_S25_51_201_ftS_S
+  [run] grid_Caiso_L720_S25_51_201_ftS_S bs=32 gpu=0
+<<< DONE  S/Caiso L=720 tag=grid_Caiso_L720_S51_201_ftS_S status=success vali=0.1974962 mae=0.22448618710041046
+
+>>> START S/Caiso L=720 tag=grid_Caiso_L720_S5_25_51_201_ftS_S
+  [run] grid_Caiso_L720_S5_25_51_201_ftS_S bs=32 gpu=0
+<<< DONE  S/Caiso L=720 tag=grid_Caiso_L720_S5_25_51_ftS_S status=success vali=0.1889674 mae=0.23830948770046234
+
+>>> START S/NorPool L=1440 tag=grid_NorPool_L1440_S5_ftS_S
+  [run] grid_NorPool_L1440_S5_ftS_S bs=32 gpu=0
+<<< DONE  S/NorPool L=1440 tag=grid_NorPool_L1440_S5_ftS_S status=success vali=0.6190134 mae=0.7040953040122986
+
+>>> START S/NorPool L=1440 tag=grid_NorPool_L1440_S25_ftS_S
+  [run] grid_NorPool_L1440_S25_ftS_S bs=32 gpu=0
+<<< DONE  S/Caiso L=720 tag=grid_Caiso_L720_S25_51_201_ftS_S status=success vali=0.1869759 mae=0.2271014153957367
+
+>>> START S/NorPool L=1440 tag=grid_NorPool_L1440_S5_25_ftS_S
+  [run] grid_NorPool_L1440_S5_25_ftS_S bs=32 gpu=0
+<<< DONE  S/NorPool L=1440 tag=grid_NorPool_L1440_S25_ftS_S status=success vali=0.6261617 mae=0.7085785269737244
+
+>>> START S/NorPool L=1440 tag=grid_NorPool_L1440_S25_51_ftS_S
+  [run] grid_NorPool_L1440_S25_51_ftS_S bs=32 gpu=0
+<<< DONE  S/Caiso L=720 tag=grid_Caiso_L720_S5_25_51_201_ftS_S status=success vali=0.191573 mae=0.2352360188961029
+
+>>> START S/NorPool L=1440 tag=grid_NorPool_L1440_S51_201_ftS_S
+  [run] grid_NorPool_L1440_S51_201_ftS_S bs=32 gpu=0
+<<< DONE  S/NorPool L=1440 tag=grid_NorPool_L1440_S5_25_ftS_S status=success vali=0.5991775 mae=0.7142230272293091
+
+>>> START S/NorPool L=1440 tag=grid_NorPool_L1440_S5_25_51_ftS_S
+  [run] grid_NorPool_L1440_S5_25_51_ftS_S bs=32 gpu=0
+<<< DONE  S/NorPool L=1440 tag=grid_NorPool_L1440_S25_51_ftS_S status=success vali=0.6095012 mae=0.7165510058403015
+
+>>> START S/NorPool L=1440 tag=grid_NorPool_L1440_S25_51_201_ftS_S
+  [run] grid_NorPool_L1440_S25_51_201_ftS_S bs=32 gpu=0
+<<< DONE  S/NorPool L=1440 tag=grid_NorPool_L1440_S51_201_ftS_S status=success vali=0.6129658 mae=0.7161931395530701
+
+>>> START S/NorPool L=1440 tag=grid_NorPool_L1440_S5_25_51_201_ftS_S
+  [run] grid_NorPool_L1440_S5_25_51_201_ftS_S bs=32 gpu=0
+<<< DONE  S/NorPool L=1440 tag=grid_NorPool_L1440_S5_25_51_ftS_S status=success vali=0.5863169 mae=0.7100583910942078
+<<< DONE  S/NorPool L=1440 tag=grid_NorPool_L1440_S25_51_201_ftS_S status=success vali=0.5856308 mae=0.7103498578071594
+<<< DONE  S/NorPool L=1440 tag=grid_NorPool_L1440_S5_25_51_201_ftS_S status=success vali=0.6194637 mae=0.7146496772766113
+
+Done. Results in /root/autodl-tmp/mrDiff/results/grid_search.csv
+=== Summarizing ===
+Wrote /root/autodl-tmp/mrDiff/results/grid_summary.md
+=== Phase S finished: Thu Jul 16 18:14:11 CST 2026 ===

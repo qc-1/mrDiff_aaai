@@ -1,0 +1,45 @@
+=== mr-Diff remaining 8 datasets ===
+Root: /root/autodl-tmp/mrDiff
+Started: Wed Jul 15 01:09:18 CST 2026
+========================================
+[2026-07-15 01:09:18] START paper_exchange
+Log: logs/paper_exchange_train.log
+========================================
+[2026-07-15 01:12:41] DONE paper_exchange
+========================================
+[2026-07-15 01:12:41] START paper_ettm1
+Log: logs/paper_ettm1_train.log
+========================================
+[2026-07-15 01:43:56] DONE paper_ettm1
+========================================
+[2026-07-15 01:43:56] START paper_traffic
+Log: logs/paper_traffic_train.log
+========================================
+[2026-07-15 01:54:29] DONE paper_traffic
+========================================
+[2026-07-15 01:54:29] START paper_ecl
+Log: logs/paper_ecl_train.log
+========================================
+[2026-07-15 02:04:37] DONE paper_ecl
+========================================
+[2026-07-15 02:04:37] START paper_wind
+Log: logs/paper_wind_train.log
+========================================
+[2026-07-15 02:21:49] DONE paper_wind
+========================================
+[2026-07-15 02:21:49] START paper_weather
+Log: logs/paper_weather_train.log
+========================================
+[2026-07-15 02:43:03] DONE paper_weather
+========================================
+[2026-07-15 02:43:03] START paper_caiso
+Log: logs/paper_caiso_train.log
+========================================
+[2026-07-15 03:15:50] DONE paper_caiso
+========================================
+[2026-07-15 03:15:50] START paper_nordpool
+Log: logs/paper_nordpool_train.log
+========================================
+[2026-07-15 03:35:39] DONE paper_nordpool
+=== All jobs finished: Wed Jul 15 03:35:39 CST 2026 ===
+No errors.

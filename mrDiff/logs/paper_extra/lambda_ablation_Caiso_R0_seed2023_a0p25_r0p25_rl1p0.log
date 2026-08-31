@@ -1,0 +1,107 @@
+Args in experiment:
+Namespace(random_seed=2023, itr=1, pretrain_epochs=2, train_epochs=200, sample_times=1, id_worst=-1, focus_variate=-1, evaluate=False, evaluate_vali=False, tag='lambda_ablation_Caiso_R0_seed2023_a0p25_r0p25_rl1p0', save_test_artifacts=False, test_checkpoint='checkpoint.pth', dataset='caiso', features='S', seq_len=720, label_len=720, pred_len=720, opt_loss_type='mse', model='DDPM', base_model='Linear', u_net_type='v0', vis_MTS_analysis=0, use_window_normalization=True, use_future_mixup=True, use_X0_in_THiDi=False, channel_independence=False, training_mode='ONE', smoothed_factors=[25, 51, 201], use_asr=True, num_stages=1, num_refine=0, use_asr_v3=False, residual_energy_ratio=0.8, use_asg=True, asg_mode='residual_safe', spectral_alpha=0.25, spectral_rho=0.25, rho_init=0.25, residual_lambda=1.0, lambda_gate=0.001, lambda_freq=0.01, interval=1000, ot_ode=True, beta_max=1.0, t0=0.0001, T=0.02, nfe=20, ablation_study_F_type='Linear', beta_schedule='cosine', beta_dist_alpha=-1, ablation_study_masking_type='none', ablation_study_masking_tau=0.9, beta_start=0.0001, beta_end=0.02, diff_steps=100, ddpm_inp_embed=64, ddpm_layers_inp=10, ddpm_dim_diff_steps=256, ddpm_channels_conv=128, ddpm_channels_fusion_I=256, ddpm_layers_I=5, ddpm_layers_II=10, dec_channel_nums=256, cond_ddpm_num_layers=5, cond_ddpm_channels_conv=256, type_sampler='dpm', parameterization='x_start', our_ddpm_clip=100, freq='h', embed='timeF', cols=None, target=-1, checkpoints='./checkpoints/', learning_rate=0.001, weight_decay=1e-05, lradj='3', pct_start=0.3, batch_size=32, test_batch_size=32, patience=10, num_workers=0, use_gpu=True, gpu=0, use_multi_gpu=False, devices='0', individual=True, kernel_size=25, affine=0, subtract_last=1, subtract_short_terms=0, inverse=False, use_ar_init=False, use_residual=True, uncertainty=False, norm_method='z_score', normtype=0)
+Use GPU: cuda:0 (visible as cuda:0)
+>>>>>>>start training : DDPM_caiso_ftS_sl720_ll720_pl720_lr0.001_bs32_invFalse_itr0_asrR0_asgG0p001_asgresidual_safe_a0p25_r0p25_rl1p0_lambda_ablation_Caiso_R0_seed2023_a0p25_r0p25_rl1p0>>>>>>>>>>>>>>>>>>>>>>>>>>
+>>> values (10, 74472)
+train/val/test:61344/6576/6552
+train 5000
+>>> values (10, 74472)
+train/val/test:61344/6576/6552
+val 65760
+>>> values (10, 74472)
+train/val/test:61344/6576/6552
+test 65520
+	iters: 100, epoch: 1 | loss: 0.3981112
+	speed: 0.0260s/iter; left time: 809.9189s
+Epoch: 1 cost time: 3.825556755065918
+Epoch: 1, Steps: 156 | Train Loss: 0.4895642 Vali Loss: 0.2679169 Vali MSE: 0.2679169 Vali MAE: 0.3379999
+Validation loss decreased (inf --> 0.267917).  Saving model ...
+Validation MAE decreased (inf --> 0.338000).  Saving MAE-selected model ...
+Updating learning rate to 0.001
+	iters: 100, epoch: 2 | loss: 0.2647983
+	speed: 0.0453s/iter; left time: 1402.2423s
+Epoch: 2 cost time: 2.9591312408447266
+Epoch: 2, Steps: 156 | Train Loss: 0.2684634 Vali Loss: 0.2529707 Vali MSE: 0.2529707 Vali MAE: 0.3169971
+Validation loss decreased (0.267917 --> 0.252971).  Saving model ...
+Validation MAE decreased (0.338000 --> 0.316997).  Saving MAE-selected model ...
+Updating learning rate to 0.001
+	iters: 100, epoch: 3 | loss: 0.3058698
+	speed: 0.0473s/iter; left time: 1455.2460s
+Epoch: 3 cost time: 3.6331589221954346
+Epoch: 3, Steps: 156 | Train Loss: 0.2335937 Vali Loss: 0.3016331 Vali MSE: 0.3016331 Vali MAE: 0.3407935
+EarlyStopping counter: 1 out of 10
+Updating learning rate to 0.001
+	iters: 100, epoch: 4 | loss: 0.4044671
+	speed: 0.0460s/iter; left time: 1408.7333s
+Epoch: 4 cost time: 3.5812413692474365
+Epoch: 4, Steps: 156 | Train Loss: 0.6543291 Vali Loss: 0.5941471 Vali MSE: 0.5941471 Vali MAE: 0.3686013
+EarlyStopping counter: 2 out of 10
+Updating learning rate to 0.001
+	iters: 100, epoch: 5 | loss: 0.1694822
+	speed: 0.0434s/iter; left time: 1322.7835s
+Epoch: 5 cost time: 3.5066778659820557
+Epoch: 5, Steps: 156 | Train Loss: 0.1754998 Vali Loss: 0.2735033 Vali MSE: 0.2735033 Vali MAE: 0.3217978
+EarlyStopping counter: 3 out of 10
+Updating learning rate to 0.001
+	iters: 100, epoch: 6 | loss: 0.1103288
+	speed: 0.0507s/iter; left time: 1535.8784s
+Epoch: 6 cost time: 3.191514730453491
+Epoch: 6, Steps: 156 | Train Loss: 0.1187257 Vali Loss: 0.2533162 Vali MSE: 0.2533162 Vali MAE: 0.3236670
+EarlyStopping counter: 4 out of 10
+Updating learning rate to 0.001
+	iters: 100, epoch: 7 | loss: 0.1064616
+	speed: 0.0500s/iter; left time: 1509.4211s
+Epoch: 7 cost time: 4.003170728683472
+Epoch: 7, Steps: 156 | Train Loss: 0.1501929 Vali Loss: 0.5030831 Vali MSE: 0.5030831 Vali MAE: 0.3745565
+EarlyStopping counter: 5 out of 10
+Updating learning rate to 0.001
+	iters: 100, epoch: 8 | loss: 0.0780920
+	speed: 0.0697s/iter; left time: 2091.6517s
+Epoch: 8 cost time: 4.038717031478882
+Epoch: 8, Steps: 156 | Train Loss: 0.1126691 Vali Loss: 0.2553937 Vali MSE: 0.2553937 Vali MAE: 0.3234019
+EarlyStopping counter: 6 out of 10
+Updating learning rate to 0.001
+	iters: 100, epoch: 9 | loss: 0.0983572
+	speed: 0.0550s/iter; left time: 1642.3272s
+Epoch: 9 cost time: 2.7621519565582275
+Epoch: 9, Steps: 156 | Train Loss: 0.1160346 Vali Loss: 0.2938595 Vali MSE: 0.2938595 Vali MAE: 0.3532335
+EarlyStopping counter: 7 out of 10
+Updating learning rate to 0.001
+	iters: 100, epoch: 10 | loss: 0.1551354
+	speed: 0.0361s/iter; left time: 1070.9996s
+Epoch: 10 cost time: 2.4358699321746826
+Epoch: 10, Steps: 156 | Train Loss: 0.0949616 Vali Loss: 0.3016179 Vali MSE: 0.3016179 Vali MAE: 0.3541038
+EarlyStopping counter: 8 out of 10
+Updating learning rate to 0.0001
+	iters: 100, epoch: 11 | loss: 0.0645939
+	speed: 0.0358s/iter; left time: 1057.4690s
+Epoch: 11 cost time: 2.9859001636505127
+Epoch: 11, Steps: 156 | Train Loss: 0.0795981 Vali Loss: 0.3150449 Vali MSE: 0.3150449 Vali MAE: 0.3643239
+EarlyStopping counter: 9 out of 10
+Updating learning rate to 0.0001
+	iters: 100, epoch: 12 | loss: 0.1013567
+	speed: 0.0389s/iter; left time: 1143.9357s
+Epoch: 12 cost time: 2.6285226345062256
+Epoch: 12, Steps: 156 | Train Loss: 0.0761039 Vali Loss: 0.2973409 Vali MSE: 0.2973409 Vali MAE: 0.3457727
+EarlyStopping counter: 10 out of 10
+Early stopping
+>>>>>>>testing : DDPM_caiso_ftS_sl720_ll720_pl720_lr0.001_bs32_invFalse_itr0_asrR0_asgG0p001_asgresidual_safe_a0p25_r0p25_rl1p0_lambda_ablation_Caiso_R0_seed2023_a0p25_r0p25_rl1p0<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<
+>>> values (10, 74472)
+train/val/test:61344/6576/6552
+test 65520
+loading model
+Elapsed time: 5.37 ms
+Elapsed time: 5.41 ms
+Elapsed time: 7.71 ms
+Elapsed time: 6.84 ms
+Elapsed time: 5.03 ms
+>>------------------> (65520, 720, 1) (65520, 720, 1)
+mae: 0.24006012082099915, mse: 0.15216156840324402, rmse: 0.39007893204689026, mape: 1.158875823020935, mspe: 2108.637939453125, rse: 0.48052841424942017, corr: 1.5445764064788818, nrmse: 0.02591278776526451
+Final mean normed: 
+> mae:0.2401, std:0.0000
+> mse:0.1522, std:0.0000
+> rmse:0.3901, std:0.0000
+> mape:1.1589, std:0.0000
+> rse:0.4805, std:0.0000
+> corr:1.5446, std:0.0000
+> nrmse:0.0259, std:0.0000

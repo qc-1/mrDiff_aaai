@@ -1,0 +1,53 @@
+Args in experiment:
+Namespace(random_seed=2023, itr=1, pretrain_epochs=2, train_epochs=1, sample_times=1, id_worst=-1, focus_variate=-1, evaluate=False, tag='smoke_ecl', dataset='autoformer_ECL', features='S', seq_len=336, label_len=336, pred_len=168, opt_loss_type='mse', model='DDPM', base_model='Linear', u_net_type='v0', vis_MTS_analysis=0, use_window_normalization=True, use_future_mixup=True, use_X0_in_THiDi=False, channel_independence=False, training_mode='ONE', smoothed_factors=[5, 25, 51], interval=1000, ot_ode=True, beta_max=1.0, t0=0.0001, T=0.02, nfe=20, ablation_study_F_type='Linear', beta_schedule='cosine', beta_dist_alpha=-1, ablation_study_masking_type='none', ablation_study_masking_tau=0.9, beta_start=0.0001, beta_end=0.02, diff_steps=100, ddpm_inp_embed=64, ddpm_layers_inp=10, ddpm_dim_diff_steps=256, ddpm_channels_conv=128, ddpm_channels_fusion_I=256, ddpm_layers_I=5, ddpm_layers_II=10, dec_channel_nums=256, cond_ddpm_num_layers=5, cond_ddpm_channels_conv=256, type_sampler='dpm', parameterization='x_start', our_ddpm_clip=100, freq='h', embed='timeF', cols=None, target=-1, checkpoints='./checkpoints/', learning_rate=0.001, weight_decay=1e-05, lradj='3', pct_start=0.3, batch_size=64, test_batch_size=32, patience=10, num_workers=0, use_gpu=True, gpu=0, use_multi_gpu=False, devices='0', individual=True, kernel_size=25, affine=0, subtract_last=1, subtract_short_terms=0, inverse=False, use_ar_init=False, use_residual=True, uncertainty=False, norm_method='z_score', normtype=0)
+Use GPU: cuda:0
+>>>>>>>start training : DDPM_autoformer_ECL_ftS_sl336_ll336_pl168_lr0.001_bs64_invFalse_itr0_smoke_ecl>>>>>>>>>>>>>>>>>>>>>>>>>>
+train 17909
+val 2465
+test 5093
+	iters: 100, epoch: 1 | loss: 0.2300894
+	speed: 0.0910s/iter; left time: 16.3795s
+	iters: 200, epoch: 1 | loss: 0.1600765
+	speed: 0.0783s/iter; left time: 6.2660s
+Epoch: 1 cost time: 22.231913566589355
+Epoch: 1, Steps: 279 | Train Loss: 0.2585473 Vali Loss: 0.2984075
+Validation loss decreased (inf --> 0.298407).  Saving model ...
+Updating learning rate to 0.001
+>>>>>>>testing : DDPM_autoformer_ECL_ftS_sl336_ll336_pl168_lr0.001_bs64_invFalse_itr0_smoke_ecl<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<
+test 5093
+loading model
+Elapsed time: 56.96 ms
+./checkpoints/DDPM_autoformer_ECL_ftS_sl336_ll336_pl168_lr0.001_bs64_invFalse_itr0_smoke_ecl/0.png
+Elapsed time: 55.59 ms
+./checkpoints/DDPM_autoformer_ECL_ftS_sl336_ll336_pl168_lr0.001_bs64_invFalse_itr0_smoke_ecl/1.png
+Elapsed time: 56.68 ms
+./checkpoints/DDPM_autoformer_ECL_ftS_sl336_ll336_pl168_lr0.001_bs64_invFalse_itr0_smoke_ecl/2.png
+Elapsed time: 63.79 ms
+./checkpoints/DDPM_autoformer_ECL_ftS_sl336_ll336_pl168_lr0.001_bs64_invFalse_itr0_smoke_ecl/3.png
+Elapsed time: 68.27 ms
+./checkpoints/DDPM_autoformer_ECL_ftS_sl336_ll336_pl168_lr0.001_bs64_invFalse_itr0_smoke_ecl/4.png
+./checkpoints/DDPM_autoformer_ECL_ftS_sl336_ll336_pl168_lr0.001_bs64_invFalse_itr0_smoke_ecl/5.png
+./checkpoints/DDPM_autoformer_ECL_ftS_sl336_ll336_pl168_lr0.001_bs64_invFalse_itr0_smoke_ecl/6.png
+./checkpoints/DDPM_autoformer_ECL_ftS_sl336_ll336_pl168_lr0.001_bs64_invFalse_itr0_smoke_ecl/7.png
+./checkpoints/DDPM_autoformer_ECL_ftS_sl336_ll336_pl168_lr0.001_bs64_invFalse_itr0_smoke_ecl/8.png
+./checkpoints/DDPM_autoformer_ECL_ftS_sl336_ll336_pl168_lr0.001_bs64_invFalse_itr0_smoke_ecl/9.png
+./checkpoints/DDPM_autoformer_ECL_ftS_sl336_ll336_pl168_lr0.001_bs64_invFalse_itr0_smoke_ecl/10.png
+./checkpoints/DDPM_autoformer_ECL_ftS_sl336_ll336_pl168_lr0.001_bs64_invFalse_itr0_smoke_ecl/11.png
+./checkpoints/DDPM_autoformer_ECL_ftS_sl336_ll336_pl168_lr0.001_bs64_invFalse_itr0_smoke_ecl/12.png
+./checkpoints/DDPM_autoformer_ECL_ftS_sl336_ll336_pl168_lr0.001_bs64_invFalse_itr0_smoke_ecl/13.png
+./checkpoints/DDPM_autoformer_ECL_ftS_sl336_ll336_pl168_lr0.001_bs64_invFalse_itr0_smoke_ecl/14.png
+./checkpoints/DDPM_autoformer_ECL_ftS_sl336_ll336_pl168_lr0.001_bs64_invFalse_itr0_smoke_ecl/15.png
+./checkpoints/DDPM_autoformer_ECL_ftS_sl336_ll336_pl168_lr0.001_bs64_invFalse_itr0_smoke_ecl/16.png
+./checkpoints/DDPM_autoformer_ECL_ftS_sl336_ll336_pl168_lr0.001_bs64_invFalse_itr0_smoke_ecl/17.png
+./checkpoints/DDPM_autoformer_ECL_ftS_sl336_ll336_pl168_lr0.001_bs64_invFalse_itr0_smoke_ecl/18.png
+./checkpoints/DDPM_autoformer_ECL_ftS_sl336_ll336_pl168_lr0.001_bs64_invFalse_itr0_smoke_ecl/19.png
+>>------------------> (5093, 168, 1) (5093, 168, 1)
+mae: 0.5221184492111206, mse: 0.5559184551239014, rmse: 0.7455993890762329, mape: 2.506303071975708, mspe: 657.7357788085938, rse: 0.7268277406692505, corr: 0.3671334683895111, nrmse: 0.10179271548986435
+Final mean normed: 
+> mae:0.5221, std:0.0000
+> mse:0.5559, std:0.0000
+> rmse:0.7456, std:0.0000
+> mape:2.5063, std:0.0000
+> rse:0.7268, std:0.0000
+> corr:0.3671, std:0.0000
+> nrmse:0.1018, std:0.0000

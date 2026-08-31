@@ -1,0 +1,43 @@
+Grid search root: /root/mrDiff/mrDiff
+Results CSV: /root/mrDiff/mrDiff/results/grid_search.csv
+Phase: M | workers: 4 | gpus: [4, 5, 6, 7] | pipeline: False
+
+=== Running 9 jobs with 4 parallel workers (gpus=[4, 5, 6, 7]) ===
+
+>>> START M/Exchange L=96 tag=grid_Exchange_L96_S51_201_ftM_M
+
+>>> START M/ETTh1 L=720 tag=grid_ETTh1_L720_S5_25_51_201_ftM_M
+  [run] grid_Exchange_L96_S51_201_ftM_M bs=64 physical_gpu=4 visible_gpu=0
+
+>>> START M/ETTm1 L=1440 tag=grid_ETTm1_L1440_S25_51_201_ftM_M
+
+>>> START M/Electricity L=720 tag=grid_Electricity_L720_S25_51_ftM_M
+  [run] grid_ETTh1_L720_S5_25_51_201_ftM_M bs=64 physical_gpu=5 visible_gpu=0
+  [run] grid_ETTm1_L1440_S25_51_201_ftM_M bs=64 physical_gpu=6 visible_gpu=0
+  [run] grid_Electricity_L720_S25_51_ftM_M bs=8 physical_gpu=7 visible_gpu=0
+<<< DONE  M/Exchange L=96 tag=grid_Exchange_L96_S51_201_ftM_M status=success vali=0.0218068 mae=0.09401214122772217
+
+>>> START M/Traffic L=1440 tag=grid_Traffic_L1440_S51_201_ftM_M
+  [run] grid_Traffic_L1440_S51_201_ftM_M bs=8 physical_gpu=4 visible_gpu=0
+<<< DONE  M/ETTh1 L=720 tag=grid_ETTh1_L720_S5_25_51_201_ftM_M status=success vali=0.9372054 mae=0.4888468086719513
+
+>>> START M/Wind L=720 tag=grid_Wind_L720_S5_25_51_201_ftM_M
+  [run] grid_Wind_L720_S5_25_51_201_ftM_M bs=64 physical_gpu=5 visible_gpu=0
+<<< DONE  M/ETTm1 L=1440 tag=grid_ETTm1_L1440_S25_51_201_ftM_M status=success vali=0.500217 mae=0.42622074484825134
+
+>>> START M/Weather L=720 tag=grid_Weather_L720_S25_51_201_ftM_M
+  [run] grid_Weather_L720_S25_51_201_ftM_M bs=32 physical_gpu=6 visible_gpu=0
+<<< DONE  M/Wind L=720 tag=grid_Wind_L720_S5_25_51_201_ftM_M status=success vali=0.932568 mae=0.7497023940086365
+
+>>> START M/Caiso L=720 tag=grid_Caiso_L720_S25_51_201_ftM_M
+  [run] grid_Caiso_L720_S25_51_201_ftM_M bs=32 physical_gpu=7 visible_gpu=0
+<<< DONE  M/Weather L=720 tag=grid_Weather_L720_S25_51_201_ftM_M status=success vali=0.6307475 mae=0.6980374455451965
+
+>>> START M/NorPool L=1440 tag=grid_NorPool_L1440_S25_51_201_ftM_M
+  [run] grid_NorPool_L1440_S25_51_201_ftM_M bs=32 physical_gpu=4 visible_gpu=0
+<<< DONE  M/Caiso L=720 tag=grid_Caiso_L720_S25_51_201_ftM_M status=success vali=0.2223162 mae=0.43616238236427307
+<<< DONE  M/NorPool L=1440 tag=grid_NorPool_L1440_S25_51_201_ftM_M status=success vali=0.5191486 mae=0.6559403538703918
+<<< DONE  M/Electricity L=720 tag=grid_Electricity_L720_S25_51_ftM_M status=success vali=0.1473505 mae=0.28015241026878357
+<<< DONE  M/Traffic L=1440 tag=grid_Traffic_L1440_S51_201_ftM_M status=success vali=0.4408838 mae=0.38266175985336304
+
+Done. Results in /root/mrDiff/mrDiff/results/grid_search.csv

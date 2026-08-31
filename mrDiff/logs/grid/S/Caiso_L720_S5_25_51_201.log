@@ -1,0 +1,227 @@
+Args in experiment:
+Namespace(random_seed=2023, itr=1, pretrain_epochs=2, train_epochs=200, sample_times=1, id_worst=-1, focus_variate=-1, evaluate=False, tag='grid_Caiso_L720_S5_25_51_201_ftS_S', dataset='caiso', features='S', seq_len=720, label_len=720, pred_len=720, opt_loss_type='mse', model='DDPM', base_model='Linear', u_net_type='v0', vis_MTS_analysis=0, use_window_normalization=True, use_future_mixup=True, use_X0_in_THiDi=False, channel_independence=False, training_mode='ONE', smoothed_factors=[5, 25, 51, 201], interval=1000, ot_ode=True, beta_max=1.0, t0=0.0001, T=0.02, nfe=20, ablation_study_F_type='Linear', beta_schedule='cosine', beta_dist_alpha=-1, ablation_study_masking_type='none', ablation_study_masking_tau=0.9, beta_start=0.0001, beta_end=0.02, diff_steps=100, ddpm_inp_embed=64, ddpm_layers_inp=10, ddpm_dim_diff_steps=256, ddpm_channels_conv=128, ddpm_channels_fusion_I=256, ddpm_layers_I=5, ddpm_layers_II=10, dec_channel_nums=256, cond_ddpm_num_layers=5, cond_ddpm_channels_conv=256, type_sampler='dpm', parameterization='x_start', our_ddpm_clip=100, freq='h', embed='timeF', cols=None, target=-1, checkpoints='./checkpoints/', learning_rate=0.001, weight_decay=1e-05, lradj='3', pct_start=0.3, batch_size=32, test_batch_size=32, patience=10, num_workers=0, use_gpu=True, gpu=0, use_multi_gpu=False, devices='0', individual=True, kernel_size=25, affine=0, subtract_last=1, subtract_short_terms=0, inverse=False, use_ar_init=False, use_residual=True, uncertainty=False, norm_method='z_score', normtype=0)
+Use GPU: cuda:0
+>>>>>>>start training : DDPM_caiso_ftS_sl720_ll720_pl720_lr0.001_bs32_invFalse_itr0_grid_Caiso_L720_S5_25_51_201_ftS_S>>>>>>>>>>>>>>>>>>>>>>>>>>
+>>> values (10, 74472)
+train/val/test:61344/6576/6552
+train 5000
+>>> values (10, 74472)
+train/val/test:61344/6576/6552
+val 65760
+>>> values (10, 74472)
+train/val/test:61344/6576/6552
+test 65520
+	iters: 100, epoch: 1 | loss: 0.3004316
+	speed: 0.1073s/iter; left time: 3337.5264s
+Epoch: 1 cost time: 15.146992444992065
+Epoch: 1, Steps: 156 | Train Loss: 0.3623287 Vali Loss: 0.2791692
+Validation loss decreased (inf --> 0.279169).  Saving model ...
+Updating learning rate to 0.001
+	iters: 100, epoch: 2 | loss: 0.1695670
+	speed: 0.3027s/iter; left time: 9366.6352s
+Epoch: 2 cost time: 14.509109735488892
+Epoch: 2, Steps: 156 | Train Loss: 0.1642742 Vali Loss: 0.2309501
+Validation loss decreased (0.279169 --> 0.230950).  Saving model ...
+Updating learning rate to 0.001
+	iters: 100, epoch: 3 | loss: 0.1329486
+	speed: 0.3028s/iter; left time: 9322.4526s
+Epoch: 3 cost time: 14.41737413406372
+Epoch: 3, Steps: 156 | Train Loss: 0.1232338 Vali Loss: 0.7410836
+EarlyStopping counter: 1 out of 10
+Updating learning rate to 0.001
+	iters: 100, epoch: 4 | loss: 0.3407278
+	speed: 0.2966s/iter; left time: 9085.0606s
+Epoch: 4 cost time: 14.27140212059021
+Epoch: 4, Steps: 156 | Train Loss: 0.8784345 Vali Loss: 5.8042555
+EarlyStopping counter: 2 out of 10
+Updating learning rate to 0.001
+	iters: 100, epoch: 5 | loss: 0.0872172
+	speed: 0.2951s/iter; left time: 8992.9705s
+Epoch: 5 cost time: 13.54822063446045
+Epoch: 5, Steps: 156 | Train Loss: 0.1031561 Vali Loss: 0.2927109
+EarlyStopping counter: 3 out of 10
+Updating learning rate to 0.001
+	iters: 100, epoch: 6 | loss: 0.0474365
+	speed: 0.2844s/iter; left time: 8624.1885s
+Epoch: 6 cost time: 12.859625577926636
+Epoch: 6, Steps: 156 | Train Loss: 0.0591537 Vali Loss: 0.2497101
+EarlyStopping counter: 4 out of 10
+Updating learning rate to 0.001
+	iters: 100, epoch: 7 | loss: 0.0408517
+	speed: 0.2832s/iter; left time: 8543.9206s
+Epoch: 7 cost time: 12.975374221801758
+Epoch: 7, Steps: 156 | Train Loss: 0.0639770 Vali Loss: 0.8975281
+EarlyStopping counter: 5 out of 10
+Updating learning rate to 0.001
+	iters: 100, epoch: 8 | loss: 0.0353162
+	speed: 0.2837s/iter; left time: 8514.3163s
+Epoch: 8 cost time: 12.923952341079712
+Epoch: 8, Steps: 156 | Train Loss: 0.0484969 Vali Loss: 0.2561903
+EarlyStopping counter: 6 out of 10
+Updating learning rate to 0.001
+	iters: 100, epoch: 9 | loss: 0.0323477
+	speed: 0.2841s/iter; left time: 8482.1888s
+Epoch: 9 cost time: 12.98274540901184
+Epoch: 9, Steps: 156 | Train Loss: 0.0403312 Vali Loss: 0.2168390
+Validation loss decreased (0.230950 --> 0.216839).  Saving model ...
+Updating learning rate to 0.001
+	iters: 100, epoch: 10 | loss: 0.0718638
+	speed: 0.2902s/iter; left time: 8618.2963s
+Epoch: 10 cost time: 13.013030052185059
+Epoch: 10, Steps: 156 | Train Loss: 0.0347051 Vali Loss: 0.2620428
+EarlyStopping counter: 1 out of 10
+Updating learning rate to 0.0001
+	iters: 100, epoch: 11 | loss: 0.0235187
+	speed: 0.2878s/iter; left time: 8501.8870s
+Epoch: 11 cost time: 13.654512643814087
+Epoch: 11, Steps: 156 | Train Loss: 0.0286203 Vali Loss: 0.2889528
+EarlyStopping counter: 2 out of 10
+Updating learning rate to 0.0001
+	iters: 100, epoch: 12 | loss: 0.0237863
+	speed: 0.2920s/iter; left time: 8581.1037s
+Epoch: 12 cost time: 14.343494176864624
+Epoch: 12, Steps: 156 | Train Loss: 0.0273230 Vali Loss: 0.2666116
+EarlyStopping counter: 3 out of 10
+Updating learning rate to 0.0001
+	iters: 100, epoch: 13 | loss: 0.0361117
+	speed: 0.2960s/iter; left time: 8650.7044s
+Epoch: 13 cost time: 14.36166501045227
+Epoch: 13, Steps: 156 | Train Loss: 0.0287982 Vali Loss: 0.2960472
+EarlyStopping counter: 4 out of 10
+Updating learning rate to 0.0001
+	iters: 100, epoch: 14 | loss: 0.0241991
+	speed: 0.2969s/iter; left time: 8631.3225s
+Epoch: 14 cost time: 14.265042543411255
+Epoch: 14, Steps: 156 | Train Loss: 0.0273018 Vali Loss: 0.2700157
+EarlyStopping counter: 5 out of 10
+Updating learning rate to 0.0001
+	iters: 100, epoch: 15 | loss: 0.0224867
+	speed: 0.2964s/iter; left time: 8571.9144s
+Epoch: 15 cost time: 14.399353265762329
+Epoch: 15, Steps: 156 | Train Loss: 0.0255944 Vali Loss: 0.2080520
+Validation loss decreased (0.216839 --> 0.208052).  Saving model ...
+Updating learning rate to 0.0001
+	iters: 100, epoch: 16 | loss: 0.0213991
+	speed: 0.2992s/iter; left time: 8604.6397s
+Epoch: 16 cost time: 14.389121055603027
+Epoch: 16, Steps: 156 | Train Loss: 0.0252989 Vali Loss: 0.2558551
+EarlyStopping counter: 1 out of 10
+Updating learning rate to 0.0001
+	iters: 100, epoch: 17 | loss: 0.0339789
+	speed: 0.2967s/iter; left time: 8487.0394s
+Epoch: 17 cost time: 14.424806833267212
+Epoch: 17, Steps: 156 | Train Loss: 0.0246946 Vali Loss: 0.2290171
+EarlyStopping counter: 2 out of 10
+Updating learning rate to 0.0001
+	iters: 100, epoch: 18 | loss: 0.0248738
+	speed: 0.2951s/iter; left time: 8395.7587s
+Epoch: 18 cost time: 13.96801495552063
+Epoch: 18, Steps: 156 | Train Loss: 0.0244754 Vali Loss: 0.2244445
+EarlyStopping counter: 3 out of 10
+Updating learning rate to 0.0001
+	iters: 100, epoch: 19 | loss: 0.0228361
+	speed: 0.2933s/iter; left time: 8299.5981s
+Epoch: 19 cost time: 14.317668199539185
+Epoch: 19, Steps: 156 | Train Loss: 0.0392037 Vali Loss: 0.1915730
+Validation loss decreased (0.208052 --> 0.191573).  Saving model ...
+Updating learning rate to 0.0001
+	iters: 100, epoch: 20 | loss: 0.0248542
+	speed: 0.2933s/iter; left time: 8252.0410s
+Epoch: 20 cost time: 13.815716981887817
+Epoch: 20, Steps: 156 | Train Loss: 0.0326423 Vali Loss: 0.3004546
+EarlyStopping counter: 1 out of 10
+Updating learning rate to 0.0001
+	iters: 100, epoch: 21 | loss: 0.0197566
+	speed: 0.2935s/iter; left time: 8212.9205s
+Epoch: 21 cost time: 14.48404335975647
+Epoch: 21, Steps: 156 | Train Loss: 0.0242373 Vali Loss: 0.2613661
+EarlyStopping counter: 2 out of 10
+Updating learning rate to 0.0001
+	iters: 100, epoch: 22 | loss: 0.0445139
+	speed: 0.2972s/iter; left time: 8269.1654s
+Epoch: 22 cost time: 14.5162353515625
+Epoch: 22, Steps: 156 | Train Loss: 0.0595224 Vali Loss: 0.3062497
+EarlyStopping counter: 3 out of 10
+Updating learning rate to 0.0001
+	iters: 100, epoch: 23 | loss: 0.0555643
+	speed: 0.2955s/iter; left time: 8177.3563s
+Epoch: 23 cost time: 14.337355136871338
+Epoch: 23, Steps: 156 | Train Loss: 0.0331814 Vali Loss: 0.3144024
+EarlyStopping counter: 4 out of 10
+Updating learning rate to 0.0001
+	iters: 100, epoch: 24 | loss: 0.0303985
+	speed: 0.2952s/iter; left time: 8121.4302s
+Epoch: 24 cost time: 14.367101669311523
+Epoch: 24, Steps: 156 | Train Loss: 0.0248356 Vali Loss: 0.2802188
+EarlyStopping counter: 5 out of 10
+Updating learning rate to 0.0001
+	iters: 100, epoch: 25 | loss: 0.0199300
+	speed: 0.2959s/iter; left time: 8094.7043s
+Epoch: 25 cost time: 14.49664831161499
+Epoch: 25, Steps: 156 | Train Loss: 0.0230477 Vali Loss: 0.2259770
+EarlyStopping counter: 6 out of 10
+Updating learning rate to 0.0001
+	iters: 100, epoch: 26 | loss: 0.0303141
+	speed: 0.2943s/iter; left time: 8004.2243s
+Epoch: 26 cost time: 14.371516704559326
+Epoch: 26, Steps: 156 | Train Loss: 0.0445977 Vali Loss: 0.2603018
+EarlyStopping counter: 7 out of 10
+Updating learning rate to 0.0001
+	iters: 100, epoch: 27 | loss: 0.0199728
+	speed: 0.2956s/iter; left time: 7995.4776s
+Epoch: 27 cost time: 14.646303653717041
+Epoch: 27, Steps: 156 | Train Loss: 0.0223149 Vali Loss: 0.2575247
+EarlyStopping counter: 8 out of 10
+Updating learning rate to 0.0001
+	iters: 100, epoch: 28 | loss: 0.0175733
+	speed: 0.2964s/iter; left time: 7969.4410s
+Epoch: 28 cost time: 14.46973204612732
+Epoch: 28, Steps: 156 | Train Loss: 0.0226018 Vali Loss: 0.2571453
+EarlyStopping counter: 9 out of 10
+Updating learning rate to 0.0001
+	iters: 100, epoch: 29 | loss: 0.0256651
+	speed: 0.2960s/iter; left time: 7912.9158s
+Epoch: 29 cost time: 14.48131251335144
+Epoch: 29, Steps: 156 | Train Loss: 0.0215812 Vali Loss: 0.2163440
+EarlyStopping counter: 10 out of 10
+Early stopping
+>>>>>>>testing : DDPM_caiso_ftS_sl720_ll720_pl720_lr0.001_bs32_invFalse_itr0_grid_Caiso_L720_S5_25_51_201_ftS_S<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<
+>>> values (10, 74472)
+train/val/test:61344/6576/6552
+test 65520
+loading model
+Elapsed time: 68.64 ms
+./checkpoints/DDPM_caiso_ftS_sl720_ll720_pl720_lr0.001_bs32_invFalse_itr0_grid_Caiso_L720_S5_25_51_201_ftS_S/0.png
+Elapsed time: 69.70 ms
+./checkpoints/DDPM_caiso_ftS_sl720_ll720_pl720_lr0.001_bs32_invFalse_itr0_grid_Caiso_L720_S5_25_51_201_ftS_S/1.png
+Elapsed time: 69.57 ms
+./checkpoints/DDPM_caiso_ftS_sl720_ll720_pl720_lr0.001_bs32_invFalse_itr0_grid_Caiso_L720_S5_25_51_201_ftS_S/2.png
+Elapsed time: 69.13 ms
+./checkpoints/DDPM_caiso_ftS_sl720_ll720_pl720_lr0.001_bs32_invFalse_itr0_grid_Caiso_L720_S5_25_51_201_ftS_S/3.png
+Elapsed time: 70.77 ms
+./checkpoints/DDPM_caiso_ftS_sl720_ll720_pl720_lr0.001_bs32_invFalse_itr0_grid_Caiso_L720_S5_25_51_201_ftS_S/4.png
+./checkpoints/DDPM_caiso_ftS_sl720_ll720_pl720_lr0.001_bs32_invFalse_itr0_grid_Caiso_L720_S5_25_51_201_ftS_S/5.png
+./checkpoints/DDPM_caiso_ftS_sl720_ll720_pl720_lr0.001_bs32_invFalse_itr0_grid_Caiso_L720_S5_25_51_201_ftS_S/6.png
+./checkpoints/DDPM_caiso_ftS_sl720_ll720_pl720_lr0.001_bs32_invFalse_itr0_grid_Caiso_L720_S5_25_51_201_ftS_S/7.png
+./checkpoints/DDPM_caiso_ftS_sl720_ll720_pl720_lr0.001_bs32_invFalse_itr0_grid_Caiso_L720_S5_25_51_201_ftS_S/8.png
+./checkpoints/DDPM_caiso_ftS_sl720_ll720_pl720_lr0.001_bs32_invFalse_itr0_grid_Caiso_L720_S5_25_51_201_ftS_S/9.png
+./checkpoints/DDPM_caiso_ftS_sl720_ll720_pl720_lr0.001_bs32_invFalse_itr0_grid_Caiso_L720_S5_25_51_201_ftS_S/10.png
+./checkpoints/DDPM_caiso_ftS_sl720_ll720_pl720_lr0.001_bs32_invFalse_itr0_grid_Caiso_L720_S5_25_51_201_ftS_S/11.png
+./checkpoints/DDPM_caiso_ftS_sl720_ll720_pl720_lr0.001_bs32_invFalse_itr0_grid_Caiso_L720_S5_25_51_201_ftS_S/12.png
+./checkpoints/DDPM_caiso_ftS_sl720_ll720_pl720_lr0.001_bs32_invFalse_itr0_grid_Caiso_L720_S5_25_51_201_ftS_S/13.png
+./checkpoints/DDPM_caiso_ftS_sl720_ll720_pl720_lr0.001_bs32_invFalse_itr0_grid_Caiso_L720_S5_25_51_201_ftS_S/14.png
+./checkpoints/DDPM_caiso_ftS_sl720_ll720_pl720_lr0.001_bs32_invFalse_itr0_grid_Caiso_L720_S5_25_51_201_ftS_S/15.png
+./checkpoints/DDPM_caiso_ftS_sl720_ll720_pl720_lr0.001_bs32_invFalse_itr0_grid_Caiso_L720_S5_25_51_201_ftS_S/16.png
+./checkpoints/DDPM_caiso_ftS_sl720_ll720_pl720_lr0.001_bs32_invFalse_itr0_grid_Caiso_L720_S5_25_51_201_ftS_S/17.png
+./checkpoints/DDPM_caiso_ftS_sl720_ll720_pl720_lr0.001_bs32_invFalse_itr0_grid_Caiso_L720_S5_25_51_201_ftS_S/18.png
+./checkpoints/DDPM_caiso_ftS_sl720_ll720_pl720_lr0.001_bs32_invFalse_itr0_grid_Caiso_L720_S5_25_51_201_ftS_S/19.png
+>>------------------> (65520, 720, 1) (65520, 720, 1)
+mae: 0.2352360188961029, mse: 0.1534404158592224, rmse: 0.3917147219181061, mape: 1.1551100015640259, mspe: 2516.005859375, rse: 0.4821957051753998, corr: 1.5512681007385254, nrmse: 0.026021452620625496
+Final mean normed: 
+> mae:0.2352, std:0.0000
+> mse:0.1534, std:0.0000
+> rmse:0.3917, std:0.0000
+> mape:1.1551, std:0.0000
+> rse:0.4822, std:0.0000
+> corr:1.5513, std:0.0000
+> nrmse:0.0260, std:0.0000

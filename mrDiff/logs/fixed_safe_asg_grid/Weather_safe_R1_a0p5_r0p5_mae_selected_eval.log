@@ -1,0 +1,14 @@
+Args in experiment:
+Namespace(random_seed=2023, itr=1, pretrain_epochs=2, train_epochs=200, sample_times=1, id_worst=-1, focus_variate=-1, evaluate=True, evaluate_vali=False, tag='fixed_safe_grid_Weather_R1_a0p5_r0p5', save_test_artifacts=False, test_checkpoint='checkpoint_vali_mae.pth', dataset='autoformer_weather', features='S', seq_len=720, label_len=720, pred_len=672, opt_loss_type='mse', model='DDPM', base_model='Linear', u_net_type='v0', vis_MTS_analysis=0, use_window_normalization=True, use_future_mixup=True, use_X0_in_THiDi=False, channel_independence=False, training_mode='ONE', smoothed_factors=[25, 51, 201], use_asr=True, num_stages=2, num_refine=1, use_asr_v3=False, residual_energy_ratio=0.8, use_asg=True, asg_mode='safe', spectral_alpha=0.5, spectral_rho=0.5, rho_init=0.25, lambda_gate=0.001, lambda_freq=0.01, interval=1000, ot_ode=True, beta_max=1.0, t0=0.0001, T=0.02, nfe=20, ablation_study_F_type='Linear', beta_schedule='cosine', beta_dist_alpha=-1, ablation_study_masking_type='none', ablation_study_masking_tau=0.9, beta_start=0.0001, beta_end=0.02, diff_steps=100, ddpm_inp_embed=64, ddpm_layers_inp=10, ddpm_dim_diff_steps=256, ddpm_channels_conv=128, ddpm_channels_fusion_I=256, ddpm_layers_I=5, ddpm_layers_II=10, dec_channel_nums=256, cond_ddpm_num_layers=5, cond_ddpm_channels_conv=256, type_sampler='dpm', parameterization='x_start', our_ddpm_clip=100, freq='h', embed='timeF', cols=None, target=-1, checkpoints='./checkpoints/', learning_rate=0.001, weight_decay=1e-05, lradj='3', pct_start=0.3, batch_size=32, test_batch_size=32, patience=10, num_workers=0, use_gpu=True, gpu=0, use_multi_gpu=False, devices='0', individual=True, kernel_size=25, affine=0, subtract_last=1, subtract_short_terms=0, inverse=False, use_ar_init=False, use_residual=True, uncertainty=False, norm_method='z_score', normtype=0)
+Use GPU: cuda:0 (visible as cuda:0)
+>>>>>>>testing : DDPM_autoformer_weather_ftS_sl720_ll720_pl672_lr0.001_bs32_invFalse_itr0_asrR1_asgG0p001_asgsafe_a0p5_r0p5_fixed_safe_grid_Weather_R1_a0p5_r0p5<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<
+test 9868
+loading model
+Elapsed time: 24.33 ms
+Elapsed time: 10.29 ms
+Elapsed time: 10.14 ms
+Elapsed time: 10.06 ms
+Elapsed time: 10.24 ms
+>>------------------> (9868, 672, 1) (9868, 672, 1)
+mae: 0.08343932777643204, mse: 0.014123067259788513, rmse: 0.11884050816297531, mape: 1.7615379095077515, mspe: 10.507759094238281, rse: 2.7553141117095947, corr: 0.12285158783197403, nrmse: 0.38376495242118835
+Final mean mae:0.08343932777643204, mse:0.014123067259788513, rmse:0.11884050816297531, mape:1.7615379095077515, mspe:10.507759094238281, rse:2.7553141117095947, corr:0.12285158783197403, nrmse:0.38376495242118835

@@ -1,0 +1,119 @@
+Args in experiment:
+Namespace(random_seed=2023, itr=1, pretrain_epochs=2, train_epochs=200, sample_times=1, id_worst=-1, focus_variate=-1, evaluate=False, tag='asr_v2_NorPool_R0', dataset='production', features='S', seq_len=1440, label_len=1440, pred_len=720, opt_loss_type='mse', model='DDPM', base_model='Linear', u_net_type='v0', vis_MTS_analysis=0, use_window_normalization=True, use_future_mixup=True, use_X0_in_THiDi=False, channel_independence=False, training_mode='ONE', smoothed_factors=[25, 51, 201], use_asr=True, num_stages=1, num_refine=0, lambda_freq=0.01, interval=1000, ot_ode=True, beta_max=1.0, t0=0.0001, T=0.02, nfe=20, ablation_study_F_type='Linear', beta_schedule='cosine', beta_dist_alpha=-1, ablation_study_masking_type='none', ablation_study_masking_tau=0.9, beta_start=0.0001, beta_end=0.02, diff_steps=100, ddpm_inp_embed=64, ddpm_layers_inp=10, ddpm_dim_diff_steps=256, ddpm_channels_conv=128, ddpm_channels_fusion_I=256, ddpm_layers_I=5, ddpm_layers_II=10, dec_channel_nums=256, cond_ddpm_num_layers=5, cond_ddpm_channels_conv=256, type_sampler='dpm', parameterization='x_start', our_ddpm_clip=100, freq='h', embed='timeF', cols=None, target=-1, checkpoints='./checkpoints/', learning_rate=0.001, weight_decay=1e-05, lradj='3', pct_start=0.3, batch_size=32, test_batch_size=32, patience=10, num_workers=0, use_gpu=True, gpu=0, use_multi_gpu=False, devices='0', individual=True, kernel_size=25, affine=0, subtract_last=1, subtract_short_terms=0, inverse=False, use_ar_init=False, use_residual=True, uncertainty=False, norm_method='z_score', normtype=0)
+Use GPU: cuda:0 (visible as cuda:0)
+>>>>>>>start training : DDPM_production_ftS_sl1440_ll1440_pl720_lr0.001_bs32_invFalse_itr0_asrR0_asr_v2_NorPool_R0>>>>>>>>>>>>>>>>>>>>>>>>>>
+>>> values (18, 70128)
+train/val/test:63528/4392/2208
+train 5000
+>>> values (18, 70128)
+train/val/test:63528/4392/2208
+val 79056
+>>> values (18, 70128)
+train/val/test:63528/4392/2208
+test 39744
+	iters: 100, epoch: 1 | loss: 0.2724468
+	speed: 0.0425s/iter; left time: 1321.1320s
+Epoch: 1 cost time: 5.533594131469727
+Epoch: 1, Steps: 156 | Train Loss: 0.3708535 Vali Loss: 0.5441087
+Validation loss decreased (inf --> 0.544109).  Saving model ...
+Updating learning rate to 0.001
+	iters: 100, epoch: 2 | loss: 0.1725164
+	speed: 0.0483s/iter; left time: 1495.3379s
+Epoch: 2 cost time: 3.6419663429260254
+Epoch: 2, Steps: 156 | Train Loss: 0.1933774 Vali Loss: 0.6322118
+EarlyStopping counter: 1 out of 10
+Updating learning rate to 0.001
+	iters: 100, epoch: 3 | loss: 0.1065197
+	speed: 0.0429s/iter; left time: 1319.9102s
+Epoch: 3 cost time: 3.275336503982544
+Epoch: 3, Steps: 156 | Train Loss: 0.1125234 Vali Loss: 0.6690308
+EarlyStopping counter: 2 out of 10
+Updating learning rate to 0.001
+	iters: 100, epoch: 4 | loss: 0.0841708
+	speed: 0.0410s/iter; left time: 1255.9678s
+Epoch: 4 cost time: 3.529125452041626
+Epoch: 4, Steps: 156 | Train Loss: 0.0921319 Vali Loss: 0.6794024
+EarlyStopping counter: 3 out of 10
+Updating learning rate to 0.001
+	iters: 100, epoch: 5 | loss: 0.0773993
+	speed: 0.0467s/iter; left time: 1422.0521s
+Epoch: 5 cost time: 3.6288135051727295
+Epoch: 5, Steps: 156 | Train Loss: 0.0825349 Vali Loss: 0.6601342
+EarlyStopping counter: 4 out of 10
+Updating learning rate to 0.001
+	iters: 100, epoch: 6 | loss: 0.1149757
+	speed: 0.0513s/iter; left time: 1554.7579s
+Epoch: 6 cost time: 3.88175106048584
+Epoch: 6, Steps: 156 | Train Loss: 0.0930856 Vali Loss: 0.7445642
+EarlyStopping counter: 5 out of 10
+Updating learning rate to 0.001
+	iters: 100, epoch: 7 | loss: 0.0931336
+	speed: 0.0497s/iter; left time: 1499.1930s
+Epoch: 7 cost time: 4.021229982376099
+Epoch: 7, Steps: 156 | Train Loss: 0.0801791 Vali Loss: 0.7324610
+EarlyStopping counter: 6 out of 10
+Updating learning rate to 0.001
+	iters: 100, epoch: 8 | loss: 0.0737493
+	speed: 0.0502s/iter; left time: 1506.3391s
+Epoch: 8 cost time: 3.7816386222839355
+Epoch: 8, Steps: 156 | Train Loss: 0.0789623 Vali Loss: 0.7407154
+EarlyStopping counter: 7 out of 10
+Updating learning rate to 0.001
+	iters: 100, epoch: 9 | loss: 0.0963751
+	speed: 0.0544s/iter; left time: 1622.7341s
+Epoch: 9 cost time: 4.71215558052063
+Epoch: 9, Steps: 156 | Train Loss: 0.0904717 Vali Loss: 1378.4782715
+EarlyStopping counter: 8 out of 10
+Updating learning rate to 0.001
+	iters: 100, epoch: 10 | loss: 0.0865900
+	speed: 0.0568s/iter; left time: 1685.9568s
+Epoch: 10 cost time: 5.5916571617126465
+Epoch: 10, Steps: 156 | Train Loss: 0.0843069 Vali Loss: 0.7153158
+EarlyStopping counter: 9 out of 10
+Updating learning rate to 0.0001
+	iters: 100, epoch: 11 | loss: 0.0575906
+	speed: 0.0674s/iter; left time: 1990.3274s
+Epoch: 11 cost time: 4.566055536270142
+Epoch: 11, Steps: 156 | Train Loss: 0.0601437 Vali Loss: 0.6128035
+EarlyStopping counter: 10 out of 10
+Early stopping
+>>>>>>>testing : DDPM_production_ftS_sl1440_ll1440_pl720_lr0.001_bs32_invFalse_itr0_asrR0_asr_v2_NorPool_R0<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<
+>>> values (18, 70128)
+train/val/test:63528/4392/2208
+test 39744
+loading model
+Elapsed time: 5.16 ms
+./checkpoints/DDPM_production_ftS_sl1440_ll1440_pl720_lr0.001_bs32_invFalse_itr0_asrR0_asr_v2_NorPool_R0/0.png
+Elapsed time: 5.13 ms
+./checkpoints/DDPM_production_ftS_sl1440_ll1440_pl720_lr0.001_bs32_invFalse_itr0_asrR0_asr_v2_NorPool_R0/1.png
+Elapsed time: 4.95 ms
+./checkpoints/DDPM_production_ftS_sl1440_ll1440_pl720_lr0.001_bs32_invFalse_itr0_asrR0_asr_v2_NorPool_R0/2.png
+Elapsed time: 4.94 ms
+./checkpoints/DDPM_production_ftS_sl1440_ll1440_pl720_lr0.001_bs32_invFalse_itr0_asrR0_asr_v2_NorPool_R0/3.png
+Elapsed time: 5.06 ms
+./checkpoints/DDPM_production_ftS_sl1440_ll1440_pl720_lr0.001_bs32_invFalse_itr0_asrR0_asr_v2_NorPool_R0/4.png
+./checkpoints/DDPM_production_ftS_sl1440_ll1440_pl720_lr0.001_bs32_invFalse_itr0_asrR0_asr_v2_NorPool_R0/5.png
+./checkpoints/DDPM_production_ftS_sl1440_ll1440_pl720_lr0.001_bs32_invFalse_itr0_asrR0_asr_v2_NorPool_R0/6.png
+./checkpoints/DDPM_production_ftS_sl1440_ll1440_pl720_lr0.001_bs32_invFalse_itr0_asrR0_asr_v2_NorPool_R0/7.png
+./checkpoints/DDPM_production_ftS_sl1440_ll1440_pl720_lr0.001_bs32_invFalse_itr0_asrR0_asr_v2_NorPool_R0/8.png
+./checkpoints/DDPM_production_ftS_sl1440_ll1440_pl720_lr0.001_bs32_invFalse_itr0_asrR0_asr_v2_NorPool_R0/9.png
+./checkpoints/DDPM_production_ftS_sl1440_ll1440_pl720_lr0.001_bs32_invFalse_itr0_asrR0_asr_v2_NorPool_R0/10.png
+./checkpoints/DDPM_production_ftS_sl1440_ll1440_pl720_lr0.001_bs32_invFalse_itr0_asrR0_asr_v2_NorPool_R0/11.png
+./checkpoints/DDPM_production_ftS_sl1440_ll1440_pl720_lr0.001_bs32_invFalse_itr0_asrR0_asr_v2_NorPool_R0/12.png
+./checkpoints/DDPM_production_ftS_sl1440_ll1440_pl720_lr0.001_bs32_invFalse_itr0_asrR0_asr_v2_NorPool_R0/13.png
+./checkpoints/DDPM_production_ftS_sl1440_ll1440_pl720_lr0.001_bs32_invFalse_itr0_asrR0_asr_v2_NorPool_R0/14.png
+./checkpoints/DDPM_production_ftS_sl1440_ll1440_pl720_lr0.001_bs32_invFalse_itr0_asrR0_asr_v2_NorPool_R0/15.png
+./checkpoints/DDPM_production_ftS_sl1440_ll1440_pl720_lr0.001_bs32_invFalse_itr0_asrR0_asr_v2_NorPool_R0/16.png
+./checkpoints/DDPM_production_ftS_sl1440_ll1440_pl720_lr0.001_bs32_invFalse_itr0_asrR0_asr_v2_NorPool_R0/17.png
+./checkpoints/DDPM_production_ftS_sl1440_ll1440_pl720_lr0.001_bs32_invFalse_itr0_asrR0_asr_v2_NorPool_R0/18.png
+./checkpoints/DDPM_production_ftS_sl1440_ll1440_pl720_lr0.001_bs32_invFalse_itr0_asrR0_asr_v2_NorPool_R0/19.png
+>>------------------> (39744, 720, 1) (39744, 720, 1)
+mae: 0.6902605891227722, mse: 0.8516020774841309, rmse: 0.922822892665863, mape: 3.0852572917938232, mspe: 2964.7109375, rse: 0.878135621547699, corr: 0.7678713202476501, nrmse: 0.12994764745235443
+Final mean normed: 
+> mae:0.6903, std:0.0000
+> mse:0.8516, std:0.0000
+> rmse:0.9228, std:0.0000
+> mape:3.0853, std:0.0000
+> rse:0.8781, std:0.0000
+> corr:0.7679, std:0.0000
+> nrmse:0.1299, std:0.0000

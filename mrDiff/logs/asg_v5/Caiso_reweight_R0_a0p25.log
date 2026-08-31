@@ -1,0 +1,105 @@
+Args in experiment:
+Namespace(random_seed=2023, itr=1, pretrain_epochs=2, train_epochs=200, sample_times=1, id_worst=-1, focus_variate=-1, evaluate=False, tag='asg_v5_Caiso_reweight_R0_a0p25', save_test_artifacts=False, dataset='caiso', features='S', seq_len=720, label_len=720, pred_len=720, opt_loss_type='mse', model='DDPM', base_model='Linear', u_net_type='v0', vis_MTS_analysis=0, use_window_normalization=True, use_future_mixup=True, use_X0_in_THiDi=False, channel_independence=False, training_mode='ONE', smoothed_factors=[25, 51, 201], use_asr=True, num_stages=1, num_refine=0, use_asr_v3=False, residual_energy_ratio=0.8, use_asg=True, asg_mode='reweight', spectral_alpha=0.25, lambda_gate=0.001, lambda_freq=0.01, interval=1000, ot_ode=True, beta_max=1.0, t0=0.0001, T=0.02, nfe=20, ablation_study_F_type='Linear', beta_schedule='cosine', beta_dist_alpha=-1, ablation_study_masking_type='none', ablation_study_masking_tau=0.9, beta_start=0.0001, beta_end=0.02, diff_steps=100, ddpm_inp_embed=64, ddpm_layers_inp=10, ddpm_dim_diff_steps=256, ddpm_channels_conv=128, ddpm_channels_fusion_I=256, ddpm_layers_I=5, ddpm_layers_II=10, dec_channel_nums=256, cond_ddpm_num_layers=5, cond_ddpm_channels_conv=256, type_sampler='dpm', parameterization='x_start', our_ddpm_clip=100, freq='h', embed='timeF', cols=None, target=-1, checkpoints='./checkpoints/', learning_rate=0.001, weight_decay=1e-05, lradj='3', pct_start=0.3, batch_size=32, test_batch_size=32, patience=10, num_workers=0, use_gpu=True, gpu=0, use_multi_gpu=False, devices='0', individual=True, kernel_size=25, affine=0, subtract_last=1, subtract_short_terms=0, inverse=False, use_ar_init=False, use_residual=True, uncertainty=False, norm_method='z_score', normtype=0)
+Use GPU: cuda:0 (visible as cuda:0)
+>>>>>>>start training : DDPM_caiso_ftS_sl720_ll720_pl720_lr0.001_bs32_invFalse_itr0_asrR0_asgG0p001_asgreweight_a0p25_asg_v5_Caiso_reweight_R0_a0p25>>>>>>>>>>>>>>>>>>>>>>>>>>
+>>> values (10, 74472)
+train/val/test:61344/6576/6552
+train 5000
+>>> values (10, 74472)
+train/val/test:61344/6576/6552
+val 65760
+>>> values (10, 74472)
+train/val/test:61344/6576/6552
+test 65520
+	iters: 100, epoch: 1 | loss: 0.4455983
+	speed: 0.0244s/iter; left time: 759.1168s
+Epoch: 1 cost time: 3.438603639602661
+Epoch: 1, Steps: 156 | Train Loss: 0.5082052 Vali Loss: 0.2653049
+Validation loss decreased (inf --> 0.265305).  Saving model ...
+Updating learning rate to 0.001
+	iters: 100, epoch: 2 | loss: 0.2457419
+	speed: 0.0429s/iter; left time: 1329.0524s
+Epoch: 2 cost time: 3.131580114364624
+Epoch: 2, Steps: 156 | Train Loss: 0.2635505 Vali Loss: 0.2568712
+Validation loss decreased (0.265305 --> 0.256871).  Saving model ...
+Updating learning rate to 0.001
+	iters: 100, epoch: 3 | loss: 0.2992932
+	speed: 0.0401s/iter; left time: 1233.5829s
+Epoch: 3 cost time: 2.7112183570861816
+Epoch: 3, Steps: 156 | Train Loss: 0.2306857 Vali Loss: 0.2954905
+EarlyStopping counter: 1 out of 10
+Updating learning rate to 0.001
+	iters: 100, epoch: 4 | loss: 0.3435023
+	speed: 0.0363s/iter; left time: 1112.2370s
+Epoch: 4 cost time: 2.654818058013916
+Epoch: 4, Steps: 156 | Train Loss: 0.5975145 Vali Loss: 0.2807744
+EarlyStopping counter: 2 out of 10
+Updating learning rate to 0.001
+	iters: 100, epoch: 5 | loss: 0.1269355
+	speed: 0.0376s/iter; left time: 1146.8811s
+Epoch: 5 cost time: 2.5732738971710205
+Epoch: 5, Steps: 156 | Train Loss: 0.1356010 Vali Loss: 0.2910541
+EarlyStopping counter: 3 out of 10
+Updating learning rate to 0.001
+	iters: 100, epoch: 6 | loss: 0.0991962
+	speed: 0.0376s/iter; left time: 1139.7244s
+Epoch: 6 cost time: 2.572794198989868
+Epoch: 6, Steps: 156 | Train Loss: 0.1069227 Vali Loss: 0.2596608
+EarlyStopping counter: 4 out of 10
+Updating learning rate to 0.001
+	iters: 100, epoch: 7 | loss: 0.1034061
+	speed: 0.0369s/iter; left time: 1114.2841s
+Epoch: 7 cost time: 2.706944227218628
+Epoch: 7, Steps: 156 | Train Loss: 0.1207314 Vali Loss: 0.3207893
+EarlyStopping counter: 5 out of 10
+Updating learning rate to 0.001
+	iters: 100, epoch: 8 | loss: 0.0812532
+	speed: 0.0377s/iter; left time: 1130.0733s
+Epoch: 8 cost time: 2.555089235305786
+Epoch: 8, Steps: 156 | Train Loss: 0.0948592 Vali Loss: 0.2648519
+EarlyStopping counter: 6 out of 10
+Updating learning rate to 0.001
+	iters: 100, epoch: 9 | loss: 0.0886664
+	speed: 0.0352s/iter; left time: 1052.0835s
+Epoch: 9 cost time: 2.478395462036133
+Epoch: 9, Steps: 156 | Train Loss: 0.0915841 Vali Loss: 0.3086486
+EarlyStopping counter: 7 out of 10
+Updating learning rate to 0.001
+	iters: 100, epoch: 10 | loss: 0.1452110
+	speed: 0.0361s/iter; left time: 1071.4620s
+Epoch: 10 cost time: 2.5828094482421875
+Epoch: 10, Steps: 156 | Train Loss: 0.0903838 Vali Loss: 0.2957340
+EarlyStopping counter: 8 out of 10
+Updating learning rate to 0.0001
+	iters: 100, epoch: 11 | loss: 0.0613793
+	speed: 0.0426s/iter; left time: 1257.6628s
+Epoch: 11 cost time: 3.453291654586792
+Epoch: 11, Steps: 156 | Train Loss: 0.0764561 Vali Loss: 0.3138454
+EarlyStopping counter: 9 out of 10
+Updating learning rate to 0.0001
+	iters: 100, epoch: 12 | loss: 0.1039519
+	speed: 0.0430s/iter; left time: 1263.9158s
+Epoch: 12 cost time: 3.224832534790039
+Epoch: 12, Steps: 156 | Train Loss: 0.0728267 Vali Loss: 0.2979290
+EarlyStopping counter: 10 out of 10
+Early stopping
+>>>>>>>testing : DDPM_caiso_ftS_sl720_ll720_pl720_lr0.001_bs32_invFalse_itr0_asrR0_asgG0p001_asgreweight_a0p25_asg_v5_Caiso_reweight_R0_a0p25<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<
+>>> values (10, 74472)
+train/val/test:61344/6576/6552
+test 65520
+loading model
+Elapsed time: 5.45 ms
+Elapsed time: 5.45 ms
+Elapsed time: 5.46 ms
+Elapsed time: 5.36 ms
+Elapsed time: 5.33 ms
+>>------------------> (65520, 720, 1) (65520, 720, 1)
+mae: 0.24226538836956024, mse: 0.1562756896018982, rmse: 0.3953171968460083, mape: 1.177143931388855, mspe: 2247.921142578125, rse: 0.4869813024997711, corr: 1.5458310842514038, nrmse: 0.02626076340675354
+Final mean normed: 
+> mae:0.2423, std:0.0000
+> mse:0.1563, std:0.0000
+> rmse:0.3953, std:0.0000
+> mape:1.1771, std:0.0000
+> rse:0.4870, std:0.0000
+> corr:1.5458, std:0.0000
+> nrmse:0.0263, std:0.0000

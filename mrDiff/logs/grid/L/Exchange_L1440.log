@@ -1,0 +1,101 @@
+Args in experiment:
+Namespace(random_seed=2023, itr=1, pretrain_epochs=2, train_epochs=200, sample_times=1, id_worst=-1, focus_variate=-1, evaluate=False, tag='grid_Exchange_L1440_S5_25_51_ftS_L', dataset='autoformer_exchange', features='S', seq_len=1440, label_len=1440, pred_len=14, opt_loss_type='mse', model='DDPM', base_model='Linear', u_net_type='v0', vis_MTS_analysis=0, use_window_normalization=True, use_future_mixup=True, use_X0_in_THiDi=False, channel_independence=False, training_mode='ONE', smoothed_factors=[5, 25, 51], interval=1000, ot_ode=True, beta_max=1.0, t0=0.0001, T=0.02, nfe=20, ablation_study_F_type='Linear', beta_schedule='cosine', beta_dist_alpha=-1, ablation_study_masking_type='none', ablation_study_masking_tau=0.9, beta_start=0.0001, beta_end=0.02, diff_steps=100, ddpm_inp_embed=64, ddpm_layers_inp=10, ddpm_dim_diff_steps=256, ddpm_channels_conv=128, ddpm_channels_fusion_I=256, ddpm_layers_I=5, ddpm_layers_II=10, dec_channel_nums=256, cond_ddpm_num_layers=5, cond_ddpm_channels_conv=256, type_sampler='dpm', parameterization='x_start', our_ddpm_clip=100, freq='h', embed='timeF', cols=None, target=-1, checkpoints='./checkpoints/', learning_rate=0.001, weight_decay=1e-05, lradj='3', pct_start=0.3, batch_size=64, test_batch_size=32, patience=10, num_workers=0, use_gpu=True, gpu=0, use_multi_gpu=False, devices='0', individual=True, kernel_size=25, affine=0, subtract_last=1, subtract_short_terms=0, inverse=False, use_ar_init=False, use_residual=True, uncertainty=False, norm_method='z_score', normtype=0)
+Use GPU: cuda:0
+>>>>>>>start training : DDPM_autoformer_exchange_ftS_sl1440_ll1440_pl14_lr0.001_bs64_invFalse_itr0_grid_Exchange_L1440_S5_25_51_ftS_L>>>>>>>>>>>>>>>>>>>>>>>>>>
+train 3858
+val 747
+test 1504
+Epoch: 1 cost time: 4.932469844818115
+Epoch: 1, Steps: 60 | Train Loss: 0.4451594 Vali Loss: 0.0689490
+Validation loss decreased (inf --> 0.068949).  Saving model ...
+Updating learning rate to 0.001
+Epoch: 2 cost time: 4.408090114593506
+Epoch: 2, Steps: 60 | Train Loss: 0.1611899 Vali Loss: 0.0474807
+Validation loss decreased (0.068949 --> 0.047481).  Saving model ...
+Updating learning rate to 0.001
+Epoch: 3 cost time: 4.458354949951172
+Epoch: 3, Steps: 60 | Train Loss: 0.0430779 Vali Loss: 0.0392629
+Validation loss decreased (0.047481 --> 0.039263).  Saving model ...
+Updating learning rate to 0.001
+Epoch: 4 cost time: 4.224783658981323
+Epoch: 4, Steps: 60 | Train Loss: 0.0343821 Vali Loss: 0.0383837
+Validation loss decreased (0.039263 --> 0.038384).  Saving model ...
+Updating learning rate to 0.001
+Epoch: 5 cost time: 4.472821474075317
+Epoch: 5, Steps: 60 | Train Loss: 0.0283925 Vali Loss: 0.0385313
+EarlyStopping counter: 1 out of 10
+Updating learning rate to 0.001
+Epoch: 6 cost time: 4.5206825733184814
+Epoch: 6, Steps: 60 | Train Loss: 0.0266783 Vali Loss: 0.0507458
+EarlyStopping counter: 2 out of 10
+Updating learning rate to 0.001
+Epoch: 7 cost time: 4.460055112838745
+Epoch: 7, Steps: 60 | Train Loss: 0.0239103 Vali Loss: 0.0527708
+EarlyStopping counter: 3 out of 10
+Updating learning rate to 0.001
+Epoch: 8 cost time: 4.500196695327759
+Epoch: 8, Steps: 60 | Train Loss: 0.0208965 Vali Loss: 0.0510033
+EarlyStopping counter: 4 out of 10
+Updating learning rate to 0.001
+Epoch: 9 cost time: 4.486735105514526
+Epoch: 9, Steps: 60 | Train Loss: 0.0181671 Vali Loss: 0.0544999
+EarlyStopping counter: 5 out of 10
+Updating learning rate to 0.001
+Epoch: 10 cost time: 4.457202196121216
+Epoch: 10, Steps: 60 | Train Loss: 0.0164475 Vali Loss: 0.0493188
+EarlyStopping counter: 6 out of 10
+Updating learning rate to 0.0001
+Epoch: 11 cost time: 4.298590660095215
+Epoch: 11, Steps: 60 | Train Loss: 0.0121411 Vali Loss: 0.0508705
+EarlyStopping counter: 7 out of 10
+Updating learning rate to 0.0001
+Epoch: 12 cost time: 4.413388967514038
+Epoch: 12, Steps: 60 | Train Loss: 0.0113996 Vali Loss: 0.0486406
+EarlyStopping counter: 8 out of 10
+Updating learning rate to 0.0001
+Epoch: 13 cost time: 4.460829496383667
+Epoch: 13, Steps: 60 | Train Loss: 0.0111158 Vali Loss: 0.0481979
+EarlyStopping counter: 9 out of 10
+Updating learning rate to 0.0001
+Epoch: 14 cost time: 4.363404035568237
+Epoch: 14, Steps: 60 | Train Loss: 0.0111268 Vali Loss: 0.0485965
+EarlyStopping counter: 10 out of 10
+Early stopping
+>>>>>>>testing : DDPM_autoformer_exchange_ftS_sl1440_ll1440_pl14_lr0.001_bs64_invFalse_itr0_grid_Exchange_L1440_S5_25_51_ftS_L<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<
+test 1504
+loading model
+Elapsed time: 19.83 ms
+./checkpoints/DDPM_autoformer_exchange_ftS_sl1440_ll1440_pl14_lr0.001_bs64_invFalse_itr0_grid_Exchange_L1440_S5_25_51_ftS_L/0.png
+Elapsed time: 19.42 ms
+./checkpoints/DDPM_autoformer_exchange_ftS_sl1440_ll1440_pl14_lr0.001_bs64_invFalse_itr0_grid_Exchange_L1440_S5_25_51_ftS_L/1.png
+Elapsed time: 19.92 ms
+./checkpoints/DDPM_autoformer_exchange_ftS_sl1440_ll1440_pl14_lr0.001_bs64_invFalse_itr0_grid_Exchange_L1440_S5_25_51_ftS_L/2.png
+Elapsed time: 19.69 ms
+./checkpoints/DDPM_autoformer_exchange_ftS_sl1440_ll1440_pl14_lr0.001_bs64_invFalse_itr0_grid_Exchange_L1440_S5_25_51_ftS_L/3.png
+Elapsed time: 19.48 ms
+./checkpoints/DDPM_autoformer_exchange_ftS_sl1440_ll1440_pl14_lr0.001_bs64_invFalse_itr0_grid_Exchange_L1440_S5_25_51_ftS_L/4.png
+./checkpoints/DDPM_autoformer_exchange_ftS_sl1440_ll1440_pl14_lr0.001_bs64_invFalse_itr0_grid_Exchange_L1440_S5_25_51_ftS_L/5.png
+./checkpoints/DDPM_autoformer_exchange_ftS_sl1440_ll1440_pl14_lr0.001_bs64_invFalse_itr0_grid_Exchange_L1440_S5_25_51_ftS_L/6.png
+./checkpoints/DDPM_autoformer_exchange_ftS_sl1440_ll1440_pl14_lr0.001_bs64_invFalse_itr0_grid_Exchange_L1440_S5_25_51_ftS_L/7.png
+./checkpoints/DDPM_autoformer_exchange_ftS_sl1440_ll1440_pl14_lr0.001_bs64_invFalse_itr0_grid_Exchange_L1440_S5_25_51_ftS_L/8.png
+./checkpoints/DDPM_autoformer_exchange_ftS_sl1440_ll1440_pl14_lr0.001_bs64_invFalse_itr0_grid_Exchange_L1440_S5_25_51_ftS_L/9.png
+./checkpoints/DDPM_autoformer_exchange_ftS_sl1440_ll1440_pl14_lr0.001_bs64_invFalse_itr0_grid_Exchange_L1440_S5_25_51_ftS_L/10.png
+./checkpoints/DDPM_autoformer_exchange_ftS_sl1440_ll1440_pl14_lr0.001_bs64_invFalse_itr0_grid_Exchange_L1440_S5_25_51_ftS_L/11.png
+./checkpoints/DDPM_autoformer_exchange_ftS_sl1440_ll1440_pl14_lr0.001_bs64_invFalse_itr0_grid_Exchange_L1440_S5_25_51_ftS_L/12.png
+./checkpoints/DDPM_autoformer_exchange_ftS_sl1440_ll1440_pl14_lr0.001_bs64_invFalse_itr0_grid_Exchange_L1440_S5_25_51_ftS_L/13.png
+./checkpoints/DDPM_autoformer_exchange_ftS_sl1440_ll1440_pl14_lr0.001_bs64_invFalse_itr0_grid_Exchange_L1440_S5_25_51_ftS_L/14.png
+./checkpoints/DDPM_autoformer_exchange_ftS_sl1440_ll1440_pl14_lr0.001_bs64_invFalse_itr0_grid_Exchange_L1440_S5_25_51_ftS_L/15.png
+./checkpoints/DDPM_autoformer_exchange_ftS_sl1440_ll1440_pl14_lr0.001_bs64_invFalse_itr0_grid_Exchange_L1440_S5_25_51_ftS_L/16.png
+./checkpoints/DDPM_autoformer_exchange_ftS_sl1440_ll1440_pl14_lr0.001_bs64_invFalse_itr0_grid_Exchange_L1440_S5_25_51_ftS_L/17.png
+./checkpoints/DDPM_autoformer_exchange_ftS_sl1440_ll1440_pl14_lr0.001_bs64_invFalse_itr0_grid_Exchange_L1440_S5_25_51_ftS_L/18.png
+./checkpoints/DDPM_autoformer_exchange_ftS_sl1440_ll1440_pl14_lr0.001_bs64_invFalse_itr0_grid_Exchange_L1440_S5_25_51_ftS_L/19.png
+>>------------------> (1504, 14, 1) (1504, 14, 1)
+mae: 0.12990811467170715, mse: 0.04743794724345207, rmse: 0.21780253946781158, mape: 0.11011999100446701, mspe: 0.05143808573484421, rse: 0.2910979390144348, corr: 0.29373326897621155, nrmse: 0.08069445937871933
+Final mean normed: 
+> mae:0.1299, std:0.0000
+> mse:0.0474, std:0.0000
+> rmse:0.2178, std:0.0000
+> mape:0.1101, std:0.0000
+> rse:0.2911, std:0.0000
+> corr:0.2937, std:0.0000
+> nrmse:0.0807, std:0.0000

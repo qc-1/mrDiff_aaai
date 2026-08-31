@@ -1,0 +1,225 @@
+Args in experiment:
+Namespace(random_seed=2023, itr=1, pretrain_epochs=2, train_epochs=200, sample_times=1, id_worst=-1, focus_variate=-1, evaluate=False, tag='grid_Traffic_L192_S5_25_51_ftS_L', dataset='autoformer_traffic', features='S', seq_len=192, label_len=192, pred_len=168, opt_loss_type='mse', model='DDPM', base_model='Linear', u_net_type='v0', vis_MTS_analysis=0, use_window_normalization=True, use_future_mixup=True, use_X0_in_THiDi=False, channel_independence=False, training_mode='ONE', smoothed_factors=[5, 25, 51], interval=1000, ot_ode=True, beta_max=1.0, t0=0.0001, T=0.02, nfe=20, ablation_study_F_type='Linear', beta_schedule='cosine', beta_dist_alpha=-1, ablation_study_masking_type='none', ablation_study_masking_tau=0.9, beta_start=0.0001, beta_end=0.02, diff_steps=100, ddpm_inp_embed=64, ddpm_layers_inp=10, ddpm_dim_diff_steps=256, ddpm_channels_conv=128, ddpm_channels_fusion_I=256, ddpm_layers_I=5, ddpm_layers_II=10, dec_channel_nums=256, cond_ddpm_num_layers=5, cond_ddpm_channels_conv=256, type_sampler='dpm', parameterization='x_start', our_ddpm_clip=100, freq='h', embed='timeF', cols=None, target=-1, checkpoints='./checkpoints/', learning_rate=0.001, weight_decay=1e-05, lradj='3', pct_start=0.3, batch_size=64, test_batch_size=32, patience=10, num_workers=0, use_gpu=True, gpu=0, use_multi_gpu=False, devices='0', individual=True, kernel_size=25, affine=0, subtract_last=1, subtract_short_terms=0, inverse=False, use_ar_init=False, use_residual=True, uncertainty=False, norm_method='z_score', normtype=0)
+Use GPU: cuda:0
+>>>>>>>start training : DDPM_autoformer_traffic_ftS_sl192_ll192_pl168_lr0.001_bs64_invFalse_itr0_grid_Traffic_L192_S5_25_51_ftS_L>>>>>>>>>>>>>>>>>>>>>>>>>>
+train 11921
+val 1589
+test 3341
+	iters: 100, epoch: 1 | loss: 0.1464628
+	speed: 0.0910s/iter; left time: 3375.5642s
+Epoch: 1 cost time: 14.861213684082031
+Epoch: 1, Steps: 186 | Train Loss: 0.2022451 Vali Loss: 0.2651300
+Validation loss decreased (inf --> 0.265130).  Saving model ...
+Updating learning rate to 0.001
+	iters: 100, epoch: 2 | loss: 0.0258596
+	speed: 0.4868s/iter; left time: 17970.4144s
+Epoch: 2 cost time: 14.344200611114502
+Epoch: 2, Steps: 186 | Train Loss: 0.0309111 Vali Loss: 0.1092120
+Validation loss decreased (0.265130 --> 0.109212).  Saving model ...
+Updating learning rate to 0.001
+	iters: 100, epoch: 3 | loss: 0.0109595
+	speed: 0.4910s/iter; left time: 18032.1625s
+Epoch: 3 cost time: 14.302987337112427
+Epoch: 3, Steps: 186 | Train Loss: 0.0129476 Vali Loss: 0.1041508
+Validation loss decreased (0.109212 --> 0.104151).  Saving model ...
+Updating learning rate to 0.001
+	iters: 100, epoch: 4 | loss: 0.0091555
+	speed: 0.4656s/iter; left time: 17013.0209s
+Epoch: 4 cost time: 14.014520168304443
+Epoch: 4, Steps: 186 | Train Loss: 0.0097623 Vali Loss: 0.1825434
+EarlyStopping counter: 1 out of 10
+Updating learning rate to 0.001
+	iters: 100, epoch: 5 | loss: 0.0092353
+	speed: 0.4630s/iter; left time: 16832.3388s
+Epoch: 5 cost time: 14.245473146438599
+Epoch: 5, Steps: 186 | Train Loss: 0.0085607 Vali Loss: 0.3696743
+EarlyStopping counter: 2 out of 10
+Updating learning rate to 0.001
+	iters: 100, epoch: 6 | loss: 0.0072216
+	speed: 0.4794s/iter; left time: 17338.9737s
+Epoch: 6 cost time: 14.21488332748413
+Epoch: 6, Steps: 186 | Train Loss: 0.0076189 Vali Loss: 0.0931759
+Validation loss decreased (0.104151 --> 0.093176).  Saving model ...
+Updating learning rate to 0.001
+	iters: 100, epoch: 7 | loss: 0.0066076
+	speed: 0.4986s/iter; left time: 17941.1171s
+Epoch: 7 cost time: 14.428011894226074
+Epoch: 7, Steps: 186 | Train Loss: 0.0070299 Vali Loss: 0.1051946
+EarlyStopping counter: 1 out of 10
+Updating learning rate to 0.001
+	iters: 100, epoch: 8 | loss: 0.0071519
+	speed: 0.4940s/iter; left time: 17686.3134s
+Epoch: 8 cost time: 14.211414337158203
+Epoch: 8, Steps: 186 | Train Loss: 0.0064944 Vali Loss: 2.0264194
+EarlyStopping counter: 2 out of 10
+Updating learning rate to 0.001
+	iters: 100, epoch: 9 | loss: 0.0051310
+	speed: 0.5334s/iter; left time: 18996.1420s
+Epoch: 9 cost time: 14.166756868362427
+Epoch: 9, Steps: 186 | Train Loss: 0.0060758 Vali Loss: 0.0906813
+Validation loss decreased (0.093176 --> 0.090681).  Saving model ...
+Updating learning rate to 0.001
+	iters: 100, epoch: 10 | loss: 0.0046316
+	speed: 0.5292s/iter; left time: 18748.6219s
+Epoch: 10 cost time: 14.107245206832886
+Epoch: 10, Steps: 186 | Train Loss: 0.0053160 Vali Loss: 0.9730339
+EarlyStopping counter: 1 out of 10
+Updating learning rate to 0.0001
+	iters: 100, epoch: 11 | loss: 0.0044643
+	speed: 0.5230s/iter; left time: 18430.3669s
+Epoch: 11 cost time: 13.512753248214722
+Epoch: 11, Steps: 186 | Train Loss: 0.0044735 Vali Loss: 0.0985653
+EarlyStopping counter: 2 out of 10
+Updating learning rate to 0.0001
+	iters: 100, epoch: 12 | loss: 0.0047039
+	speed: 0.5331s/iter; left time: 18686.1086s
+Epoch: 12 cost time: 14.381889581680298
+Epoch: 12, Steps: 186 | Train Loss: 0.0043261 Vali Loss: 0.0910318
+EarlyStopping counter: 3 out of 10
+Updating learning rate to 0.0001
+	iters: 100, epoch: 13 | loss: 0.0043597
+	speed: 0.5285s/iter; left time: 18429.3412s
+Epoch: 13 cost time: 14.467386484146118
+Epoch: 13, Steps: 186 | Train Loss: 0.0042691 Vali Loss: 0.1079465
+EarlyStopping counter: 4 out of 10
+Updating learning rate to 0.0001
+	iters: 100, epoch: 14 | loss: 0.0040114
+	speed: 0.5314s/iter; left time: 18429.2490s
+Epoch: 14 cost time: 14.196310997009277
+Epoch: 14, Steps: 186 | Train Loss: 0.0042060 Vali Loss: 0.1278686
+EarlyStopping counter: 5 out of 10
+Updating learning rate to 0.0001
+	iters: 100, epoch: 15 | loss: 0.0038672
+	speed: 0.5152s/iter; left time: 17773.1282s
+Epoch: 15 cost time: 14.683176279067993
+Epoch: 15, Steps: 186 | Train Loss: 0.0041387 Vali Loss: 0.1047061
+EarlyStopping counter: 6 out of 10
+Updating learning rate to 0.0001
+	iters: 100, epoch: 16 | loss: 0.0037661
+	speed: 0.5152s/iter; left time: 17676.0137s
+Epoch: 16 cost time: 14.74397349357605
+Epoch: 16, Steps: 186 | Train Loss: 0.0040851 Vali Loss: 0.0993930
+EarlyStopping counter: 7 out of 10
+Updating learning rate to 0.0001
+	iters: 100, epoch: 17 | loss: 0.0045077
+	speed: 0.5173s/iter; left time: 17652.7195s
+Epoch: 17 cost time: 14.88942003250122
+Epoch: 17, Steps: 186 | Train Loss: 0.0040137 Vali Loss: 0.1087582
+EarlyStopping counter: 8 out of 10
+Updating learning rate to 0.0001
+	iters: 100, epoch: 18 | loss: 0.0034949
+	speed: 0.5100s/iter; left time: 17310.5093s
+Epoch: 18 cost time: 14.72316861152649
+Epoch: 18, Steps: 186 | Train Loss: 0.0039149 Vali Loss: 0.0918861
+EarlyStopping counter: 9 out of 10
+Updating learning rate to 0.0001
+	iters: 100, epoch: 19 | loss: 0.0027382
+	speed: 0.5049s/iter; left time: 17043.4244s
+Epoch: 19 cost time: 14.262971639633179
+Epoch: 19, Steps: 186 | Train Loss: 0.0038174 Vali Loss: 0.0900750
+Validation loss decreased (0.090681 --> 0.090075).  Saving model ...
+Updating learning rate to 0.0001
+	iters: 100, epoch: 20 | loss: 0.0039774
+	speed: 0.5120s/iter; left time: 17185.2599s
+Epoch: 20 cost time: 14.568665742874146
+Epoch: 20, Steps: 186 | Train Loss: 0.0037110 Vali Loss: 0.0897213
+Validation loss decreased (0.090075 --> 0.089721).  Saving model ...
+Updating learning rate to 0.0001
+	iters: 100, epoch: 21 | loss: 0.0036106
+	speed: 0.4682s/iter; left time: 15627.8241s
+Epoch: 21 cost time: 13.8963782787323
+Epoch: 21, Steps: 186 | Train Loss: 0.0036157 Vali Loss: 0.0899960
+EarlyStopping counter: 1 out of 10
+Updating learning rate to 0.0001
+	iters: 100, epoch: 22 | loss: 0.0033319
+	speed: 0.4731s/iter; left time: 15704.1295s
+Epoch: 22 cost time: 14.277088165283203
+Epoch: 22, Steps: 186 | Train Loss: 0.0035112 Vali Loss: 0.0914748
+EarlyStopping counter: 2 out of 10
+Updating learning rate to 0.0001
+	iters: 100, epoch: 23 | loss: 0.0035651
+	speed: 0.4779s/iter; left time: 15774.9522s
+Epoch: 23 cost time: 14.674747705459595
+Epoch: 23, Steps: 186 | Train Loss: 0.0033904 Vali Loss: 0.0909436
+EarlyStopping counter: 3 out of 10
+Updating learning rate to 0.0001
+	iters: 100, epoch: 24 | loss: 0.0034545
+	speed: 0.4690s/iter; left time: 15393.4940s
+Epoch: 24 cost time: 15.06111192703247
+Epoch: 24, Steps: 186 | Train Loss: 0.0033029 Vali Loss: 0.0923383
+EarlyStopping counter: 4 out of 10
+Updating learning rate to 0.0001
+	iters: 100, epoch: 25 | loss: 0.0028466
+	speed: 0.5034s/iter; left time: 16429.0732s
+Epoch: 25 cost time: 15.184990882873535
+Epoch: 25, Steps: 186 | Train Loss: 0.0031894 Vali Loss: 0.0933477
+EarlyStopping counter: 5 out of 10
+Updating learning rate to 0.0001
+	iters: 100, epoch: 26 | loss: 0.0036574
+	speed: 0.4952s/iter; left time: 16069.1506s
+Epoch: 26 cost time: 14.226731300354004
+Epoch: 26, Steps: 186 | Train Loss: 0.0030888 Vali Loss: 0.0918476
+EarlyStopping counter: 6 out of 10
+Updating learning rate to 0.0001
+	iters: 100, epoch: 27 | loss: 0.0032696
+	speed: 0.4747s/iter; left time: 15314.8776s
+Epoch: 27 cost time: 14.257615327835083
+Epoch: 27, Steps: 186 | Train Loss: 0.0030031 Vali Loss: 0.0923499
+EarlyStopping counter: 7 out of 10
+Updating learning rate to 0.0001
+	iters: 100, epoch: 28 | loss: 0.0023321
+	speed: 0.4817s/iter; left time: 15451.1466s
+Epoch: 28 cost time: 14.349875688552856
+Epoch: 28, Steps: 186 | Train Loss: 0.0029260 Vali Loss: 0.0906418
+EarlyStopping counter: 8 out of 10
+Updating learning rate to 0.0001
+	iters: 100, epoch: 29 | loss: 0.0027689
+	speed: 0.4726s/iter; left time: 15071.6192s
+Epoch: 29 cost time: 14.24752426147461
+Epoch: 29, Steps: 186 | Train Loss: 0.0028570 Vali Loss: 0.0926659
+EarlyStopping counter: 9 out of 10
+Updating learning rate to 0.0001
+	iters: 100, epoch: 30 | loss: 0.0027907
+	speed: 0.5021s/iter; left time: 15920.6422s
+Epoch: 30 cost time: 15.556599378585815
+Epoch: 30, Steps: 186 | Train Loss: 0.0028501 Vali Loss: 0.0924685
+EarlyStopping counter: 10 out of 10
+Early stopping
+>>>>>>>testing : DDPM_autoformer_traffic_ftS_sl192_ll192_pl168_lr0.001_bs64_invFalse_itr0_grid_Traffic_L192_S5_25_51_ftS_L<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<
+test 3341
+loading model
+Elapsed time: 53.40 ms
+./checkpoints/DDPM_autoformer_traffic_ftS_sl192_ll192_pl168_lr0.001_bs64_invFalse_itr0_grid_Traffic_L192_S5_25_51_ftS_L/0.png
+Elapsed time: 53.05 ms
+./checkpoints/DDPM_autoformer_traffic_ftS_sl192_ll192_pl168_lr0.001_bs64_invFalse_itr0_grid_Traffic_L192_S5_25_51_ftS_L/1.png
+Elapsed time: 53.53 ms
+./checkpoints/DDPM_autoformer_traffic_ftS_sl192_ll192_pl168_lr0.001_bs64_invFalse_itr0_grid_Traffic_L192_S5_25_51_ftS_L/2.png
+Elapsed time: 53.07 ms
+./checkpoints/DDPM_autoformer_traffic_ftS_sl192_ll192_pl168_lr0.001_bs64_invFalse_itr0_grid_Traffic_L192_S5_25_51_ftS_L/3.png
+Elapsed time: 52.73 ms
+./checkpoints/DDPM_autoformer_traffic_ftS_sl192_ll192_pl168_lr0.001_bs64_invFalse_itr0_grid_Traffic_L192_S5_25_51_ftS_L/4.png
+./checkpoints/DDPM_autoformer_traffic_ftS_sl192_ll192_pl168_lr0.001_bs64_invFalse_itr0_grid_Traffic_L192_S5_25_51_ftS_L/5.png
+./checkpoints/DDPM_autoformer_traffic_ftS_sl192_ll192_pl168_lr0.001_bs64_invFalse_itr0_grid_Traffic_L192_S5_25_51_ftS_L/6.png
+./checkpoints/DDPM_autoformer_traffic_ftS_sl192_ll192_pl168_lr0.001_bs64_invFalse_itr0_grid_Traffic_L192_S5_25_51_ftS_L/7.png
+./checkpoints/DDPM_autoformer_traffic_ftS_sl192_ll192_pl168_lr0.001_bs64_invFalse_itr0_grid_Traffic_L192_S5_25_51_ftS_L/8.png
+./checkpoints/DDPM_autoformer_traffic_ftS_sl192_ll192_pl168_lr0.001_bs64_invFalse_itr0_grid_Traffic_L192_S5_25_51_ftS_L/9.png
+./checkpoints/DDPM_autoformer_traffic_ftS_sl192_ll192_pl168_lr0.001_bs64_invFalse_itr0_grid_Traffic_L192_S5_25_51_ftS_L/10.png
+./checkpoints/DDPM_autoformer_traffic_ftS_sl192_ll192_pl168_lr0.001_bs64_invFalse_itr0_grid_Traffic_L192_S5_25_51_ftS_L/11.png
+./checkpoints/DDPM_autoformer_traffic_ftS_sl192_ll192_pl168_lr0.001_bs64_invFalse_itr0_grid_Traffic_L192_S5_25_51_ftS_L/12.png
+./checkpoints/DDPM_autoformer_traffic_ftS_sl192_ll192_pl168_lr0.001_bs64_invFalse_itr0_grid_Traffic_L192_S5_25_51_ftS_L/13.png
+./checkpoints/DDPM_autoformer_traffic_ftS_sl192_ll192_pl168_lr0.001_bs64_invFalse_itr0_grid_Traffic_L192_S5_25_51_ftS_L/14.png
+./checkpoints/DDPM_autoformer_traffic_ftS_sl192_ll192_pl168_lr0.001_bs64_invFalse_itr0_grid_Traffic_L192_S5_25_51_ftS_L/15.png
+./checkpoints/DDPM_autoformer_traffic_ftS_sl192_ll192_pl168_lr0.001_bs64_invFalse_itr0_grid_Traffic_L192_S5_25_51_ftS_L/16.png
+./checkpoints/DDPM_autoformer_traffic_ftS_sl192_ll192_pl168_lr0.001_bs64_invFalse_itr0_grid_Traffic_L192_S5_25_51_ftS_L/17.png
+./checkpoints/DDPM_autoformer_traffic_ftS_sl192_ll192_pl168_lr0.001_bs64_invFalse_itr0_grid_Traffic_L192_S5_25_51_ftS_L/18.png
+./checkpoints/DDPM_autoformer_traffic_ftS_sl192_ll192_pl168_lr0.001_bs64_invFalse_itr0_grid_Traffic_L192_S5_25_51_ftS_L/19.png
+>>------------------> (3341, 168, 1) (3341, 168, 1)
+mae: 0.26111868023872375, mse: 0.1722838431596756, rmse: 0.41507089138031006, mape: 0.932977020740509, mspe: 100.4366226196289, rse: 0.30753588676452637, corr: 0.427106112241745, nrmse: 0.03345290198922157
+Final mean normed: 
+> mae:0.2611, std:0.0000
+> mse:0.1723, std:0.0000
+> rmse:0.4151, std:0.0000
+> mape:0.9330, std:0.0000
+> rse:0.3075, std:0.0000
+> corr:0.4271, std:0.0000
+> nrmse:0.0335, std:0.0000

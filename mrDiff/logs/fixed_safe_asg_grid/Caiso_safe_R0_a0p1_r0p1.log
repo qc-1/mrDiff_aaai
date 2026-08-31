@@ -1,0 +1,213 @@
+Args in experiment:
+Namespace(random_seed=2023, itr=1, pretrain_epochs=2, train_epochs=200, sample_times=1, id_worst=-1, focus_variate=-1, evaluate=False, evaluate_vali=False, tag='fixed_safe_grid_Caiso_R0_a0p1_r0p1', save_test_artifacts=False, test_checkpoint='checkpoint.pth', dataset='caiso', features='S', seq_len=720, label_len=720, pred_len=720, opt_loss_type='mse', model='DDPM', base_model='Linear', u_net_type='v0', vis_MTS_analysis=0, use_window_normalization=True, use_future_mixup=True, use_X0_in_THiDi=False, channel_independence=False, training_mode='ONE', smoothed_factors=[25, 51, 201], use_asr=True, num_stages=1, num_refine=0, use_asr_v3=False, residual_energy_ratio=0.8, use_asg=True, asg_mode='safe', spectral_alpha=0.1, spectral_rho=0.1, rho_init=0.25, lambda_gate=0.001, lambda_freq=0.01, interval=1000, ot_ode=True, beta_max=1.0, t0=0.0001, T=0.02, nfe=20, ablation_study_F_type='Linear', beta_schedule='cosine', beta_dist_alpha=-1, ablation_study_masking_type='none', ablation_study_masking_tau=0.9, beta_start=0.0001, beta_end=0.02, diff_steps=100, ddpm_inp_embed=64, ddpm_layers_inp=10, ddpm_dim_diff_steps=256, ddpm_channels_conv=128, ddpm_channels_fusion_I=256, ddpm_layers_I=5, ddpm_layers_II=10, dec_channel_nums=256, cond_ddpm_num_layers=5, cond_ddpm_channels_conv=256, type_sampler='dpm', parameterization='x_start', our_ddpm_clip=100, freq='h', embed='timeF', cols=None, target=-1, checkpoints='./checkpoints/', learning_rate=0.001, weight_decay=1e-05, lradj='3', pct_start=0.3, batch_size=32, test_batch_size=32, patience=10, num_workers=0, use_gpu=True, gpu=0, use_multi_gpu=False, devices='0', individual=True, kernel_size=25, affine=0, subtract_last=1, subtract_short_terms=0, inverse=False, use_ar_init=False, use_residual=True, uncertainty=False, norm_method='z_score', normtype=0)
+Use GPU: cuda:0 (visible as cuda:0)
+>>>>>>>start training : DDPM_caiso_ftS_sl720_ll720_pl720_lr0.001_bs32_invFalse_itr0_asrR0_asgG0p001_asgsafe_a0p1_r0p1_fixed_safe_grid_Caiso_R0_a0p1_r0p1>>>>>>>>>>>>>>>>>>>>>>>>>>
+>>> values (10, 74472)
+train/val/test:61344/6576/6552
+train 5000
+>>> values (10, 74472)
+train/val/test:61344/6576/6552
+val 65760
+>>> values (10, 74472)
+train/val/test:61344/6576/6552
+test 65520
+	iters: 100, epoch: 1 | loss: 0.4406851
+	speed: 0.0382s/iter; left time: 1187.0437s
+Epoch: 1 cost time: 5.535376071929932
+Epoch: 1, Steps: 156 | Train Loss: 0.5078329 Vali Loss: 0.2576235 Vali MSE: 0.2576235 Vali MAE: 0.3278918
+Validation loss decreased (inf --> 0.257623).  Saving model ...
+Validation MAE decreased (inf --> 0.327892).  Saving MAE-selected model ...
+Updating learning rate to 0.001
+	iters: 100, epoch: 2 | loss: 0.2551422
+	speed: 0.0680s/iter; left time: 2103.1540s
+Epoch: 2 cost time: 5.477141857147217
+Epoch: 2, Steps: 156 | Train Loss: 0.2683389 Vali Loss: 0.2648583 Vali MSE: 0.2648583 Vali MAE: 0.3226053
+EarlyStopping counter: 1 out of 10
+Validation MAE decreased (0.327892 --> 0.322605).  Saving MAE-selected model ...
+Updating learning rate to 0.001
+	iters: 100, epoch: 3 | loss: 0.2958981
+	speed: 0.0503s/iter; left time: 1548.1466s
+Epoch: 3 cost time: 3.5917460918426514
+Epoch: 3, Steps: 156 | Train Loss: 0.2329445 Vali Loss: 0.2918092 Vali MSE: 0.2918092 Vali MAE: 0.3363522
+EarlyStopping counter: 2 out of 10
+Updating learning rate to 0.001
+	iters: 100, epoch: 4 | loss: 0.4238174
+	speed: 0.0447s/iter; left time: 1370.8211s
+Epoch: 4 cost time: 3.4012537002563477
+Epoch: 4, Steps: 156 | Train Loss: 0.6143814 Vali Loss: 0.2841170 Vali MSE: 0.2841170 Vali MAE: 0.3375246
+EarlyStopping counter: 3 out of 10
+Updating learning rate to 0.001
+	iters: 100, epoch: 5 | loss: 0.1983005
+	speed: 0.0439s/iter; left time: 1337.0336s
+Epoch: 5 cost time: 3.573867082595825
+Epoch: 5, Steps: 156 | Train Loss: 0.1950557 Vali Loss: 0.2702352 Vali MSE: 0.2702352 Vali MAE: 0.3218571
+EarlyStopping counter: 4 out of 10
+Validation MAE decreased (0.322605 --> 0.321857).  Saving MAE-selected model ...
+Updating learning rate to 0.001
+	iters: 100, epoch: 6 | loss: 0.1269660
+	speed: 0.0498s/iter; left time: 1509.0606s
+Epoch: 6 cost time: 4.07510232925415
+Epoch: 6, Steps: 156 | Train Loss: 0.1576228 Vali Loss: 0.2379958 Vali MSE: 0.2379958 Vali MAE: 0.3098070
+Validation loss decreased (0.257623 --> 0.237996).  Saving model ...
+Validation MAE decreased (0.321857 --> 0.309807).  Saving MAE-selected model ...
+Updating learning rate to 0.001
+	iters: 100, epoch: 7 | loss: 0.1168175
+	speed: 0.0530s/iter; left time: 1598.7648s
+Epoch: 7 cost time: 3.628114938735962
+Epoch: 7, Steps: 156 | Train Loss: 0.1440874 Vali Loss: 0.5666180 Vali MSE: 0.5666180 Vali MAE: 0.3973838
+EarlyStopping counter: 1 out of 10
+Updating learning rate to 0.001
+	iters: 100, epoch: 8 | loss: 0.0980730
+	speed: 0.0403s/iter; left time: 1209.9539s
+Epoch: 8 cost time: 2.5134389400482178
+Epoch: 8, Steps: 156 | Train Loss: 0.1036968 Vali Loss: 0.2541142 Vali MSE: 0.2541142 Vali MAE: 0.3184417
+EarlyStopping counter: 2 out of 10
+Updating learning rate to 0.001
+	iters: 100, epoch: 9 | loss: 0.0971073
+	speed: 0.0359s/iter; left time: 1072.7685s
+Epoch: 9 cost time: 2.580289840698242
+Epoch: 9, Steps: 156 | Train Loss: 0.1024381 Vali Loss: 0.2760351 Vali MSE: 0.2760351 Vali MAE: 0.3367038
+EarlyStopping counter: 3 out of 10
+Updating learning rate to 0.001
+	iters: 100, epoch: 10 | loss: 0.1670902
+	speed: 0.0378s/iter; left time: 1121.6885s
+Epoch: 10 cost time: 2.579106569290161
+Epoch: 10, Steps: 156 | Train Loss: 0.0887690 Vali Loss: 0.3050866 Vali MSE: 0.3050866 Vali MAE: 0.3605156
+EarlyStopping counter: 4 out of 10
+Updating learning rate to 0.0001
+	iters: 100, epoch: 11 | loss: 0.0605064
+	speed: 0.0370s/iter; left time: 1094.3860s
+Epoch: 11 cost time: 2.728015422821045
+Epoch: 11, Steps: 156 | Train Loss: 0.0741360 Vali Loss: 0.2975036 Vali MSE: 0.2975036 Vali MAE: 0.3511207
+EarlyStopping counter: 5 out of 10
+Updating learning rate to 0.0001
+	iters: 100, epoch: 12 | loss: 0.0995639
+	speed: 0.0386s/iter; left time: 1134.4007s
+Epoch: 12 cost time: 2.8590469360351562
+Epoch: 12, Steps: 156 | Train Loss: 0.0717757 Vali Loss: 0.2907963 Vali MSE: 0.2907963 Vali MAE: 0.3394170
+EarlyStopping counter: 6 out of 10
+Updating learning rate to 0.0001
+	iters: 100, epoch: 13 | loss: 0.0914711
+	speed: 0.0394s/iter; left time: 1152.6936s
+Epoch: 13 cost time: 3.1413025856018066
+Epoch: 13, Steps: 156 | Train Loss: 0.0718591 Vali Loss: 0.3112673 Vali MSE: 0.3112673 Vali MAE: 0.3581202
+EarlyStopping counter: 7 out of 10
+Updating learning rate to 0.0001
+	iters: 100, epoch: 14 | loss: 0.0716022
+	speed: 0.0470s/iter; left time: 1367.1758s
+Epoch: 14 cost time: 3.667097330093384
+Epoch: 14, Steps: 156 | Train Loss: 0.0699136 Vali Loss: 0.2861604 Vali MSE: 0.2861604 Vali MAE: 0.3382101
+EarlyStopping counter: 8 out of 10
+Updating learning rate to 0.0001
+	iters: 100, epoch: 15 | loss: 0.0663423
+	speed: 0.0538s/iter; left time: 1554.5038s
+Epoch: 15 cost time: 4.524367094039917
+Epoch: 15, Steps: 156 | Train Loss: 0.0677059 Vali Loss: 0.2208578 Vali MSE: 0.2208578 Vali MAE: 0.3014012
+Validation loss decreased (0.237996 --> 0.220858).  Saving model ...
+Validation MAE decreased (0.309807 --> 0.301401).  Saving MAE-selected model ...
+Updating learning rate to 0.0001
+	iters: 100, epoch: 16 | loss: 0.0584822
+	speed: 0.0570s/iter; left time: 1638.6863s
+Epoch: 16 cost time: 4.225694894790649
+Epoch: 16, Steps: 156 | Train Loss: 0.0683065 Vali Loss: 0.2828814 Vali MSE: 0.2828814 Vali MAE: 0.3436953
+EarlyStopping counter: 1 out of 10
+Updating learning rate to 0.0001
+	iters: 100, epoch: 17 | loss: 0.0937872
+	speed: 0.0557s/iter; left time: 1591.9618s
+Epoch: 17 cost time: 4.3188230991363525
+Epoch: 17, Steps: 156 | Train Loss: 0.0657021 Vali Loss: 0.2590530 Vali MSE: 0.2590530 Vali MAE: 0.3255552
+EarlyStopping counter: 2 out of 10
+Updating learning rate to 0.0001
+	iters: 100, epoch: 18 | loss: 0.0697424
+	speed: 0.0594s/iter; left time: 1688.5024s
+Epoch: 18 cost time: 5.6588051319122314
+Epoch: 18, Steps: 156 | Train Loss: 0.0649701 Vali Loss: 0.2496754 Vali MSE: 0.2496754 Vali MAE: 0.3197800
+EarlyStopping counter: 3 out of 10
+Updating learning rate to 0.0001
+	iters: 100, epoch: 19 | loss: 0.0600553
+	speed: 0.0646s/iter; left time: 1828.5423s
+Epoch: 19 cost time: 5.014040470123291
+Epoch: 19, Steps: 156 | Train Loss: 0.0828222 Vali Loss: 0.2114507 Vali MSE: 0.2114507 Vali MAE: 0.2987229
+Validation loss decreased (0.220858 --> 0.211451).  Saving model ...
+Validation MAE decreased (0.301401 --> 0.298723).  Saving MAE-selected model ...
+Updating learning rate to 0.0001
+	iters: 100, epoch: 20 | loss: 0.0592959
+	speed: 0.0639s/iter; left time: 1797.7540s
+Epoch: 20 cost time: 5.65105414390564
+Epoch: 20, Steps: 156 | Train Loss: 0.0725607 Vali Loss: 0.2921911 Vali MSE: 0.2921911 Vali MAE: 0.3424968
+EarlyStopping counter: 1 out of 10
+Updating learning rate to 0.0001
+	iters: 100, epoch: 21 | loss: 0.0606381
+	speed: 0.0607s/iter; left time: 1699.3778s
+Epoch: 21 cost time: 4.094317436218262
+Epoch: 21, Steps: 156 | Train Loss: 0.0637252 Vali Loss: 0.2733190 Vali MSE: 0.2733190 Vali MAE: 0.3323307
+EarlyStopping counter: 2 out of 10
+Updating learning rate to 0.0001
+	iters: 100, epoch: 22 | loss: 0.1038017
+	speed: 0.0463s/iter; left time: 1288.2449s
+Epoch: 22 cost time: 3.8016679286956787
+Epoch: 22, Steps: 156 | Train Loss: 0.1044606 Vali Loss: 0.2654332 Vali MSE: 0.2654332 Vali MAE: 0.3293369
+EarlyStopping counter: 3 out of 10
+Updating learning rate to 0.0001
+	iters: 100, epoch: 23 | loss: 0.0990406
+	speed: 0.0569s/iter; left time: 1575.5281s
+Epoch: 23 cost time: 4.696821212768555
+Epoch: 23, Steps: 156 | Train Loss: 0.0686564 Vali Loss: 0.3068100 Vali MSE: 0.3068100 Vali MAE: 0.3504428
+EarlyStopping counter: 4 out of 10
+Updating learning rate to 0.0001
+	iters: 100, epoch: 24 | loss: 0.0617437
+	speed: 0.0548s/iter; left time: 1507.6909s
+Epoch: 24 cost time: 4.031153678894043
+Epoch: 24, Steps: 156 | Train Loss: 0.0627948 Vali Loss: 0.3010526 Vali MSE: 0.3010526 Vali MAE: 0.3572597
+EarlyStopping counter: 5 out of 10
+Updating learning rate to 0.0001
+	iters: 100, epoch: 25 | loss: 0.0389025
+	speed: 0.0540s/iter; left time: 1476.8526s
+Epoch: 25 cost time: 4.263034343719482
+Epoch: 25, Steps: 156 | Train Loss: 0.0604499 Vali Loss: 0.2288409 Vali MSE: 0.2288409 Vali MAE: 0.3139741
+EarlyStopping counter: 6 out of 10
+Updating learning rate to 0.0001
+	iters: 100, epoch: 26 | loss: 0.0705807
+	speed: 0.0441s/iter; left time: 1199.7586s
+Epoch: 26 cost time: 3.045379161834717
+Epoch: 26, Steps: 156 | Train Loss: 0.0852497 Vali Loss: 0.2633999 Vali MSE: 0.2633999 Vali MAE: 0.3324032
+EarlyStopping counter: 7 out of 10
+Updating learning rate to 0.0001
+	iters: 100, epoch: 27 | loss: 0.0530676
+	speed: 0.0419s/iter; left time: 1132.9423s
+Epoch: 27 cost time: 3.082825183868408
+Epoch: 27, Steps: 156 | Train Loss: 0.0625497 Vali Loss: 0.2687728 Vali MSE: 0.2687728 Vali MAE: 0.3233345
+EarlyStopping counter: 8 out of 10
+Updating learning rate to 0.0001
+	iters: 100, epoch: 28 | loss: 0.0455111
+	speed: 0.0437s/iter; left time: 1174.6028s
+Epoch: 28 cost time: 3.1300137042999268
+Epoch: 28, Steps: 156 | Train Loss: 0.0621261 Vali Loss: 0.2735428 Vali MSE: 0.2735428 Vali MAE: 0.3299790
+EarlyStopping counter: 9 out of 10
+Updating learning rate to 0.0001
+	iters: 100, epoch: 29 | loss: 0.0636371
+	speed: 0.0470s/iter; left time: 1256.6561s
+Epoch: 29 cost time: 3.870112180709839
+Epoch: 29, Steps: 156 | Train Loss: 0.0601701 Vali Loss: 0.2359696 Vali MSE: 0.2359696 Vali MAE: 0.3168745
+EarlyStopping counter: 10 out of 10
+Early stopping
+>>>>>>>testing : DDPM_caiso_ftS_sl720_ll720_pl720_lr0.001_bs32_invFalse_itr0_asrR0_asgG0p001_asgsafe_a0p1_r0p1_fixed_safe_grid_Caiso_R0_a0p1_r0p1<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<
+>>> values (10, 74472)
+train/val/test:61344/6576/6552
+test 65520
+loading model
+Elapsed time: 5.29 ms
+Elapsed time: 5.09 ms
+Elapsed time: 5.14 ms
+Elapsed time: 4.98 ms
+Elapsed time: 5.33 ms
+>>------------------> (65520, 720, 1) (65520, 720, 1)
+mae: 0.2381688356399536, mse: 0.163893923163414, rmse: 0.4048381447792053, mape: 1.1431729793548584, mspe: 2406.130126953125, rse: 0.49835047125816345, corr: 1.5526905059814453, nrmse: 0.026893237605690956
+Final mean normed: 
+> mae:0.2382, std:0.0000
+> mse:0.1639, std:0.0000
+> rmse:0.4048, std:0.0000
+> mape:1.1432, std:0.0000
+> rse:0.4984, std:0.0000
+> corr:1.5527, std:0.0000
+> nrmse:0.0269, std:0.0000

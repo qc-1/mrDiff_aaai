@@ -1,0 +1,51 @@
+Args in experiment:
+Namespace(random_seed=2023, itr=1, pretrain_epochs=2, train_epochs=1, sample_times=1, id_worst=-1, focus_variate=-1, evaluate=False, tag='smoke_traffic', dataset='autoformer_traffic', features='S', seq_len=336, label_len=336, pred_len=168, opt_loss_type='mse', model='DDPM', base_model='Linear', u_net_type='v0', vis_MTS_analysis=0, use_window_normalization=True, use_future_mixup=True, use_X0_in_THiDi=False, channel_independence=False, training_mode='ONE', smoothed_factors=[5, 25, 51], interval=1000, ot_ode=True, beta_max=1.0, t0=0.0001, T=0.02, nfe=20, ablation_study_F_type='Linear', beta_schedule='cosine', beta_dist_alpha=-1, ablation_study_masking_type='none', ablation_study_masking_tau=0.9, beta_start=0.0001, beta_end=0.02, diff_steps=100, ddpm_inp_embed=64, ddpm_layers_inp=10, ddpm_dim_diff_steps=256, ddpm_channels_conv=128, ddpm_channels_fusion_I=256, ddpm_layers_I=5, ddpm_layers_II=10, dec_channel_nums=256, cond_ddpm_num_layers=5, cond_ddpm_channels_conv=256, type_sampler='dpm', parameterization='x_start', our_ddpm_clip=100, freq='h', embed='timeF', cols=None, target=-1, checkpoints='./checkpoints/', learning_rate=0.001, weight_decay=1e-05, lradj='3', pct_start=0.3, batch_size=64, test_batch_size=32, patience=10, num_workers=0, use_gpu=True, gpu=0, use_multi_gpu=False, devices='0', individual=True, kernel_size=25, affine=0, subtract_last=1, subtract_short_terms=0, inverse=False, use_ar_init=False, use_residual=True, uncertainty=False, norm_method='z_score', normtype=0)
+Use GPU: cuda:0
+>>>>>>>start training : DDPM_autoformer_traffic_ftS_sl336_ll336_pl168_lr0.001_bs64_invFalse_itr0_smoke_traffic>>>>>>>>>>>>>>>>>>>>>>>>>>
+train 11777
+val 1589
+test 3341
+	iters: 100, epoch: 1 | loss: 0.1401732
+	speed: 0.0859s/iter; left time: 7.2993s
+Epoch: 1 cost time: 14.065582513809204
+Epoch: 1, Steps: 184 | Train Loss: 0.2088311 Vali Loss: 0.2021935
+Validation loss decreased (inf --> 0.202193).  Saving model ...
+Updating learning rate to 0.001
+>>>>>>>testing : DDPM_autoformer_traffic_ftS_sl336_ll336_pl168_lr0.001_bs64_invFalse_itr0_smoke_traffic<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<
+test 3341
+loading model
+Elapsed time: 18.73 ms
+./checkpoints/DDPM_autoformer_traffic_ftS_sl336_ll336_pl168_lr0.001_bs64_invFalse_itr0_smoke_traffic/0.png
+Elapsed time: 18.65 ms
+./checkpoints/DDPM_autoformer_traffic_ftS_sl336_ll336_pl168_lr0.001_bs64_invFalse_itr0_smoke_traffic/1.png
+Elapsed time: 18.64 ms
+./checkpoints/DDPM_autoformer_traffic_ftS_sl336_ll336_pl168_lr0.001_bs64_invFalse_itr0_smoke_traffic/2.png
+Elapsed time: 18.56 ms
+./checkpoints/DDPM_autoformer_traffic_ftS_sl336_ll336_pl168_lr0.001_bs64_invFalse_itr0_smoke_traffic/3.png
+Elapsed time: 18.52 ms
+./checkpoints/DDPM_autoformer_traffic_ftS_sl336_ll336_pl168_lr0.001_bs64_invFalse_itr0_smoke_traffic/4.png
+./checkpoints/DDPM_autoformer_traffic_ftS_sl336_ll336_pl168_lr0.001_bs64_invFalse_itr0_smoke_traffic/5.png
+./checkpoints/DDPM_autoformer_traffic_ftS_sl336_ll336_pl168_lr0.001_bs64_invFalse_itr0_smoke_traffic/6.png
+./checkpoints/DDPM_autoformer_traffic_ftS_sl336_ll336_pl168_lr0.001_bs64_invFalse_itr0_smoke_traffic/7.png
+./checkpoints/DDPM_autoformer_traffic_ftS_sl336_ll336_pl168_lr0.001_bs64_invFalse_itr0_smoke_traffic/8.png
+./checkpoints/DDPM_autoformer_traffic_ftS_sl336_ll336_pl168_lr0.001_bs64_invFalse_itr0_smoke_traffic/9.png
+./checkpoints/DDPM_autoformer_traffic_ftS_sl336_ll336_pl168_lr0.001_bs64_invFalse_itr0_smoke_traffic/10.png
+./checkpoints/DDPM_autoformer_traffic_ftS_sl336_ll336_pl168_lr0.001_bs64_invFalse_itr0_smoke_traffic/11.png
+./checkpoints/DDPM_autoformer_traffic_ftS_sl336_ll336_pl168_lr0.001_bs64_invFalse_itr0_smoke_traffic/12.png
+./checkpoints/DDPM_autoformer_traffic_ftS_sl336_ll336_pl168_lr0.001_bs64_invFalse_itr0_smoke_traffic/13.png
+./checkpoints/DDPM_autoformer_traffic_ftS_sl336_ll336_pl168_lr0.001_bs64_invFalse_itr0_smoke_traffic/14.png
+./checkpoints/DDPM_autoformer_traffic_ftS_sl336_ll336_pl168_lr0.001_bs64_invFalse_itr0_smoke_traffic/15.png
+./checkpoints/DDPM_autoformer_traffic_ftS_sl336_ll336_pl168_lr0.001_bs64_invFalse_itr0_smoke_traffic/16.png
+./checkpoints/DDPM_autoformer_traffic_ftS_sl336_ll336_pl168_lr0.001_bs64_invFalse_itr0_smoke_traffic/17.png
+./checkpoints/DDPM_autoformer_traffic_ftS_sl336_ll336_pl168_lr0.001_bs64_invFalse_itr0_smoke_traffic/18.png
+./checkpoints/DDPM_autoformer_traffic_ftS_sl336_ll336_pl168_lr0.001_bs64_invFalse_itr0_smoke_traffic/19.png
+>>------------------> (3341, 168, 1) (3341, 168, 1)
+mae: 0.5605802536010742, mse: 0.7019822597503662, rmse: 0.8378438353538513, mape: 1.9068245887756348, mspe: 521.048095703125, rse: 0.6207783818244934, corr: 0.3922985792160034, nrmse: 0.06752654910087585
+Final mean normed: 
+> mae:0.5606, std:0.0000
+> mse:0.7020, std:0.0000
+> rmse:0.8378, std:0.0000
+> mape:1.9068, std:0.0000
+> rse:0.6208, std:0.0000
+> corr:0.3923, std:0.0000
+> nrmse:0.0675, std:0.0000
