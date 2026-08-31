@@ -28,8 +28,11 @@ parser.add_argument('--sample_times', type=int, default=1)
 parser.add_argument('--id_worst', type=int, default=-1)
 parser.add_argument('--focus_variate', type=int, default=-1)
 parser.add_argument('--evaluate', type=bool, default=False)
+parser.add_argument('--evaluate_vali', type=str2bool, default=False, help='evaluate validation MSE/MAE for an existing checkpoint')
 
 parser.add_argument('--tag', type=str, default=None)
+parser.add_argument('--save_test_artifacts', type=str2bool, default=True, help='save test pred/true arrays and visualization pngs')
+parser.add_argument('--test_checkpoint', type=str, default='checkpoint.pth', help='checkpoint filename loaded by test/evaluate')
 
 # Datasets
 # autoformer_ECL, autoformer_traffic, autoformer_weather, autoformer_exchange, autoformer_wind, caiso, production, caiso_m, production_m
@@ -62,7 +65,17 @@ parser.add_argument('--training_mode', type=str, default='ONE')
 # Diffusion models
 parser.add_argument('--smoothed_factors', default=[5, 25, 51], nargs='+', type=int)
 parser.add_argument('--use_asr', type=str2bool, default=False, help='enable Adaptive Spectral Refinement Diffusion')
-parser.add_argument('--num_stages', type=int, default=3, help='number of ASR spectral refinement stages')
+parser.add_argument('--num_stages', type=int, default=3, help='legacy ASR stage count; used as num_refine+1 only when --num_refine is omitted')
+parser.add_argument('--num_refine', type=int, default=None, help='number of ASR v2 residual refinement stages')
+parser.add_argument('--use_asr_v3', type=str2bool, default=False, help='enable ASR-Diff v3 frequency-filtered residual targets')
+parser.add_argument('--residual_energy_ratio', type=float, default=0.8, help='cumulative residual spectral energy ratio kept by ASR-Diff v3')
+parser.add_argument('--use_asg', type=str2bool, default=False, help='enable ASG-Diff adaptive spectral gated guidance')
+parser.add_argument('--asg_mode', type=str, default='gate', choices=['gate', 'reweight', 'normalized_reweight', 'safe', 'learnable_safe', 'residual_safe'], help='ASG mode: gate keeps v4 behavior; reweight enables v5; normalized_reweight enables v6; safe enables Safe-ASG; learnable_safe learns Safe-ASG rho; residual_safe anchors Safe-ASG to FFT guidance')
+parser.add_argument('--spectral_alpha', type=float, default=0.5, help='ASG v5 spectral reweighting scale')
+parser.add_argument('--spectral_rho', type=float, default=1.0, help='Safe-ASG interpolation strength')
+parser.add_argument('--rho_init', type=float, default=0.25, help='initial rho for learnable Safe-ASG')
+parser.add_argument('--residual_lambda', type=float, default=0.5, help='Residual Safe-ASG correction strength')
+parser.add_argument('--lambda_gate', type=float, default=0.001, help='ASG spectral gate regularization weight')
 parser.add_argument('--lambda_freq', type=float, default=0.01, help='reserved for ASR frequency reconstruction loss; unused in first ASR version')
 # parser.add_argument('--linear_history_lens', default=[336], nargs='+', type=int)
 parser.add_argument('--interval', type=int, default=1000, help='number of diffusion steps')
@@ -140,6 +153,13 @@ parser.add_argument('--norm_method', type=str, default='z_score')
 parser.add_argument('--normtype', type=int, default=0)
 
 args = parser.parse_args()
+if args.use_asr:
+    if args.num_refine is None:
+        args.num_refine = max(int(args.num_stages) - 1, 0)
+    args.num_stages = int(args.num_refine) + 1
+else:
+    if args.num_refine is None:
+        args.num_refine = 0
 
 # random seed
 # fix_seed = args.random_seed
@@ -262,13 +282,34 @@ if args.features == "S":
     args.num_vars = 1
 
 mae_, mse_, rmse_, mape_, mspe_, rse_, corr_, nrmse_ = [], [], [], [], [], [], [], []
+
+
+def append_asg_setting(setting, args):
+    setting += "_asgG{}".format(str(args.lambda_gate).replace(".", "p"))
+    if args.asg_mode != "gate":
+        mode_name = "learnablesafe" if args.asg_mode == "learnable_safe" else args.asg_mode
+        setting += "_asg{}".format(mode_name)
+        setting += "_a{}".format(str(args.spectral_alpha).replace(".", "p"))
+        if args.asg_mode in {"safe", "residual_safe"}:
+            setting += "_r{}".format(str(args.spectral_rho).replace(".", "p"))
+        if args.asg_mode == "learnable_safe":
+            setting += "_rhoinit{}".format(str(args.rho_init).replace(".", "p"))
+        if args.asg_mode == "residual_safe":
+            setting += "_rl{}".format(str(args.residual_lambda).replace(".", "p"))
+    return setting
+
+
 if args.evaluate:
     ii =0
     
     d_name = args.data
     setting = '{}_{}_ft{}_sl{}_ll{}_pl{}_lr{}_bs{}_inv{}_itr{}'.format(args.model, d_name, args.features, args.seq_len, args.label_len, args.pred_len, args.learning_rate,args.batch_size, args.inverse, ii)
     if args.use_asr:
-        setting += "_asrK{}".format(args.num_stages)
+        setting += "_asrR{}".format(args.num_refine)
+        if args.use_asg:
+            setting = append_asg_setting(setting, args)
+        if args.use_asr_v3:
+            setting += "_asrV3e{}".format(str(args.residual_energy_ratio).replace(".", "p"))
     if args.tag is not None:
         setting += "_{}".format(args.tag)
 
@@ -281,9 +322,14 @@ if args.evaluate:
         print('>>>>>>>pretrain testing : {}<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<'.format(setting))
         exp.pretrain_test(setting, test=1)
 
-    print('>>>>>>>testing : {}<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<'.format(setting))
-    mae, mse, rmse, mape, mspe, rse, corr, nrmse = exp.test(setting, test=1)
-    print('Final mean mae:{}, mse:{}, rmse:{}, mape:{}, mspe:{}, rse:{}, corr:{}, nrmse:{}'.format(mae, mse, rmse, mape, mspe, rse, corr, nrmse))
+    if args.evaluate_vali:
+        print('>>>>>>>validating : {} [{}]<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<'.format(setting, args.test_checkpoint))
+        vali_mse, vali_mae = exp.validate_checkpoint(setting, args.test_checkpoint)
+        print('Final validation mse:{}, mae:{}'.format(vali_mse, vali_mae))
+    else:
+        print('>>>>>>>testing : {}<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<'.format(setting))
+        mae, mse, rmse, mape, mspe, rse, corr, nrmse = exp.test(setting, test=1)
+        print('Final mean mae:{}, mse:{}, rmse:{}, mape:{}, mspe:{}, rse:{}, corr:{}, nrmse:{}'.format(mae, mse, rmse, mape, mspe, rse, corr, nrmse))
 
 else:
     if args.itr:
@@ -306,7 +352,11 @@ else:
             d_name = args.data
             setting = '{}_{}_ft{}_sl{}_ll{}_pl{}_lr{}_bs{}_inv{}_itr{}'.format(args.model,d_name, args.features, args.seq_len, args.label_len, args.pred_len, args.learning_rate,args.batch_size, args.inverse, ii)
             if args.use_asr:
-                setting += "_asrK{}".format(args.num_stages)
+                setting += "_asrR{}".format(args.num_refine)
+                if args.use_asg:
+                    setting = append_asg_setting(setting, args)
+                if args.use_asr_v3:
+                    setting += "_asrV3e{}".format(str(args.residual_energy_ratio).replace(".", "p"))
             if args.tag is not None:
                 setting += "_{}".format(args.tag)
 

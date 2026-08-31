@@ -159,6 +159,8 @@ ln -sfn /root/mrDiff/mrDiff/data/nordpool \
 | `exp/exp_main.py` | 测试阶段 `inputx = np.array(inputx)` 因 batch 不等长崩溃 | 改为 `np.concatenate` |
 | `exp/exp_basic.py` | 多 GPU 子进程设置 `CUDA_VISIBLE_DEVICES` 后仍用物理 GPU id 加载 checkpoint，导致 `torch.cuda.device_count() is 1` 报错 | 子进程内部统一使用 `cuda:0` |
 | `scripts/run_grid_search.py` | 原脚本 `--workers` 只能压到同一张 GPU，且 checkpoint 目录存在但无 test MAE 时会误跳过 | 增加 `--gpus 4,5,6,7` 轮询物理卡；仅日志有 test MAE 时才 skip |
+| `models_diffusion/DDPM.py` 等 | ASR/ASG 研究分支需要在不破坏原 mr-Diff 的前提下扩展 spectral guidance | 新增 `--use_asr`, `--num_refine`, `--use_asr_v3`, `--use_asg`, `--lambda_gate` 等开关；默认仍兼容原路径 |
+| `exp/exp_main.py` | Caiso/NorPool 等大 test 集保存 `pred.npy/true.npy/png` 容易打满磁盘 | 新增 `--save_test_artifacts`，v4 runner 默认关闭大体积测试产物，仅保留 metrics/log/gate weights |
 
 ---
 
@@ -219,7 +221,7 @@ tail -f logs/<name>_train.log
 
 ---
 
-## 8. 当前进度（截至 2026-07-17）
+## 8. 当前进度（截至 2026-07-21）
 
 ### 8.1 基线训练（共享默认超参 L=336, S=[5,25,51]）
 
@@ -283,6 +285,138 @@ Phase M 多变量已完成（2026-07-17，9 次实验，4 workers，物理 GPU 4
 | NorPool | 1440 | 25 51 201 | 0.655940 | 0.748502 | 0.604 | +8.6% | ✅ 完成 | `logs/grid/M/NorPool_L1440_ftM.log` |
 
 主日志：`logs/grid_phase_m_multi_gpu.log`
+
+### 8.3 ASR/ASG 研究分支（2026-07-19 至 2026-07-21）
+
+当前已完成 ASR/ASG 系列实验，并完成最终 9 数据集 Residual Safe-ASG 对比。所有新增功能均通过显式开关启用，原 mr-Diff 默认训练路径保持兼容。
+
+| 版本 | 核心改动 | 实验范围 | 结论 | 结果 |
+|------|----------|----------|------|------|
+| ASR-Diff v1 | spectral component target + 多 stage guidance | 9 数据集单变量 K=1/2/3 | K=1 最稳，K=2/3 多数退化 | `results/asr_univariate.csv`, `results/asr_summary.md` |
+| ASR-Diff v2 | residual refinement：base 预测完整 Y，refine 预测 `Y-prev_hat` | 9 数据集单变量 `num_refine=0/1/2` | ETTh1 K=3 和 Weather K=2 有收益，但多阶段仍不普遍稳定 | [`results/asr_v2_summary.md`](results/asr_v2_summary.md) |
+| ASR-Diff v3 | 对 refinement target 做 residual spectrum selection | ETTh1 gating：ratio=0.5/0.8/0.9，K=1/2/3 | 未超过 v2，K=2/3 退化，因此未跑 9 数据集 | [`results/asr_v3_summary.md`](results/asr_v3_summary.md) |
+| ASG-Diff v4 | 只升级 spectral guidance：FFT amplitude/energy → learnable spectral gate → condition | 9 数据集单变量，mr-Diff vs FFT guidance vs ASG guidance | ASG 在 4/9 上优于 FFT，在 6/9 上优于本次 mr-Diff；Weather/Caiso 明确负结果 | [`results/asg_v4_summary.md`](results/asg_v4_summary.md) |
+| ASG-Diff v5/v6 | spectral reweight / normalized_reweight | ETTh1/ETTm1/Weather/Caiso sanity | normalized_reweight 对 Weather 最强，但不适合作为统一最终方法 | [`results/asg_v5_summary.md`](results/asg_v5_summary.md), [`results/asg_v6_summary.md`](results/asg_v6_summary.md) |
+| Safe-ASG / Learnable Safe-ASG | 固定/可学习安全门控 | 4 数据集 sanity 与 fixed grid | fixed Safe 可在部分数据集达较好 oracle，但 validation 选择不稳定 | [`results/fixed_safe_asg_grid_summary.md`](results/fixed_safe_asg_grid_summary.md), [`results/learnable_safe_asg_summary.md`](results/learnable_safe_asg_summary.md) |
+| Residual Safe-ASG | 以 FFT guidance 为 anchor，Safe-ASG 作为 residual correction | 4 数据集 sanity + 最终 9 数据集固定配置 | 最终固定配置 9/9 完成；MAE 对 mr-Diff 赢 6/9，对 FFT 赢 5/9 | [`results/final_9datasets_summary.md`](results/final_9datasets_summary.md) |
+
+#### ASR-Diff v2 单变量结果
+
+`R = --num_refine`，总 diffusion workers/stages 为 `K = R + 1`。
+
+| Dataset | Best K | v2 MAE | v2 MSE | Grid MAE | Paper MAE | 备注 |
+|---------|--------|--------|--------|----------|-----------|------|
+| Exchange | 2 | 0.1034 | 0.0197 | 0.1018 | 0.094 | 小幅弱于 grid |
+| ETTh1 | 3 | 0.2110 | 0.0751 | 0.2301 | 0.196 | v2 最重要正结果 |
+| ETTm1 | 1 | 0.1628 | 0.0484 | 0.1626 | 0.149 | 基本持平 |
+| Electricity | 1 | 0.3491 | 0.2810 | 0.3883 | 0.332 | 明显优于 grid |
+| Traffic | 1 | 0.2053 | 0.1225 | 0.2028 | 0.197 | 略弱于 grid |
+| Wind | 1 | 1.2688 | 2.5857 | 1.2905 | 1.168 | 优于 grid |
+| Weather | 2 | 0.0624 | 0.0074 | 0.1049 | 0.032 | 显著优于 grid，但仍远弱于论文 |
+| Caiso | 1 | 0.2244 | 0.1416 | 0.2271 | 0.212 | 小幅优于 grid |
+| NorPool | 1 | 0.6903 | 0.8516 | 0.7104 | 0.609 | 小幅优于 grid |
+
+#### ASG-Diff v4 三方对比
+
+v4 使用每个数据集的 v2-best `num_refine`，并关闭 v3 residual target filtering。`mrdiff` 是本轮 runner 复跑的原 mr-Diff；`fft` 是 v2 旧 spectral guidance；`asg` 是新 Adaptive Spectral Gate。
+
+| Dataset | FFT/ASG K | mr-Diff MAE | FFT MAE | ASG MAE | ASG vs FFT |
+|---------|-----------|-------------|---------|---------|------------|
+| Exchange | 2 | 0.1026 | 0.1034 | 0.1099 | +6.3% |
+| ETTh1 | 3 | 0.2332 | 0.2110 | 0.2098 | -0.6% |
+| ETTm1 | 1 | 0.1625 | 0.1628 | 0.1590 | -2.3% |
+| Electricity | 1 | 0.3807 | 0.3491 | 0.3541 | +1.4% |
+| Traffic | 1 | 0.2023 | 0.2053 | 0.2007 | -2.2% |
+| Wind | 1 | 1.3549 | 1.2688 | 1.2490 | -1.6% |
+| Weather | 2 | 0.0622 | 0.0624 | 0.0957 | +53.3% |
+| Caiso | 1 | 0.2249 | 0.2244 | 0.3045 | +35.7% |
+| NorPool | 1 | 0.7123 | 0.6903 | 0.6981 | +1.1% |
+
+要点：
+
+- ASG 相比 FFT guidance 在 ETTh1、ETTm1、Traffic、Wind 上改善 MAE。
+- ASG 相比本轮 mr-Diff 在 ETTh1、ETTm1、Electricity、Traffic、Wind、NorPool 上改善 MAE。
+- ASG 对 Weather/Caiso 明显有害，后续优先分析 gate weights 是否压制了关键低频/季节频段。
+- 论文 MAE 目标仍未被任何 ASR/ASG 单变量版本超过。
+
+#### 最终 9 数据集 Residual Safe-ASG
+
+最终主配置固定为：
+
+```text
+alpha=0.25, rho=0.25, residual_lambda=0.10
+c = c_base + residual_lambda * (c_safe - c_base)
+```
+
+主表使用固定 Residual Safe-ASG 结果；已有 sanity 行按 validation-MSE-selected test metrics 复用，不使用 oracle test-best 配置。详见 [`results/final_9datasets_summary.md`](results/final_9datasets_summary.md) 和 [`results/final_9datasets_main.csv`](results/final_9datasets_main.csv)。
+
+| Dataset | mr-Diff MAE | FFT MAE | Residual Safe-ASG MAE | vs mr-Diff | vs FFT |
+|---------|-------------|---------|------------------------|------------|--------|
+| Exchange | 0.1026 | 0.1034 | 0.1098 | +7.0% | +6.2% |
+| ETTh1 | 0.2332 | 0.2110 | 0.2117 | -9.2% | +0.3% |
+| ETTm1 | 0.1625 | 0.1628 | 0.1613 | -0.7% | -0.9% |
+| Electricity | 0.3807 | 0.3491 | 0.3464 | -9.0% | -0.8% |
+| Traffic | 0.2023 | 0.2053 | 0.2042 | +0.9% | -0.5% |
+| Wind | 1.3549 | 1.2688 | 1.2723 | -6.1% | +0.3% |
+| Weather | 0.0622 | 0.0624 | 0.0566 | -9.0% | -9.3% |
+| Caiso | 0.2249 | 0.2244 | 0.2252 | +0.1% | +0.4% |
+| NorPool | 0.7123 | 0.6903 | 0.6901 | -3.1% | -0.0% |
+
+| Dataset | mr-Diff MSE | FFT MSE | Residual Safe-ASG MSE | vs mr-Diff | vs FFT |
+|---------|-------------|---------|------------------------|------------|--------|
+| Exchange | 0.0190 | 0.0197 | 0.0223 | +17.5% | +13.5% |
+| ETTh1 | 0.0904 | 0.0751 | 0.0747 | -17.5% | -0.6% |
+| ETTm1 | 0.0487 | 0.0484 | 0.0475 | -2.5% | -1.8% |
+| Electricity | 0.3033 | 0.2810 | 0.2906 | -4.2% | +3.4% |
+| Traffic | 0.1239 | 0.1225 | 0.1237 | -0.2% | +0.9% |
+| Wind | 2.8709 | 2.5857 | 2.5819 | -10.1% | -0.1% |
+| Weather | 0.0338 | 0.0074 | 0.0079 | -76.5% | +7.6% |
+| Caiso | 0.1497 | 0.1416 | 0.1428 | -4.6% | +0.9% |
+| NorPool | 0.8918 | 0.8516 | 0.8544 | -4.2% | +0.3% |
+
+计数：
+
+- Residual Safe-ASG 固定配置完成：9/9
+- Residual Safe-ASG MAE 优于 mr-Diff：6/9
+- Residual Safe-ASG MAE 优于 FFT guidance：5/9
+
+#### ASR/ASG 新参数
+
+| 参数 | 默认值 | 说明 |
+|------|--------|------|
+| `--use_asr` | `False` | 启用 ASR/ASG guidance/refinement 路径 |
+| `--num_refine` | `None` | residual refinement 次数；`K=num_refine+1` |
+| `--num_stages` | `3` | legacy 参数；启用 ASR 且未传 `num_refine` 时按 `num_stages-1` 推导 |
+| `--use_asr_v3` | `False` | 启用 v3 frequency-filtered residual target；v4 实验必须保持 `False` |
+| `--residual_energy_ratio` | `0.8` | v3 保留 residual 频域累计能量比例 |
+| `--use_asg` | `False` | 启用 v4 Adaptive Spectral Gate guidance |
+| `--lambda_gate` | `0.001` | ASG gate regularization 权重 |
+| `--save_test_artifacts` | `True` | 是否保存 `pred.npy/true.npy/png`；大规模 runner 建议设为 `False` |
+
+#### ASR/ASG 脚本
+
+```bash
+# ASR-Diff v2：9 数据集单变量，K=1/2/3
+python -u scripts/run_asr_v2_univariate.py --workers 4 --gpus 2,3,4,5
+
+# ASR-Diff v3：ETTh1 或指定数据集 ratio ablation
+python -u scripts/run_asr_v3_univariate.py --dataset ETTh1 --workers 4 --gpus 2,3,4,5
+
+# ASG-Diff v4：mr-Diff vs FFT guidance vs ASG guidance
+python -u scripts/run_asg_v4_univariate.py --mode all --workers 3 --gpus 2,3,5
+
+# 最终 9 数据集：mr-Diff / FFT guidance / Residual Safe-ASG 主表
+python -u scripts/run_final_9datasets.py --workers 3 --gpus 2,3,5
+python scripts/summarize_final_9datasets.py
+```
+
+ASG 测试会保存平均 gate weights：
+
+```
+checkpoints/<setting>/spectral_gate_weights.csv
+```
+
+字段为 `frequency_index, average_weight`，用于论文图。
 
 ---
 
@@ -389,6 +523,7 @@ python -u iclr24_main_default.py \
 | CUDA OOM | pred_len 大 / batch 大 / 并行过多 | 降 `--batch_size` 或 `WORKERS` |
 | Caiso/NorPool 极慢 | test 集 4–6 万条，全量扩散推理 | 正常；或 subsample test（需改代码） |
 | 日志无输出 | Python 缓冲 | 用 `python -u` 或 `PYTHONUNBUFFERED=1` |
+| `OSError: [Errno 28] No space left on device` | `checkpoints/` 下保存了大量 `pred.npy/true.npy/png`，Caiso/NorPool 预测数组尤其大 | 删除可再生测试产物；大规模实验加 `--save_test_artifacts False` |
 
 ---
 
@@ -401,6 +536,16 @@ python -u iclr24_main_default.py \
 | `result.txt` | 基线训练测试指标汇总 |
 | `results/grid_search.csv` | 网格搜索全量记录（Phase L/S 117 次；Phase M 9 次；共 126 次实验） |
 | `results/grid_summary.md` | 网格搜索最优超参、本地 MAE/MSE vs 论文 MAE |
+| `results/asr_summary.md` | ASR-Diff v1 单变量 K=1/2/3 汇总 |
+| `results/asr_v2_summary.md` | ASR-Diff v2 residual refinement 汇总 |
+| `results/asr_v3_summary.md` | ASR-Diff v3 ETTh1 gating 实验汇总 |
+| `results/asg_v4_summary.md` | ASG-Diff v4 三方对比汇总 |
+| `results/asg_v5_summary.md` | ASG-Diff v5 reweight sanity 汇总 |
+| `results/asg_v6_summary.md` | ASG-Diff v6 normalized_reweight sanity 汇总 |
+| `results/fixed_safe_asg_grid_summary.md` | fixed Safe-ASG grid 汇总 |
+| `results/residual_safe_asg_summary.md` | Residual Safe-ASG sanity 汇总 |
+| `results/final_9datasets_main.csv` | 最终 9 数据集 mr-Diff / FFT guidance / Residual Safe-ASG 主结果 |
+| `results/final_9datasets_summary.md` | 最终 9 数据集主表与已有 ablation 汇总 |
 | `logs/`、`logs/grid/` | 训练与网格搜索日志 |
 | `checkpoints/` | 模型权重与预测可视化 |
 | `scripts/` | 训练队列与网格搜索脚本 |
@@ -409,7 +554,7 @@ python -u iclr24_main_default.py \
 
 ## 13. 给后续 agent 的任务清单
 
-**已完成**：9 数据集基线训练 + Phase L/S 网格搜索 + Phase M 9/9；最新汇总见 [`results/grid_summary.md`](results/grid_summary.md)。
+**已完成**：9 数据集基线训练 + Phase L/S 网格搜索 + Phase M 9/9 + ASR-Diff v1/v2/v3 + ASG-Diff v4/v5/v6 + Safe-ASG/Learnable Safe-ASG/Residual Safe-ASG sanity + 最终 9 数据集 Residual Safe-ASG 主实验。最新复现实验见 [`results/grid_summary.md`](results/grid_summary.md)，最新研究分支见 [`results/final_9datasets_summary.md`](results/final_9datasets_summary.md)。
 
 **服务器关停/重启后的检查步骤**：
 
@@ -432,12 +577,214 @@ python -u iclr24_main_default.py \
 
    ```bash
    python scripts/summarize_grid.py
+   python scripts/summarize_final_9datasets.py
    ```
 
 后续可选：
 
-1. **Weather 专项排查**：单变量 MAE 0.105 vs 论文 0.032，多变量 MAE 0.698 vs 论文 0.324，查 normalization / 目标列 / inverse
-2. **Caiso 多变量专项排查**：MAE 0.436 vs 论文 0.219，MSE 4.137 明显偏高，优先查多变量 dataloader、目标列和反归一化
-3. **最优超参正式复现**：用第 8.2 节 L+S 重训 + `--itr 5` 报告 mean±std（论文 Table 7）
-4. **仅测试已有 checkpoint**：`--evaluate True`，`setting` 需与训练 tag 一致
-5. 读 [`results/grid_summary.md`](results/grid_summary.md) 获取各数据集最优配置和 MAE/MSE
+1. **Residual Safe-ASG 负/弱结果排查**：Exchange、Traffic、Caiso 相比 mr-Diff 或 FFT 没有改善；读取 `spectral_gate_weights.csv`，检查 residual correction 是否压制关键频率。
+2. **Weather 专项排查**：最终 Residual Safe-ASG MAE 0.0566，仍明显高于论文 0.032；查 normalization / 目标列 / inverse / dataloader 切分。
+3. **Caiso 多变量专项排查**：MAE 0.436 vs 论文 0.219，MSE 4.137 明显偏高，优先查多变量 dataloader、目标列和反归一化。
+4. **Residual Safe-ASG 超参消融**：固定主表使用 `rho=0.25, residual_lambda=0.10`；Weather sanity 中 `rho=1.0, residual_lambda=0.50` 更好，可单独验证是否适合 per-dataset selection。
+5. **最优超参正式复现**：用第 8.2 节 L+S 重训 + `--itr 5` 报告 mean±std（论文 Table 7）。
+6. **仅测试已有 checkpoint**：`--evaluate True`，`setting` 需与训练 tag 一致。
+
+---
+
+## 14. 2026-07-21 当前实验状态（给下一个对话）
+
+本节记录最近一轮连续实验的完整上下文。后续 agent 请先读本节，再读相关方案文件和结果文件。
+
+### 14.1 已实现的主要代码改动
+
+核心文件：
+
+| 文件 | 当前作用 |
+|------|----------|
+| `exp/exp_main.py` | validation 同时计算 MSE/MAE；训练保存两个 checkpoint：`checkpoint.pth` 为 validation-MSE 最优，`checkpoint_vali_mae.pth` 为 validation-MAE 最优；`test()` 支持 `--test_checkpoint`，非默认 checkpoint 的 metrics 会保存为带 checkpoint stem 的文件 |
+| `iclr24_main_default.py` | 新增 `--evaluate_vali`、`--test_checkpoint`、`--asg_mode residual_safe`、`--residual_lambda` |
+| `models_diffusion/spectral_guidance.py` | 支持 ASG modes：`gate`、`reweight`、`normalized_reweight`、`safe`、`learnable_safe`、`residual_safe`；`reweight/normalized_reweight/safe/learnable_safe/residual_safe` 的 `gate_loss()` 返回 `None` |
+| `models_diffusion/DDPM.py` | 新增 anchored Residual Safe-ASG 分支：旧 FFT guidance 作为 anchor，Safe-ASG 作为 correction |
+
+Residual Safe-ASG 精确公式：
+
+```text
+c_base = AdaptiveSpectralDecomposer(x_past)[0] -> SpectralGuidanceEncoder
+c_safe = Safe-ASG amplitude path
+c = c_base + residual_lambda * (c_safe - c_base)
+```
+
+注意：这是确认后的 Option 2。`residual_lambda=0` 严格等价当前已有 FFT guidance baseline；因此 Residual Safe-ASG 使用两个分支/两个 encoder，不采用“共享 encoder”的早期想法。
+
+新增脚本：
+
+| 文件 | 用途 |
+|------|------|
+| `scripts/run_fixed_safe_asg_grid.py` | 跑 fixed Safe-ASG grid，保存 MSE-selected 与 MAE-selected 两套 test 指标 |
+| `scripts/revalidate_fixed_safe_asg_grid.py` | 对复用旧 checkpoint 回填 validation MSE/MAE |
+| `scripts/summarize_fixed_safe_asg_grid.py` | fixed Safe-ASG grid 汇总 |
+| `scripts/run_residual_safe_asg_univariate.py` | 跑 Residual Safe-ASG 4 数据集 sanity grid |
+| `scripts/summarize_residual_safe_asg.py` | Residual Safe-ASG 汇总，对比 FFT/v5/v6/fixed Safe/Learnable |
+| `scripts/run_final_9datasets.py` | 跑最终 9 数据集 Residual Safe-ASG，并复用已有 mr-Diff / FFT baseline |
+| `scripts/summarize_final_9datasets.py` | 生成最终 9 数据集主表与已有 ablation 汇总 |
+
+### 14.2 已完成实验和结果文件
+
+ASR/ASG 研究分支已累计完成：
+
+| 结果文件 | 状态 |
+|----------|------|
+| `results/asr_v2_univariate.csv`, `results/asr_v2_summary.md` | 9 数据集 ASR-Diff v2 residual refinement 完成 |
+| `results/asg_v4_univariate.csv`, `results/asg_v4_summary.md` | 9 数据集 mr-Diff / FFT / ASG gate 三方对比完成 |
+| `results/asg_v5_univariate.csv`, `results/asg_v5_summary.md` | ETTh1/ETTm1/Weather/Caiso reweight 完成 |
+| `results/asg_v6_univariate.csv`, `results/asg_v6_summary.md` | ETTh1/ETTm1/Weather/Caiso normalized_reweight 完成 |
+| `results/safe_asg_univariate.csv`, `results/safe_asg_summary.md` | fixed Safe-ASG sanity 完成 |
+| `results/learnable_safe_asg_univariate.csv`, `results/learnable_safe_asg_summary.md` | Learnable Safe-ASG sanity 完成 |
+| `results/fixed_safe_asg_grid.csv` | fixed Safe-ASG 4 数据集 full grid，48 行完整 |
+| `results/fixed_safe_asg_grid_revalidated.csv` | fixed grid 复用 checkpoint validation 回填完成，48 行完整 |
+| `results/fixed_safe_asg_grid_summary.md` | fixed grid 汇总完成 |
+| `results/residual_safe_asg_univariate.csv` | Residual Safe-ASG 4 数据集 sanity grid，36/36 success |
+| `results/residual_safe_asg_summary.md` | Residual Safe-ASG 汇总完成 |
+| `results/final_9datasets_main.csv` | 最终 9 数据集主结果完成，27/27 行 success |
+| `results/final_9datasets_summary.md` | 最终 9 数据集主表和已有 ablation 汇总完成 |
+
+Residual Safe-ASG sanity grid 运行矩阵：
+
+```text
+datasets = ETTh1, ETTm1, Weather, Caiso
+alpha = 0.25
+rho in {0.25, 0.5, 1.0}
+residual_lambda in {0.1, 0.25, 0.5}
+total = 4 * 3 * 3 = 36
+```
+
+Residual Safe-ASG sanity 核心 MAE：
+
+| Selection | ETTh1 | ETTm1 | Weather | Caiso |
+|-----------|------:|------:|--------:|------:|
+| validation-MSE selected | 0.2171 | 0.1612 | 0.0484 | 0.2251 |
+| validation-MAE selected | 0.2112 | 0.1619 | 0.0484 | 0.2250 |
+| oracle test-MAE selected | 0.2112 | 0.1609 | 0.0484 | 0.2250 |
+
+Best/important Residual Safe-ASG configs from sanity grid:
+
+| Dataset | Useful config | MAE note |
+|---------|---------------|----------|
+| ETTh1 | `rho=0.25, residual_lambda=0.10` | 0.2112，接近 FFT 0.2110，避免 fixed Safe validation 选择崩到 0.25x |
+| ETTm1 | `rho=1.0, residual_lambda=0.10` oracle best；`rho=0.25, lambda=0.10` fixed-final config | 约 0.1609/0.1613，略优于 FFT 0.1628，但不如 fixed Safe oracle 0.1550 |
+| Weather | `rho=1.0, residual_lambda=0.50` | 0.0484，优于 FFT 0.0624，但不如 v6/fixed Safe 0.0442 |
+| Caiso | `rho=0.25, residual_lambda=0.25` oracle best；`rho=0.25, lambda=0.10` fixed-final config | 约 0.2250/0.2252，接近 FFT 0.2244，明显稳于 fixed Safe validation 选择 |
+
+### 14.3 final_exp.md 已完成方案
+
+用户给出的最终 9 数据集方案见 `final_exp.md`，已按统一固定配置完成。
+
+最终方法固定为 Residual Safe-ASG：
+
+```text
+alpha = 0.25
+rho = 0.25
+residual_lambda = 0.10
+c = c_base + residual_lambda * (c_safe - c_base)
+```
+
+9 个数据集：
+
+```text
+Exchange, ETTh1, ETTm1, Electricity, Traffic, Wind, Weather, Caiso, NorPool
+```
+
+要汇总/比较的三种主方法：
+
+```text
+1. mr-Diff
+2. FFT guidance
+3. Residual Safe-ASG
+```
+
+重要口径：
+
+- `mr-Diff` 和 `FFT guidance` 从 `results/asg_v4_univariate.csv` 复用。
+- Residual Safe-ASG 固定配置 `alpha=0.25, rho=0.25, residual_lambda=0.10` 已覆盖 9/9。
+- ETTh1、ETTm1、Weather、Caiso 复用 sanity 中相同固定配置；Exchange、Electricity、Traffic、Wind、NorPool 由 final runner 新跑。
+- 主结果文件为 `results/final_9datasets_main.csv`，汇总为 `results/final_9datasets_summary.md`。
+
+### 14.4 final_exp.md 中已发现的接口差异
+
+`final_exp.md` 的命令模板写了：
+
+```text
+--data <DATASET_NAME>
+--des final_residual_safe_asg
+```
+
+但当前代码实际入口是：
+
+```text
+--dataset <DATASET_ARG>
+--tag final_residual_safe_asg
+```
+
+最终 runner 已使用以下命令模板：
+
+```bash
+python -u iclr24_main_default.py \
+  --dataset <DATASET_ARG> \
+  --features S \
+  --seq_len <SEQ_LEN> \
+  --label_len <SEQ_LEN> \
+  --pred_len <PRED_LEN> \
+  --smoothed_factors <FACTORS...> \
+  --use_asr True \
+  --num_refine <DATASET_REFINE> \
+  --use_asr_v3 False \
+  --use_asg True \
+  --asg_mode residual_safe \
+  --spectral_alpha 0.25 \
+  --spectral_rho 0.25 \
+  --residual_lambda 0.10 \
+  --lambda_gate 0.001 \
+  --train_epochs 200 \
+  --batch_size <BATCH_SIZE> \
+  --test_batch_size 32 \
+  --learning_rate 0.001 \
+  --patience 10 \
+  --gpu 0 \
+  --save_test_artifacts False \
+  --tag final_residual_safe_asg_<DATASET>
+```
+
+已新增脚本：
+
+```text
+scripts/run_final_9datasets.py
+scripts/summarize_final_9datasets.py
+```
+
+输出：
+
+```text
+results/final_9datasets_main.csv
+logs/final_9datasets/
+results/final_9datasets_summary.md
+```
+
+### 14.5 9 数据集最终实验配置
+
+这些配置来自 `scripts/run_asg_v4_univariate.py` / `scripts/run_asr_v2_univariate.py`，也是 final_exp 要求的“same seq_len / label_len / pred_len / batch_size / K / num_refine settings as previous best FFT-guidance experiments”：
+
+| Dataset | `--dataset` | seq_len/label_len | pred_len | batch_size | smoothed_factors | num_refine |
+|---------|-------------|------------------:|---------:|-----------:|------------------|-----------:|
+| Exchange | `autoformer_exchange` | 96 | 14 | 64 | `51 201` | 1 |
+| ETTh1 | `ETTh1` | 720 | 168 | 64 | `5 25 51 201` | 2 |
+| ETTm1 | `ETTm1` | 1440 | 192 | 64 | `25 51 201` | 0 |
+| Electricity | `autoformer_ECL` | 720 | 168 | 64 | `25 51` | 0 |
+| Traffic | `autoformer_traffic` | 1440 | 168 | 64 | `51 201` | 0 |
+| Wind | `autoformer_wind` | 720 | 192 | 64 | `5 25 51 201` | 0 |
+| Weather | `autoformer_weather` | 720 | 672 | 32 | `25 51 201` | 1 |
+| Caiso | `caiso` | 720 | 720 | 32 | `25 51 201` | 0 |
+| NorPool | `production` | 1440 | 720 | 32 | `25 51 201` | 0 |
+
+### 14.6 最终结论
+
+固定 Residual Safe-ASG 主实验完成：9/9 数据集成功，MAE 相比 mr-Diff 赢 6/9，相比 FFT guidance 赢 5/9。整体上它比直接 ASG gate 稳定，避免了 Weather/Caiso 在 v4 中的大幅退化；但 Exchange、Traffic、Caiso 对主配置不敏感或略退化，Weather 仍未接近论文 MAE。

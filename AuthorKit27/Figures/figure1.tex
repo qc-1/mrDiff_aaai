@@ -1,0 +1,37 @@
+\documentclass[border=3pt]{standalone}
+\usepackage{pict2e}
+\usepackage{xcolor}
+\begin{document}
+\setlength{\unitlength}{1mm}
+\begin{picture}(176,88)
+\definecolor{base}{RGB}{40,104,160}
+\definecolor{adapt}{RGB}{178,96,38}
+\definecolor{fuse}{RGB}{72,132,86}
+\definecolor{soft}{RGB}{242,245,248}
+\newcommand{\boxnode}[5]{\put(#1,#2){\colorbox{#5!12}{\framebox(#3,#4){#5\strut}}}}
+\newcommand{\nodebox}[6]{\put(#1,#2){\colorbox{#6!12}{\framebox(#3,#4){\shortstack{#5}}}}}
+\newcommand{\arr}[4]{\color{black}\Line(#1,#2)(#3,#4)}
+\newcommand{\arrowhead}[2]{\put(#1,#2){\circle*{1.2}}}
+\nodebox{67}{76}{42}{8}{Historical sequence\\$X$}{black}
+\arr{88}{76}{88}{68}\arrowhead{88}{68}
+\nodebox{16}{55}{58}{12}{Base spectral branch\\spectral decomposition\\dominant reconstruction}{base}
+\nodebox{103}{55}{58}{12}{Adaptive spectral branch\\rFFT amplitude + energy\\salience gate}{adapt}
+\arr{88}{72}{45}{67}\arrowhead{45}{67}
+\arr{88}{72}{132}{67}\arrowhead{132}{67}
+\nodebox{21}{36}{48}{10}{Base guidance encoder\\$c_b$}{base}
+\nodebox{108}{36}{48}{10}{safe modulation\\adaptive encoder $c_a$}{adapt}
+\arr{45}{55}{45}{46}\arrowhead{45}{46}
+\arr{132}{55}{132}{46}\arrowhead{132}{46}
+\nodebox{63}{18}{51}{12}{Residual correction\\$\Delta c=c_a-c_b$\\$c=c_b+\lambda\Delta c$}{fuse}
+\arr{45}{36}{72}{30}\arrowhead{72}{30}
+\arr{132}{36}{106}{30}\arrowhead{106}{30}
+\nodebox{126}{18}{38}{12}{Diffusion denoiser\\$\epsilon_\theta(x_t,t,c)$}{black}
+\arr{114}{24}{126}{24}\arrowhead{126}{24}
+\nodebox{70}{2}{36}{8}{Forecast $\hat{Y}$}{black}
+\arr{145}{18}{88}{10}\arrowhead{88}{10}
+\put(14,49){\color{base}\Line(14,49)(76,49)}
+\put(17,47){\color{base}\scriptsize preserved stable guidance path}
+\put(101,49){\color{adapt}\Line(101,49)(163,49)}
+\put(105,47){\color{adapt}\scriptsize adaptive information is corrective}
+\end{picture}
+\end{document}

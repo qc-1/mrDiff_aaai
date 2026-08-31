@@ -127,7 +127,8 @@ class Exp_Main(Exp_Basic):
     
     def vali(self, vali_data, vali_loader, pretrain=False):
         
-        total_loss = []
+        total_mse = []
+        total_mae = []
         self.model.eval()
 
         with torch.no_grad():
@@ -145,7 +146,8 @@ class Exp_Main(Exp_Basic):
                 batch_y_mark = batch_y_mark.float().to(self.device)
                 
                 if pretrain:
-                    loss = self.model.pretrain_forward(batch_x, batch_x_mark, batch_y, batch_y_mark, pretrain_val=True)
+                    mse = self.model.pretrain_forward(batch_x, batch_x_mark, batch_y, batch_y_mark, pretrain_val=True)
+                    mae = mse
                 else:
 
                     if self.args.model in ["DDPM", "PDSB"]:
@@ -155,21 +157,27 @@ class Exp_Main(Exp_Basic):
                         f_dim = -1 if self.args.features == 'MS' else 0
                         outputs = outputs[:, -self.args.pred_len:, f_dim:]
                         batch_y = batch_y[:, -self.args.pred_len:, f_dim:].to(self.device)
-                        loss = F.mse_loss(outputs.detach().cpu(), batch_y.detach().cpu())
+                        outputs_cpu = outputs.detach().cpu()
+                        batch_y_cpu = batch_y.detach().cpu()
+                        mse = F.mse_loss(outputs_cpu, batch_y_cpu)
+                        mae = F.l1_loss(outputs_cpu, batch_y_cpu)
 
                     else:
-                        loss = self.model.train_forward(batch_x, batch_x_mark, batch_y, batch_y_mark, train_val=True)
+                        mse = self.model.train_forward(batch_x, batch_x_mark, batch_y, batch_y_mark, train_val=True)
+                        mae = mse
 
-                total_loss.append(loss.detach().cpu())
+                total_mse.append(mse.detach().cpu())
+                total_mae.append(mae.detach().cpu())
 
                 if self.args.model in ["DDPM"]:
                     if self.args.features == "M" or (self.args.dataset in ["caiso", "production"]): 
                         if i > 5:
                             break
 
-        total_loss = np.average(total_loss)
+        total_mse = np.average(total_mse)
+        total_mae = np.average(total_mae)
         self.model.train()
-        return total_loss
+        return total_mse, total_mae
     
     def train(self, setting):
 
@@ -189,6 +197,7 @@ class Exp_Main(Exp_Basic):
 
         train_steps = len(train_loader)
         early_stopping = EarlyStopping(patience=self.args.patience, verbose=True)
+        best_vali_mae = np.inf
         
         model_optim = self._select_optimizer()
         scheduler = lr_scheduler.OneCycleLR(optimizer = model_optim,
@@ -242,11 +251,15 @@ class Exp_Main(Exp_Basic):
             print("Epoch: {} cost time: {}".format(epoch + 1, time.time() - epoch_time))
             train_loss = np.average(train_loss)
 
-            vali_loss = self.vali(vali_data, vali_loader)
+            vali_loss, vali_mae = self.vali(vali_data, vali_loader)
 
-            print("Epoch: {0}, Steps: {1} | Train Loss: {2:.7f} Vali Loss: {3:.7f}".format(
-                epoch + 1, train_steps, train_loss, vali_loss))
+            print("Epoch: {0}, Steps: {1} | Train Loss: {2:.7f} Vali Loss: {3:.7f} Vali MSE: {3:.7f} Vali MAE: {4:.7f}".format(
+                epoch + 1, train_steps, train_loss, vali_loss, vali_mae))
             early_stopping(vali_loss, self.model, path)
+            if vali_mae < best_vali_mae:
+                print(f"Validation MAE decreased ({best_vali_mae:.6f} --> {vali_mae:.6f}).  Saving MAE-selected model ...")
+                best_vali_mae = vali_mae
+                torch.save(self.model.state_dict(), path + '/' + 'checkpoint_vali_mae.pth')
             
             if early_stopping.early_stop:
                 print("Early stopping")
@@ -262,6 +275,15 @@ class Exp_Main(Exp_Basic):
 
         return self.model
 
+    def validate_checkpoint(self, setting, checkpoint_name='checkpoint.pth'):
+        vali_data, vali_loader = self._get_data(flag='val')
+        checkpoint_path = os.path.join(self.args.checkpoints + setting, checkpoint_name)
+        print(f'loading validation checkpoint: {checkpoint_path}')
+        self.model.load_state_dict(torch.load(checkpoint_path))
+        vali_mse, vali_mae = self.vali(vali_data, vali_loader)
+        print('Validation metrics: mse:{}, mae:{}'.format(vali_mse, vali_mae))
+        return vali_mse, vali_mae
+
 
     def test(self, setting, test=0):
 
@@ -269,7 +291,8 @@ class Exp_Main(Exp_Basic):
         
         if test:
             print('loading model')
-            self.model.load_state_dict(torch.load(os.path.join(self.args.checkpoints + setting, 'checkpoint.pth')))
+            checkpoint_name = getattr(self.args, "test_checkpoint", "checkpoint.pth")
+            self.model.load_state_dict(torch.load(os.path.join(self.args.checkpoints + setting, checkpoint_name)))
 
         preds = []
         trues = []
@@ -277,6 +300,9 @@ class Exp_Main(Exp_Basic):
         folder_path = os.path.join(self.args.checkpoints, setting)
         if not os.path.exists(folder_path):
             os.makedirs(folder_path)
+
+        if hasattr(self.model, "reset_spectral_gate_weight_stats"):
+            self.model.reset_spectral_gate_weight_stats()
 
         # self.model.eval()
         # with torch.no_grad():
@@ -340,7 +366,7 @@ class Exp_Main(Exp_Basic):
                 inputx = his
             else:
                 inputx = np.concatenate((inputx, his), axis=0)
-            if i % 1 == 0 and i < 20:
+            if self.args.save_test_artifacts and i % 1 == 0 and i < 20:
                 input = his # batch_x.detach().cpu().numpy()
 
                 id_worst = self.args.id_worst # -1 # -1
@@ -407,15 +433,16 @@ class Exp_Main(Exp_Basic):
         f.write('\n')
         f.close()
 
-        np.save(os.path.join(folder_path, 'metrics.npy'), np.array([mae, mse, rmse, mape, mspe, rse, corr, nrmse]))
-        np.save(os.path.join(folder_path, 'pred.npy'), preds)
-        np.save(os.path.join(folder_path, 'true.npy'), trues)
+        checkpoint_name = getattr(self.args, "test_checkpoint", "checkpoint.pth")
+        metrics_name = 'metrics.npy'
+        if checkpoint_name != 'checkpoint.pth':
+            metrics_name = 'metrics_{}.npy'.format(os.path.splitext(checkpoint_name)[0])
+        np.save(os.path.join(folder_path, metrics_name), np.array([mae, mse, rmse, mape, mspe, rse, corr, nrmse]))
+        if self.args.save_test_artifacts:
+            np.save(os.path.join(folder_path, 'pred.npy'), preds)
+            np.save(os.path.join(folder_path, 'true.npy'), trues)
+        if hasattr(self.model, "save_spectral_gate_weights"):
+            self.model.save_spectral_gate_weights(folder_path)
 
         return mae, mse, rmse, mape, mspe, rse, corr, nrmse
-
-
-
-
-
-
 

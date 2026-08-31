@@ -2,12 +2,13 @@ import torch
 import torch.nn as nn
 import torch.nn.functional as F
 import numpy as np
+import os
 
 
 from models_diffusion.DDPM_CNNNet import *
 from models_diffusion.DDPM_diffusion_worker import *
 from models_diffusion.spectral_decomposer import AdaptiveSpectralDecomposer
-from models_diffusion.spectral_guidance import SpectralGuidanceEncoder
+from models_diffusion.spectral_guidance import AdaptiveSpectralGuidanceEncoder, SpectralGuidanceEncoder
 
 from layers.RevIN import *
 
@@ -160,16 +161,46 @@ class Model(nn.Module):
         self.linear_history_len = args.seq_len # args.linear_history_lens
         
         self.use_asr = getattr(args, "use_asr", False)
-        self.num_stages = int(getattr(args, "num_stages", 1))
-        self.num_bridges = self.num_stages if self.use_asr else len(args.smoothed_factors) + 1
+        self.use_asg = getattr(args, "use_asg", False)
+        self.lambda_gate = float(getattr(args, "lambda_gate", 0.001))
+        self.asg_mode = getattr(args, "asg_mode", "gate")
+        self.spectral_alpha = float(getattr(args, "spectral_alpha", 0.5))
+        self.spectral_rho = float(getattr(args, "spectral_rho", 1.0))
+        self.rho_init = float(getattr(args, "rho_init", 0.25))
+        self.residual_lambda = float(getattr(args, "residual_lambda", 0.5))
+        self.use_asr_v3 = getattr(args, "use_asr_v3", False)
+        self.residual_energy_ratio = float(getattr(args, "residual_energy_ratio", 0.8))
+        if self.use_asr_v3 and not 0.0 < self.residual_energy_ratio <= 1.0:
+            raise ValueError("residual_energy_ratio must be in (0, 1]")
+        num_refine = getattr(args, "num_refine", None)
+        if num_refine is None:
+            num_refine = max(int(getattr(args, "num_stages", 1)) - 1, 0)
+        self.num_refine = int(num_refine)
+        self.num_asr_workers = self.num_refine + 1
+        self.num_bridges = self.num_asr_workers if self.use_asr else len(args.smoothed_factors) + 1
         
         self.base_models = nn.ModuleList([BaseMapping(args, seq_len=self.linear_history_len, pred_len=self.pred_len) for i in range(self.num_bridges)])
         self.decompsitions = nn.ModuleList([series_decomp(i) for i in self.smoothed_factors])
         if self.use_asr:
-            self.spectral_decomposer = AdaptiveSpectralDecomposer(self.num_stages)
-            self.spectral_guidance = SpectralGuidanceEncoder(
-                self.seq_len, self.pred_len, self.num_vars, self.num_stages
-            )
+            self.spectral_decomposer = AdaptiveSpectralDecomposer(max(self.num_asr_workers, 1))
+            if self.use_asg:
+                self.spectral_guidance = AdaptiveSpectralGuidanceEncoder(
+                    self.seq_len,
+                    self.pred_len,
+                    self.num_vars,
+                    mode=self.asg_mode,
+                    spectral_alpha=self.spectral_alpha,
+                    spectral_rho=self.spectral_rho,
+                    rho_init=self.rho_init,
+                )
+                if self.asg_mode == "residual_safe":
+                    self.base_spectral_guidance = SpectralGuidanceEncoder(
+                        self.seq_len, self.pred_len, self.num_vars, 1
+                    )
+            else:
+                self.spectral_guidance = SpectralGuidanceEncoder(
+                    self.seq_len, self.pred_len, self.num_vars, 1
+                )
         
         if args.u_net_type == "v0":
             self.u_nets = nn.ModuleList([My_DiffusionUnet_v0(args, self.num_vars, self.seq_len, self.pred_len, net_id=i) for i in range(self.num_bridges)])
@@ -496,25 +527,41 @@ class Model(nn.Module):
         x_past = x_enc_i
         x_future = x_dec_i[:, -self.pred_len:, :]
 
-        target_components = self.spectral_decomposer(x_future, self.num_stages)
-        history_components = self.spectral_decomposer(x_past, self.num_stages)
+        c_s = self._asr_spectral_guidance(x_past)
+        x_target = x_future.permute(0, 2, 1)
+        x_history = x_past.permute(0, 2, 1)
 
-        prev_sum = torch.zeros_like(x_future).permute(0, 2, 1)
+        prev_hat = torch.zeros_like(x_target)
         losses = []
-        for stage_id in range(self.num_stages):
-            target_i = target_components[stage_id].permute(0, 2, 1)
-            guidance_i = self.spectral_guidance(history_components, stage_id)
-            cond = torch.cat([x_past.permute(0, 2, 1), prev_sum.detach() + guidance_i], dim=-1)
-            mask = torch.ones((target_i.size(0), self.num_vars, self.pred_len), device=self.device)
-            loss_i = self.diffusion_workers[stage_id].train_forward(
-                target_i, prev_sum, mask=mask, condition=cond, ar_init=None,
-                return_mean=return_mean
+        for stage_id in range(self.num_asr_workers):
+            if stage_id == 0:
+                stage_target = x_target
+                cond_future = c_s
+            else:
+                stage_target = x_target - prev_hat.detach()
+                if self.use_asr_v3:
+                    stage_target = self._select_residual_spectrum(stage_target)
+                cond_future = prev_hat.detach() + c_s
+
+            cond = torch.cat([x_history, cond_future], dim=-1)
+            mask = torch.ones((stage_target.size(0), self.num_vars, self.pred_len), device=self.device)
+            loss_i, pred_i = self.diffusion_workers[stage_id].train_forward(
+                stage_target, cond_future, mask=mask, condition=cond, ar_init=None,
+                return_mean=return_mean, return_pred=True
             )
             losses.append(loss_i)
-            prev_sum = prev_sum + target_i.detach()
+            if stage_id == 0:
+                prev_hat = pred_i.detach()
+            else:
+                prev_hat = prev_hat + pred_i.detach()
 
         if return_mean:
-            return torch.stack(losses).sum()
+            total_loss = torch.stack(losses).mean()
+            if self.use_asg and self.lambda_gate > 0:
+                gate_loss = self.spectral_guidance.gate_loss()
+                if gate_loss is not None:
+                    total_loss = total_loss + self.lambda_gate * gate_loss
+            return total_loss
         if meta_weights is not None:
             losses = torch.stack(losses).reshape(-1)
             return sum(w * losses[i] for i, w in enumerate(meta_weights))
@@ -528,7 +575,7 @@ class Model(nn.Module):
             x_enc_i = x_enc
 
         x_past = x_enc_i
-        history_components = self.spectral_decomposer(x_past, self.num_stages)
+        c_s = self._asr_spectral_guidance(x_past)
 
         B, nF, nL = np.shape(x_past)[0], self.num_vars, self.pred_len
         if self.args.features in ['MS']:
@@ -537,12 +584,17 @@ class Model(nn.Module):
 
         all_outs = []
         for _ in range(self.args.sample_times):
-            prev_sum = torch.zeros((B, nF, nL), device=self.device)
-            for stage_id in range(self.num_stages):
-                guidance_i = self.spectral_guidance(history_components, stage_id)
-                if guidance_i.size(1) != nF:
-                    guidance_i = guidance_i[:, -nF:, :]
-                cond = torch.cat([x_past.permute(0, 2, 1)[:, -nF:, :], prev_sum + guidance_i], dim=-1)
+            current_prediction = torch.zeros((B, nF, nL), device=self.device)
+            guidance = c_s
+            if guidance.size(1) != nF:
+                guidance = guidance[:, -nF:, :]
+
+            for stage_id in range(self.num_asr_workers):
+                if stage_id == 0:
+                    cond_future = guidance
+                else:
+                    cond_future = current_prediction + guidance
+                cond = torch.cat([x_past.permute(0, 2, 1)[:, -nF:, :], cond_future], dim=-1)
                 mask = torch.ones((B, nF, nL), device=self.device)
 
                 if self.args.type_sampler == "none":
@@ -564,15 +616,63 @@ class Model(nn.Module):
                         eta=0.,
                         x_T=start_code,
                     )
-                prev_sum = prev_sum + stage_out
+                if stage_id == 0:
+                    current_prediction = stage_out
+                else:
+                    current_prediction = current_prediction + stage_out
 
-            outs_i = prev_sum.permute(0, 2, 1).to(self.device)
+            outs_i = current_prediction.permute(0, 2, 1).to(self.device)
             outs_i = self.rev(outs_i, 'denorm') if self.args.use_window_normalization else outs_i
             all_outs.append(outs_i)
 
         outputs = torch.stack(all_outs, dim=0).mean(0)
         f_dim = -1 if self.args.features == 'MS' else 0
         return outputs[:, -self.args.pred_len:, f_dim:]
+
+    def _asr_spectral_guidance(self, x_past):
+        if self.use_asg:
+            if self.asg_mode == "residual_safe":
+                history_components = self.spectral_decomposer(x_past, max(self.num_asr_workers, 1))
+                dominant_component = history_components[0]
+                c_base = self.base_spectral_guidance(dominant_component)
+                c_safe = self.spectral_guidance(x_past)
+                return c_base + self.residual_lambda * (c_safe - c_base)
+            return self.spectral_guidance(x_past)
+
+        # Guidance is generated from history only. For residual ASR, use the
+        # dominant historical energy component as one shared spectral condition.
+        history_components = self.spectral_decomposer(x_past, max(self.num_asr_workers, 1))
+        dominant_component = history_components[0]
+        return self.spectral_guidance(dominant_component)
+
+    def reset_spectral_gate_weight_stats(self):
+        if self.use_asg and hasattr(self.spectral_guidance, "reset_gate_weight_stats"):
+            self.spectral_guidance.reset_gate_weight_stats()
+
+    def save_spectral_gate_weights(self, folder_path):
+        if self.use_asg and hasattr(self.spectral_guidance, "save_average_gate_weights"):
+            return self.spectral_guidance.save_average_gate_weights(
+                os.path.join(folder_path, "spectral_gate_weights.csv")
+            )
+        return None
+
+    def _select_residual_spectrum(self, residual):
+        spectrum = torch.fft.rfft(residual, dim=-1)
+        energy = spectrum.abs().pow(2)
+        sorted_energy, sorted_idx = torch.sort(energy, dim=-1, descending=True)
+        total_energy = sorted_energy.sum(dim=-1, keepdim=True)
+        target_energy = total_energy * self.residual_energy_ratio
+        cumulative_energy = torch.cumsum(sorted_energy, dim=-1)
+
+        keep_count = (cumulative_energy < target_energy).sum(dim=-1, keepdim=True) + 1
+        keep_count = torch.where(total_energy > 0, keep_count, torch.zeros_like(keep_count))
+        freq_rank = torch.arange(energy.size(-1), device=residual.device).view(1, 1, -1)
+        sorted_mask = freq_rank < keep_count
+        mask = torch.zeros_like(sorted_mask, dtype=torch.bool)
+        mask.scatter_(-1, sorted_idx, sorted_mask)
+
+        selected_spectrum = spectrum * mask.to(spectrum.dtype)
+        return torch.fft.irfft(selected_spectrum, n=residual.size(-1), dim=-1)
      
     
 

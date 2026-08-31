@@ -179,7 +179,7 @@ class Diffusion_Worker(nn.Module):
         return (extract_into_tensor(self.sqrt_alphas_cumprod, t, x_start.shape) * x_start +
                 extract_into_tensor(self.sqrt_one_minus_alphas_cumprod, t, x_start.shape) * noise)
 
-    def train_forward(self, x0, x1, mask=None, condition=None, ar_init=None, return_mean=True):
+    def train_forward(self, x0, x1, mask=None, condition=None, ar_init=None, return_mean=True, return_pred=False):
         
         x = x0
         cond_ts = condition
@@ -196,6 +196,7 @@ class Diffusion_Worker(nn.Module):
         x_k = self.q_sample(x_start=x, t=t, noise=noise)
        
         model_out = self.net(x_k, t, cond=condition, ar_init=ar_init, future_gt=x0, mask=None)
+        pred_x0 = model_out
         
         if self.parameterization == "noise":
             target = noise 
@@ -227,6 +228,10 @@ class Diffusion_Worker(nn.Module):
             elif self.args.opt_loss_type == "smape":
                 criterion = smape_loss()
                 loss = criterion(model_out[:,:,:], target[:,:,:])
+        if return_pred:
+            if self.parameterization != "x_start":
+                raise NotImplementedError("return_pred currently requires x_start parameterization")
+            return loss, pred_x0
         return loss
 
 

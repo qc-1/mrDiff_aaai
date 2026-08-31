@@ -1,0 +1,163 @@
+\begin{thebibliography}{24}
+\providecommand{\natexlab}[1]{#1}
+
+\bibitem[{Alcaraz and Strodthoff(2023)}]{alcaraz2023sssd}
+Alcaraz, J. M.~L.; and Strodthoff, N. 2023.
+\newblock Diffusion-Based Time Series Imputation and Forecasting with
+  Structured State Space Models.
+\newblock \emph{Transactions on Machine Learning Research}.
+
+\bibitem[{Cao et~al.(2024)Cao, Ye, Zhang, and Liu}]{cao2024timedit}
+Cao, D.; Ye, W.; Zhang, Y.; and Liu, Y. 2024.
+\newblock {TimeDiT}: General-Purpose Diffusion Transformers for Time Series
+  Foundation Model.
+\newblock arXiv:2409.02322.
+
+\bibitem[{Challu et~al.(2023)Challu, Olivares, Oreshkin, Garza,
+  Mergenthaler-Canseco, and Dubrawski}]{challu2023nhits}
+Challu, C.; Olivares, K.~G.; Oreshkin, B.~N.; Garza, F.; Mergenthaler-Canseco,
+  M.; and Dubrawski, A. 2023.
+\newblock NHITS: Neural Hierarchical Interpolation for Time Series Forecasting.
+\newblock In \emph{Proceedings of the AAAI Conference on Artificial
+  Intelligence}.
+
+\bibitem[{Fan et~al.(2022)Fan, Zheng, Yi, Cao, Fu, Bian, and
+  Liu}]{fan2022depts}
+Fan, W.; Zheng, S.; Yi, X.; Cao, W.; Fu, Y.; Bian, J.; and Liu, T.-Y. 2022.
+\newblock DEPTS: Deep Expansion Learning for Periodic Time Series Forecasting.
+\newblock In \emph{International Conference on Learning Representations}.
+
+\bibitem[{Feng et~al.(2024)Feng, Miao, Zhang, and Zhao}]{feng2024ldt}
+Feng, S.; Miao, C.; Zhang, Z.; and Zhao, P. 2024.
+\newblock Latent Diffusion Transformer for Probabilistic Time Series
+  Forecasting.
+\newblock In \emph{Proceedings of the AAAI Conference on Artificial
+  Intelligence}, volume~38, 11979--11987.
+
+\bibitem[{Ho, Jain, and Abbeel(2020)}]{ho2020ddpm}
+Ho, J.; Jain, A.; and Abbeel, P. 2020.
+\newblock Denoising Diffusion Probabilistic Models.
+\newblock In \emph{Advances in Neural Information Processing Systems},
+  volume~33, 6840--6851.
+
+\bibitem[{Ho and Salimans(2022)}]{ho2022classifierfree}
+Ho, J.; and Salimans, T. 2022.
+\newblock Classifier-Free Diffusion Guidance.
+\newblock arXiv:2207.12598.
+
+\bibitem[{Lai et~al.(2018)Lai, Chang, Yang, and Liu}]{lai2018lstnet}
+Lai, G.; Chang, W.-C.; Yang, Y.; and Liu, H. 2018.
+\newblock Modeling Long- and Short-Term Temporal Patterns with Deep Neural
+  Networks.
+\newblock In \emph{The 41st International ACM SIGIR Conference on Research and
+  Development in Information Retrieval}, 95--104.
+
+\bibitem[{Li et~al.(2022)Li, Lu, Wang, and Dou}]{li2022d3vae}
+Li, Y.; Lu, X.; Wang, Y.; and Dou, D. 2022.
+\newblock Generative Time Series Forecasting with Diffusion, Denoise, and
+  Disentanglement.
+\newblock In \emph{Advances in Neural Information Processing Systems}.
+
+\bibitem[{Liu et~al.(2024)Liu, Yang, Li, and Hong}]{liu2024ratd}
+Liu, J.; Yang, L.; Li, H.; and Hong, S. 2024.
+\newblock Retrieval-Augmented Diffusion Models for Time Series Forecasting.
+\newblock In \emph{Advances in Neural Information Processing Systems}.
+
+\bibitem[{Liu et~al.(2022)Liu, Zeng, Chen, Xu, Lai, Ma, and Xu}]{liu2022scinet}
+Liu, M.; Zeng, A.; Chen, M.; Xu, Z.; Lai, Q.; Ma, L.; and Xu, Q. 2022.
+\newblock SCINet: Time Series Modeling and Forecasting with Sample Convolution
+  and Interaction.
+\newblock In \emph{Advances in Neural Information Processing Systems}.
+
+\bibitem[{Rasul et~al.(2021)Rasul, Seward, Schuster, and
+  Vollgraf}]{rasul2021timegrad}
+Rasul, K.; Seward, C.; Schuster, I.; and Vollgraf, R. 2021.
+\newblock Autoregressive Denoising Diffusion Models for Multivariate
+  Probabilistic Time Series Forecasting.
+\newblock In \emph{Proceedings of the 38th International Conference on Machine
+  Learning}, 8857--8868.
+
+\bibitem[{Shen, Chen, and Kwok(2024)}]{shen2024mrdiff}
+Shen, L.; Chen, W.; and Kwok, J. 2024.
+\newblock Multi-Resolution Diffusion Models for Time Series Forecasting.
+\newblock In \emph{International Conference on Learning Representations}.
+
+\bibitem[{Shen and Kwok(2023)}]{shen2023timediff}
+Shen, L.; and Kwok, J.~T. 2023.
+\newblock Non-Autoregressive Conditional Diffusion Models for Time Series
+  Prediction.
+\newblock In \emph{Proceedings of the 40th International Conference on Machine
+  Learning}, 31016--31029.
+
+\bibitem[{Song et~al.(2021)Song, Sohl-Dickstein, Kingma, Kumar, Ermon, and
+  Poole}]{song2021sde}
+Song, Y.; Sohl-Dickstein, J.; Kingma, D.~P.; Kumar, A.; Ermon, S.; and Poole,
+  B. 2021.
+\newblock Score-Based Generative Modeling through Stochastic Differential
+  Equations.
+\newblock In \emph{International Conference on Learning Representations}.
+
+\bibitem[{Tashiro et~al.(2021)Tashiro, Song, Song, and Ermon}]{tashiro2021csdi}
+Tashiro, Y.; Song, J.; Song, Y.; and Ermon, S. 2021.
+\newblock CSDI: Conditional Score-Based Diffusion Models for Probabilistic Time
+  Series Imputation.
+\newblock In \emph{Advances in Neural Information Processing Systems},
+  volume~34, 24804--24816.
+
+\bibitem[{Wu et~al.(2023)Wu, Hu, Liu, Zhou, Wang, and Long}]{wu2023timesnet}
+Wu, H.; Hu, T.; Liu, Y.; Zhou, H.; Wang, J.; and Long, M. 2023.
+\newblock TimesNet: Temporal 2D-Variation Modeling for General Time Series
+  Analysis.
+\newblock In \emph{International Conference on Learning Representations}.
+
+\bibitem[{Wu et~al.(2021)Wu, Xu, Wang, and Long}]{wu2021autoformer}
+Wu, H.; Xu, J.; Wang, J.; and Long, M. 2021.
+\newblock Autoformer: Decomposition Transformers with Auto-Correlation for
+  Long-Term Series Forecasting.
+\newblock In \emph{Advances in Neural Information Processing Systems},
+  volume~34, 22419--22430.
+
+\bibitem[{Ye, Xu, and Gui(2025)}]{ye2025nsdiff}
+Ye, W.; Xu, Z.; and Gui, N. 2025.
+\newblock {Non-Stationary Diffusion} for Probabilistic Time Series Forecasting.
+\newblock In \emph{Proceedings of the 42nd International Conference on Machine
+  Learning}.
+
+\bibitem[{Yuan and Qiao(2024)}]{yuan2024diffusionts}
+Yuan, X.; and Qiao, Y. 2024.
+\newblock Diffusion-TS: Interpretable Diffusion for General Time Series
+  Generation.
+\newblock In \emph{International Conference on Learning Representations}.
+
+\bibitem[{Zeng et~al.(2023)Zeng, Chen, Zhang, and Xu}]{zeng2023linear}
+Zeng, A.; Chen, M.; Zhang, L.; and Xu, Q. 2023.
+\newblock Are Transformers Effective for Time Series Forecasting?
+\newblock In \emph{Proceedings of the AAAI Conference on Artificial
+  Intelligence}.
+
+\bibitem[{Zhou et~al.(2021)Zhou, Zhang, Peng, Zhang, Li, Xiong, and
+  Zhang}]{zhou2021informer}
+Zhou, H.; Zhang, S.; Peng, J.; Zhang, S.; Li, J.; Xiong, H.; and Zhang, W.
+  2021.
+\newblock Informer: Beyond Efficient Transformer for Long Sequence Time-Series
+  Forecasting.
+\newblock In \emph{Proceedings of the AAAI Conference on Artificial
+  Intelligence}.
+
+\bibitem[{Zhou et~al.(2022{\natexlab{a}})Zhou, Ma, Wang, Wen, Sun, Yao, Yin,
+  and Jin}]{zhou2022film}
+Zhou, T.; Ma, Z.; Wang, X.; Wen, Q.; Sun, L.; Yao, T.; Yin, W.; and Jin, R.
+  2022{\natexlab{a}}.
+\newblock FiLM: Frequency Improved Legendre Memory Model for Long-Term Time
+  Series Forecasting.
+\newblock In \emph{Advances in Neural Information Processing Systems}.
+
+\bibitem[{Zhou et~al.(2022{\natexlab{b}})Zhou, Ma, Wen, Wang, Sun, and
+  Jin}]{zhou2022fedformer}
+Zhou, T.; Ma, Z.; Wen, Q.; Wang, X.; Sun, L.; and Jin, R. 2022{\natexlab{b}}.
+\newblock FEDformer: Frequency Enhanced Decomposed Transformer for Long-Term
+  Series Forecasting.
+\newblock In \emph{Proceedings of the 39th International Conference on Machine
+  Learning}, 27268--27286.
+
+\end{thebibliography}

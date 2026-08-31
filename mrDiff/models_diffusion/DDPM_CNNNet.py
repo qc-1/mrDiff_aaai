@@ -229,7 +229,13 @@ class My_DiffusionUnet_v0(nn.Module):
         self.net_id = net_id
         self.smoothed_factors = args.smoothed_factors 
         self.use_asr = getattr(args, "use_asr", False)
-        self.num_bridges = args.num_stages if self.use_asr else len(self.smoothed_factors) + 1
+        if self.use_asr:
+            num_refine = getattr(args, "num_refine", None)
+            if num_refine is None:
+                num_refine = max(int(getattr(args, "num_stages", 1)) - 1, 0)
+            self.num_bridges = int(num_refine) + 1
+        else:
+            self.num_bridges = len(self.smoothed_factors) + 1
 
         self.dim_diff_step = args.ddpm_dim_diff_steps
         time_embed_dim = self.dim_diff_step

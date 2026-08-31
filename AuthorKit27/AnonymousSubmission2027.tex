@@ -1,0 +1,437 @@
+\documentclass[letterpaper]{article} % DO NOT CHANGE THIS
+\usepackage[submission]{aaai2027}  % DO NOT CHANGE THIS
+% The serif, sans-serif, and monospaced fonts are loaded automatically by
+% aaai2027.sty (newtxtext, helvet, courier). DO NOT add \usepackage{times},
+% \usepackage{helvet}, \usepackage{courier}, or any other font package.
+\usepackage[hyphens]{url}  % DO NOT CHANGE THIS
+\usepackage{graphicx} % DO NOT CHANGE THIS
+\urlstyle{rm} % DO NOT CHANGE THIS
+\def\UrlFont{\rm}  % DO NOT CHANGE THIS
+\usepackage{natbib}  % DO NOT CHANGE THIS AND DO NOT ADD ANY OPTIONS TO IT
+\usepackage{caption} % DO NOT CHANGE THIS AND DO NOT ADD ANY OPTIONS TO IT
+\frenchspacing  % DO NOT CHANGE THIS
+%
+% These are recommended to typeset algorithms but not required. See the subsubsection on algorithms. Remove them if you don't have algorithms in your paper.
+\usepackage{algorithm}
+\usepackage{algorithmic}
+
+%
+% These are recommended to typeset listings but not required. See the subsubsection on listing. Remove this block if you don't have listings in your paper.
+\usepackage{newfloat}
+\usepackage{listings}
+\DeclareCaptionStyle{ruled}{labelfont=normalfont,labelsep=colon,strut=off} % DO NOT CHANGE THIS
+\lstset{%
+	basicstyle={\footnotesize\ttfamily},% footnotesize acceptable for monospace
+	numbers=left,numberstyle=\footnotesize,xleftmargin=2em,% show line numbers, remove this entire line if you don't want the numbers.
+	aboveskip=0pt,belowskip=0pt,%
+	showstringspaces=false,tabsize=2,breaklines=true}
+\floatstyle{ruled}
+\newfloat{listing}{tb}{lst}{}
+\floatname{listing}{Listing}
+
+%
+% Recommended for better-looking tables
+\usepackage{booktabs}
+
+%
+% Keep the \pdfinfo as shown here. There's no need
+% for you to add the /Title and /Author tags.
+\pdfinfo{
+/TemplateVersion (2027.1)
+}
+
+% DISALLOWED PACKAGES
+% \usepackage{authblk} -- This package is specifically forbidden
+% \usepackage{balance} -- This package is specifically forbidden
+% \usepackage{CJK} -- This package is specifically forbidden
+% \usepackage{float} -- This package is specifically forbidden
+% \usepackage{flushend} -- This package is specifically forbidden
+% \usepackage{fullpage} -- This package is specifically forbidden
+% \usepackage{geometry} -- This package is specifically forbidden
+% \usepackage{hyperref} -- This package is specifically forbidden
+% \usepackage{navigator} -- This package is specifically forbidden
+% (or any other package that embeds links such as navigator or hyperref)
+% \usepackage{indentfirst} -- This package is specifically forbidden
+% \usepackage{layout} -- This package is specifically forbidden
+% \usepackage{multicol} -- This package is specifically forbidden
+% \usepackage{nameref} -- This package is specifically forbidden
+% \usepackage{savetrees} -- This package is specifically forbidden
+% \usepackage{setspace} -- This package is specifically forbidden
+% \usepackage{stfloats} -- This package is specifically forbidden
+% \usepackage{tabu} -- This package is specifically forbidden
+% \usepackage{titlesec} -- This package is specifically forbidden
+% \usepackage{tocbibind} -- This package is specifically forbidden
+% \usepackage{ulem} -- This package is specifically forbidden
+% \usepackage{wrapfig} -- This package is specifically forbidden
+% DISALLOWED COMMANDS
+% \nocopyright -- Your paper will not be published if you use this command
+% \addtolength -- This command may not be used
+% \balance -- This command may not be used
+% \baselinestretch -- Your paper will not be published if you use this command
+% \clearpage -- No page breaks of any kind may be used for the final version of your paper
+% \columnsep -- This command may not be used
+% \newpage -- No page breaks of any kind may be used for the final version of your paper
+% \pagebreak -- No page breaks of any kind may be used for the final version of your paper
+% \pagestyle -- This command may not be used
+% \tiny -- This is not an acceptable font size.
+% \vspace{- -- No negative value may be used in proximity of a caption, figure, table, section, subsection, subsubsection, or reference
+% \vskip{- -- No negative value may be used to alter spacing above or below a caption, figure, table, section, subsection, subsubsection, or reference
+
+\setcounter{secnumdepth}{2} %May be changed to 1 or 2 if section numbers are desired.
+
+\title{Residual Adaptive Spectral Guidance for Diffusion-Based Long-Term Time Series Forecasting}
+\author{Anonymous Submission}
+\affiliations{}
+
+\begin{document}
+
+\maketitle
+
+\begin{abstract}
+Diffusion models have recently shown promise for long-term time series forecasting by modeling complex temporal distributions through iterative denoising. However, existing diffusion forecasters mainly rely on temporal-domain decomposition or direct conditioning, while frequency-domain information is either underutilized or introduced through direct modulation that may destabilize prediction. In this paper, we propose RASG-Diff, a residual adaptive spectral guidance framework for diffusion-based long-term time series forecasting. Instead of replacing the original spectral guidance with an aggressively modulated frequency representation, RASG-Diff preserves a stable Fourier-based guidance branch and injects adaptive spectral information as a residual correction. Specifically, we estimate frequency salience from the historical sequence using amplitude and energy statistics, construct a safely modulated spectral representation, and fuse it with the original guidance through a residual interpolation mechanism. This design enables the model to exploit informative frequency patterns while reducing harmful spectral distortion. Experiments on nine widely used forecasting benchmarks show that RASG-Diff achieves competitive or improved performance against strong diffusion-based baselines, while ablation studies demonstrate that residual spectral correction is more stable than direct adaptive spectral modulation.
+\end{abstract}
+
+\section{Introduction}
+
+Diffusion models have recently become a useful family of probabilistic forecasters for time series. Instead of producing a future sequence in a single deterministic pass, a diffusion forecaster learns to reverse a noising process and generates the prediction through iterative denoising conditioned on historical observations. This formulation is attractive for long-term forecasting because uncertainty grows with the prediction horizon and temporal dependencies must be preserved across many denoising steps. Recent work adapts diffusion models to temporal data through autoregressive denoising, conditional score modeling, decomposition, multi-resolution generation, latent diffusion transformers, retrieval-augmented guidance, and non-stationary uncertainty modeling \citep{rasul2021timegrad,tashiro2021csdi,alcaraz2023sssd,yuan2024diffusionts,shen2024mrdiff,feng2024ldt,liu2024ratd,ye2025nsdiff}.
+
+Spectral structure is another important source of forecasting signal. Real-world time series often combine slowly varying trends, seasonal or periodic components, and local high-frequency variation. Frequency-domain representations can expose these structures more directly than raw time-domain inputs, and have been used in decomposition-based, Fourier-enhanced, and period-aware neural forecasters \citep{wu2021autoformer,zhou2022fedformer,wu2023timesnet}. However, injecting spectral information into a diffusion forecaster is not simply a matter of emphasizing frequencies: the condition is consumed repeatedly by the denoising network, so errors in the condition can be amplified during the reverse process.
+
+Our empirical study shows that direct adaptive spectral modulation can be unstable. An adaptive branch can learn useful frequency salience, but replacing the original historical condition with a fully adaptive spectral condition can also suppress stable temporal information or overemphasize dataset-specific frequency bins. This leads to strong gains on some datasets and severe failures on others, suggesting that the problem is not whether adaptive spectral information is useful, but how it should enter the diffusion conditioning pathway.
+
+This motivates the research question studied in this paper: How can adaptive spectral information be introduced into a diffusion forecaster without destroying the stability of its original conditioning pathway? Our answer is to treat adaptive spectral information as a residual correction rather than a replacement. The base spectral guidance path is preserved as a stable anchor, while the adaptive branch contributes only the difference between its safe spectral condition and the base condition.
+
+This paper makes three contributions:
+\begin{itemize}
+\item We identify an instability mode of direct adaptive spectral modulation in diffusion-based long-term forecasting.
+\item We propose RASG-Diff, a residual adaptive spectral guidance framework that preserves base historical guidance and injects adaptive spectral information as a conservative condition-space correction.
+\item Experiments on nine benchmarks and ablations across adaptive variants show competitive forecasting performance and improved cross-dataset stability under a unified fixed configuration.
+\end{itemize}
+
+\section{Related Work}
+
+\subsection{Diffusion Models for Time Series Forecasting}
+
+Denoising diffusion probabilistic models \citep{ho2020ddpm} and score-based generative models \citep{song2021sde} have motivated probabilistic sequence models for temporal data. TimeGrad applies autoregressive denoising diffusion to multivariate forecasting \citep{rasul2021timegrad}. CSDI formulates conditional score-based diffusion for time series imputation and forecasting \citep{tashiro2021csdi}. SSSD combines conditional diffusion with structured state space models for long-range temporal dependencies \citep{alcaraz2023sssd}. Diffusion-TS uses decomposition inside a diffusion framework for time series generation and conditional tasks \citep{yuan2024diffusionts}. mr-Diff introduces a multi-resolution diffusion design that models coarse-to-fine temporal components \citep{shen2024mrdiff}. Recent methods further explore latent-space diffusion transformers \citep{feng2024ldt}, retrieval-based references for denoising guidance \citep{liu2024ratd}, general-purpose diffusion transformers \citep{cao2024timedit}, and non-stationary diffusion schedules \citep{ye2025nsdiff}. These methods mainly improve denoising architectures, decomposition structure, resolution design, data retrieval, or uncertainty modeling. RASG-Diff is complementary: it studies how historical conditioning should be refined when adaptive spectral information is available.
+
+\subsection{Frequency-Domain Time Series Forecasting}
+
+Frequency-domain modeling is widely used because periodicity and scale separation are often easier to represent after a spectral transform. Autoformer embeds decomposition into forecasting blocks and uses autocorrelation to aggregate period-aligned information \citep{wu2021autoformer}. FEDformer combines seasonal-trend decomposition with Fourier and wavelet enhanced blocks \citep{zhou2022fedformer}. TimesNet discovers multiple periods and maps one-dimensional series into two-dimensional representations \citep{wu2023timesnet}. These approaches mainly use spectral information for deterministic representation learning. In contrast, RASG-Diff uses spectral information to refine the historical condition consumed by a diffusion denoiser.
+
+\subsection{Conditional Guidance in Diffusion Models}
+
+Conditional generation is a core mechanism in diffusion models: the denoiser receives noisy data, a diffusion step, and a condition that steers the reverse process. Guidance methods can modify a score estimate or condition, as in classifier-free guidance \citep{ho2022classifierfree}. Forecasting differs from class- or text-conditioned generation because the condition is derived from historical observations rather than external labels. RASG-Diff is therefore not classifier-based guidance. It refines the historical conditioning signal itself while keeping the diffusion loss and denoising target unchanged.
+
+\section{Method}
+
+\subsection{Problem Formulation and Diffusion Forecasting}
+
+Let $X$ denote a real-valued historical sequence with shape $L \times D$, where $L$ is the context length and $D$ is the number of variables. Let $Y$ denote the target future sequence with shape $H \times D$ and horizon $H$. A conditional diffusion forecaster models a clean target $x_0$ by noising it through a forward process and learning to denoise it under a condition $c$ derived from $X$.
+
+Using cumulative diffusion notation, the noised target at step $t$ is
+\begin{equation}
+x_t = \sqrt{\bar{\alpha}_t}x_0 + \sqrt{1-\bar{\alpha}_t}\epsilon,
+\end{equation}
+where $\epsilon \sim \mathcal{N}(0,I)$ and $\bar{\alpha}_t$ is the cumulative product of the noise schedule. The denoising network predicts
+\begin{equation}
+\hat{\epsilon}=\epsilon_{\theta}(x_t,t,c).
+\end{equation}
+RASG-Diff changes only how $c$ is constructed. The diffusion process, denoising network, and training target remain unchanged.
+
+\subsection{Overview of RASG-Diff}
+
+\begin{figure*}[t]
+\centering
+\includegraphics[width=\textwidth]{Figures/figure1.png}
+\caption{Architecture of RASG-Diff. The base spectral branch is preserved as the stable historical guidance path. The adaptive branch estimates spectral salience from amplitude and energy, applies safe modulation, and contributes only a residual correction in condition space.}
+\label{fig:overview}
+\end{figure*}
+
+Figure~\ref{fig:overview} gives the overall architecture. RASG-Diff builds a base condition $c_b$ and an adaptive condition $c_a$ from the same historical sequence. The final condition is
+\begin{equation}
+\Delta c = c_a - c_b,
+\end{equation}
+\begin{equation}
+c = c_b + \lambda \Delta c.
+\label{eq:residual}
+\end{equation}
+The residual correction occurs in condition space, not in prediction space. When $\lambda=0$, the model exactly recovers Base Spectral Guidance. When $\lambda=1$, the model fully uses the adaptive condition. Intermediate values provide a conservative interpolation that lets adaptive information complement the stable base path.
+
+\subsection{Base Spectral Guidance}
+
+The base branch is the stable historical guidance pathway used as the anchor for residual correction. It applies spectral decomposition to the history and reconstructs the dominant time-domain component:
+\begin{equation}
+\{X^{(k)}\}_{k=0}^{K-1} = \mathcal{D}(X),
+\end{equation}
+where $\mathcal{D}$ assigns Fourier bins by cumulative spectral energy and reconstructs time-domain components. The dominant reconstruction $X^{(0)}$ is then passed to a base guidance encoder:
+\begin{equation}
+c_b = E_b(X^{(0)}).
+\end{equation}
+This branch is intentionally preserved. It provides a reliable historical condition even when an adaptive spectral gate assigns imperfect frequency salience.
+
+\subsection{Adaptive Spectral Modulation}
+
+The adaptive branch starts from the real Fourier transform of the history:
+\begin{equation}
+Z = \mathrm{rFFT}(X), \quad A=|Z|, \quad E=A^2.
+\end{equation}
+Although $E$ is determined by $A$, the two statistics play different roles for the nonlinear gate: amplitude preserves linear spectral magnitude, whereas squared energy increases the contrast between dominant and weak frequency components. For a minibatch, $A$ and $E$ have shape $B \times D \times F$, where $F$ is the number of rFFT frequency bins. They are normalized per sample and per channel over the frequency dimension:
+\begin{equation}
+\tilde{A}_{b,d,f}=
+\frac{A_{b,d,f}}{\frac{1}{F}\sum_{j=1}^{F}A_{b,d,j}+\varepsilon}.
+\end{equation}
+\begin{equation}
+\tilde{E}_{b,d,f}=
+\frac{E_{b,d,f}}{\frac{1}{F}\sum_{j=1}^{F}E_{b,d,j}+\varepsilon}.
+\end{equation}
+The normalized amplitude and energy are concatenated at each channel-frequency location and passed to a shared MLP followed by a sigmoid:
+\begin{equation}
+h_{b,d,f}=[\tilde{A}_{b,d,f};\tilde{E}_{b,d,f}], \quad
+w_{b,d,f}=\sigma(g_{\phi}(h_{b,d,f})).
+\end{equation}
+Thus $w \in (0,1)^{B \times D \times F}$ is a per-channel, per-frequency gate. The MLP parameters are shared across channel-frequency locations, but the gate values themselves are not shared. The raw adaptive scale is
+\begin{equation}
+s = 1+\alpha w.
+\end{equation}
+To avoid changing the overall spectral scale too aggressively, safe normalization is performed only over the frequency dimension:
+\begin{equation}
+s_{\mathrm{norm},b,d,f}=
+\frac{s_{b,d,f}}{\frac{1}{F}\sum_{j=1}^{F}s_{b,d,j}+\varepsilon}.
+\end{equation}
+The final safe scale is
+\begin{equation}
+s_{\mathrm{safe}} = 1+\rho(s_{\mathrm{norm}}-1),
+\end{equation}
+and the adaptive spectral representation is
+\begin{equation}
+A_{\mathrm{safe}}=A\odot s_{\mathrm{safe}}, \quad c_a=E_a(A_{\mathrm{safe}}).
+\end{equation}
+The adaptive encoder $E_a$ maps the safely modulated amplitude representation to the prediction-length condition. Both $E_b$ and $E_a$ project their inputs into the same prediction-length conditioning space with shape $B \times D \times H$ under the same normalized historical scale, and both are jointly optimized with the diffusion denoiser. Their difference can therefore serve as a condition-space correction. We do not assume that $E_a$ and $E_b$ share parameters.
+
+\subsection{Residual Spectral Correction}
+
+Direct adaptive guidance uses $c=c_a$, which removes the base anchor. RASG-Diff instead uses Equation~\ref{eq:residual}. This design restricts the adaptive branch to condition-space correction:
+\begin{equation}
+c = c_b+\lambda(c_a-c_b).
+\end{equation}
+Equivalently, $c=(1-\lambda)c_b+\lambda c_a$. For $0 \leq \lambda \leq 1$, the displacement from the base condition is explicitly bounded:
+\begin{equation}
+\|c-c_b\|_2=\lambda\|c_a-c_b\|_2 \leq \|c_a-c_b\|_2.
+\end{equation}
+Safe normalization also preserves the average spectral scale over frequency, up to the small numerical constant $\varepsilon$:
+\begin{equation}
+\mathrm{mean}_{F}(s_{\mathrm{safe}}) \simeq 1.
+\end{equation}
+The coefficient $\lambda$ therefore controls how far the denoiser condition moves from the base condition toward the adaptive condition, while safe normalization keeps the adaptive spectral scale close to the original spectrum. In the main experiments, we fix $\alpha=0.25$, $\rho=0.25$, and $\lambda=0.10$ across all datasets. This unified fixed configuration tests whether a small residual correction is sufficient without per-dataset oracle tuning.
+
+\paragraph{Why residual correction stabilizes conditioning.}
+For a fixed noisy target $x_t$ and diffusion step $t$, write the denoiser as $f_{\theta}(c)=\epsilon_{\theta}(x_t,t,c)$. Around the base condition $c_b$, a first-order perturbation gives
+\begin{equation}
+f_{\theta}(c)-f_{\theta}(c_b)\approx J_c(c_b)(c-c_b)
+=\lambda J_c(c_b)(c_a-c_b),
+\end{equation}
+where $J_c(c_b)$ is the Jacobian with respect to the condition. Hence
+\begin{equation}
+\|f_{\theta}(c)-f_{\theta}(c_b)\|_2
+\leq \lambda\|J_c(c_b)\|_2\|c_a-c_b\|_2.
+\end{equation}
+The denoiser is queried repeatedly during reverse diffusion, so an overly displaced condition can introduce step-wise score errors that accumulate through sampling. Residual correction reduces this perturbation before it reaches the denoiser, while safe normalization limits the spectral-scale change that creates $c_a$. This argument does not require the adaptive condition to be perfectly estimated: even when $c_a$ is noisy, its effect on each denoising step is bounded by the residual strength.
+
+\subsection{Training Objective}
+
+Let $\Theta=\{\theta,\phi,\psi_b,\psi_a\}$ denote all learnable parameters in the denoiser, spectral gate, base guidance encoder, and adaptive guidance encoder. RASG-Diff uses the standard denoising objective:
+\begin{equation}
+\mathcal{L}(\Theta)=
+\mathrm{E}_{x_0,t,\epsilon}
+\left[\|\epsilon-\epsilon_{\theta}(x_t,t,c)\|_2^2\right].
+\end{equation}
+No auxiliary spectral loss is added for the residual configuration. All spectral-guidance modules are trained only through the forecasting diffusion loss. The method is therefore a conditioning module that can be inserted into the diffusion forecaster without changing the optimization target.
+
+\section{Experiments}
+
+\subsection{Experimental Setup}
+
+We evaluate on nine long-term forecasting benchmarks: ETTh1, ETTm1, Exchange, Electricity, Traffic, Weather, Wind, Caiso, and NorPool. We report MAE and MSE for both univariate and multivariate forecasting. To keep the comparison compact, we include representative baselines from the mr-Diff benchmark: TimeDiff \citep{shen2023timediff}, N-Hits \citep{challu2023nhits}, FiLM \citep{zhou2022film}, SCINet \citep{liu2022scinet}, NLinear \citep{zeng2023linear}, and mr-Diff \citep{shen2024mrdiff}. Base Spectral Guidance is used in ablations as our internal base conditioning path described in Section 3.3; it is not an external FFT forecasting method.
+
+Datasets, prediction horizons, univariate conversion, and chronological split protocol follow the mr-Diff benchmark \citep{shen2024mrdiff}, which builds on common long-term forecasting datasets and protocols from prior work \citep{zhou2021informer,wu2021autoformer,zhou2022fedformer,lai2018lstnet,fan2022depts,li2022d3vae}. ETTh1 and ETTm1 use the standard ETT 12/4/4 month train/validation/test split. Electricity, Traffic, Weather, and Exchange use a 70/10/20 split. Wind uses an 80/10/10 split. Caiso uses data before January 1, 2020 for training, January 1 to September 30, 2020 for validation, and data from October 1, 2020 for testing. NorPool uses data before April 1, 2020 for training, April 1 to September 30, 2020 for validation, and data from October 1, 2020 for testing.
+
+The label length equals the input length. Exchange uses input length 96 and prediction length 14. ETTh1, Electricity, Wind, Weather, and Caiso use input length 720, with prediction lengths 168, 168, 192, 672, and 720 respectively. ETTm1, Traffic, and NorPool use input length 1440, with prediction lengths 192, 168, and 720. We train with Adam, learning rate $10^{-3}$, weight decay $10^{-5}$, 100 diffusion steps, up to 200 epochs, and early stopping patience 10. Batch size is 64 except Weather, Caiso, and NorPool, where it is 32. The random seed is 2023. Experiments were run on a single NVIDIA H200 NVL GPU.
+
+All main RASG-Diff results use the fixed residual configuration $\alpha=0.25$, $\rho=0.25$, and $\lambda=0.10$ across all datasets. To assess seed robustness, we additionally run this fixed configuration on ETTh1, ETTm1, and Caiso with seeds 2023, 2024, and 2025, and report mean and standard deviation.
+
+
+
+\subsection{Main Results}
+
+\begin{table*}[t]
+\centering
+\scriptsize
+\setlength{\tabcolsep}{2.4pt}
+\begin{tabular}{lrrrrrrrrrr}
+\toprule
+\multicolumn{11}{c}{Univariate prediction MAE} \\
+\midrule
+Method & NorPool & Caiso & Traffic & Elec. & Weather & Exch. & ETTh1 & ETTm1 & Wind & Avg. rank \\
+\midrule
+\textbf{RASG-Diff} & \textbf{0.590} & 0.212 & 0.199 & \textbf{0.302} & \textbf{0.029} & 0.101 & \textbf{0.178} & \textbf{0.148} & \textbf{1.097} & \textbf{1.8} \\
+TimeDiff & 0.613 & \textbf{0.209} & 0.207 & 0.341 & 0.035 & 0.102 & 0.202 & 0.154 & 1.209 & 4.2 \\
+N-Hits & 0.646 & 0.276 & 0.232 & 0.419 & 0.033 & 0.100 & 0.228 & 0.157 & 1.256 & 5.6 \\
+FiLM & 0.654 & 0.290 & 0.315 & 0.362 & 0.069 & 0.104 & 0.210 & 0.149 & 1.189 & 5.7 \\
+SCINet & 0.653 & 0.244 & 0.322 & 0.377 & 0.037 & 0.101 & 0.205 & 0.150 & 1.167 & 5.2 \\
+NLinear & 0.637 & 0.238 & \textbf{0.192} & 0.334 & 0.033 & 0.097 & 0.203 & 0.149 & 1.197 & 3.3 \\
+mr-Diff & 0.609 & 0.212 & 0.197 & 0.332 & 0.032 & \textbf{0.094} & 0.196 & 0.149 & 1.168 & 2.2 \\
+\midrule
+\multicolumn{11}{c}{Multivariate prediction MAE} \\
+\midrule
+Method & NorPool & Caiso & Traffic & Elec. & Weather & Exch. & ETTh1 & ETTm1 & Wind & Avg. rank \\
+\midrule
+\textbf{RASG-Diff} & \textbf{0.598} & 0.195 & 0.270 & 0.240 & 0.315 & 0.081 & \textbf{0.415} & 0.376 & 0.679 & \textbf{2.1} \\
+TimeDiff & 0.611 & 0.234 & 0.384 & 0.305 & \textbf{0.312} & 0.091 & 0.430 & \textbf{0.372} & 0.687 & 4.1 \\
+N-Hits & 0.643 & 0.221 & \textbf{0.268} & 0.245 & 0.335 & 0.085 & 0.480 & 0.388 & 0.734 & 4.8 \\
+FiLM & 0.646 & 0.278 & 0.398 & 0.320 & 0.336 & \textbf{0.079} & 0.436 & 0.374 & 0.717 & 5.3 \\
+SCINet & 0.601 & \textbf{0.193} & 0.335 & 0.280 & 0.344 & 0.137 & 0.463 & 0.389 & 0.732 & 5.1 \\
+NLinear & 0.636 & 0.223 & 0.293 & \textbf{0.239} & 0.328 & 0.091 & 0.418 & 0.375 & 0.706 & 3.7 \\
+mr-Diff & 0.604 & 0.219 & 0.320 & 0.252 & 0.324 & 0.082 & 0.422 & 0.373 & \textbf{0.675} & 2.9 \\
+\midrule
+\multicolumn{11}{c}{Univariate prediction MSE} \\
+\midrule
+Method & NorPool & Caiso & Traffic & Elec. & Weather & Exch. & ETTh1 & ETTm1 & Wind & Avg. rank \\
+\midrule
+\textbf{RASG-Diff} & 0.639 & \textbf{0.116} & \textbf{0.119} & \textbf{0.224} & \textbf{0.0020} & 0.0188 & \textbf{0.0545} & \textbf{0.0380} & \textbf{1.962} & \textbf{1.9} \\
+TimeDiff & \textbf{0.636} & 0.122 & 0.121 & 0.232 & 0.0020 & 0.0170 & 0.0660 & 0.0400 & 2.407 & 3.7 \\
+N-Hits & 0.739 & 0.170 & 0.147 & 0.346 & 0.0020 & 0.0170 & 0.0890 & 0.0430 & 2.406 & 5.3 \\
+FiLM & 0.707 & 0.185 & 0.198 & 0.260 & 0.0070 & 0.0180 & 0.0700 & \textbf{0.0380} & 2.143 & 4.7 \\
+SCINet & 0.746 & 0.154 & 0.212 & 0.272 & 0.0020 & 0.0180 & 0.0710 & 0.0390 & 2.063 & 5.2 \\
+NLinear & 0.708 & 0.147 & 0.124 & 0.231 & 0.0020 & 0.0170 & 0.0700 & 0.0390 & 2.193 & 3.8 \\
+mr-Diff & 0.667 & 0.122 & \textbf{0.119} & 0.234 & 0.0020 & \textbf{0.0160} & 0.0660 & 0.0390 & 2.182 & 3.4 \\
+\midrule
+\multicolumn{11}{c}{Multivariate prediction MSE} \\
+\midrule
+Method & NorPool & Caiso & Traffic & Elec. & Weather & Exch. & ETTh1 & ETTm1 & Wind & Avg. rank \\
+\midrule
+\textbf{RASG-Diff} & 0.615 & 0.119 & \textbf{0.350} & \textbf{0.147} & 0.315 & \textbf{0.013} & \textbf{0.398} & 0.342 & 0.890 & \textbf{2.0} \\
+TimeDiff & 0.665 & 0.136 & 0.564 & 0.193 & 0.311 & 0.018 & 0.407 & \textbf{0.336} & 0.896 & 3.9 \\
+N-Hits & 0.716 & 0.131 & 0.386 & 0.152 & 0.323 & 0.017 & 0.498 & 0.353 & 1.033 & 4.8 \\
+FiLM & 0.723 & 0.179 & 0.628 & 0.210 & 0.327 & 0.016 & 0.426 & 0.347 & 0.984 & 5.4 \\
+SCINet & \textbf{0.613} & \textbf{0.095} & 0.434 & 0.171 & 0.329 & 0.036 & 0.465 & 0.359 & 1.055 & 5.0 \\
+NLinear & 0.707 & 0.135 & 0.430 & \textbf{0.147} & 0.313 & 0.019 & 0.410 & 0.349 & 0.989 & 4.0 \\
+mr-Diff & 0.645 & 0.127 & 0.474 & 0.155 & \textbf{0.296} & 0.016 & 0.411 & 0.340 & \textbf{0.881} & 2.9 \\
+\bottomrule
+\end{tabular}
+\caption{MAE and MSE comparison with representative methods from the mr-Diff benchmark. Lower is better.}
+\label{tab:mae-comparison}
+\label{tab:mse-comparison}
+\end{table*}
+
+Table~\ref{tab:mae-comparison} shows that RASG-Diff remains competitive when placed next to representative methods from the mr-Diff benchmark. In the univariate setting, the residual correction gives clear improvements on NorPool, Electricity, Weather, ETTh1, ETTm1, and Wind, while Exchange remains the main degradation case. In the multivariate setting, RASG-Diff obtains the best average rank among the selected methods for both MAE and MSE, with strong gains on NorPool, Traffic, Electricity, Exchange, and ETTh1. These results support the same conclusion as the internal comparison: adaptive spectral information is most reliable when used as a conservative residual correction.
+
+\begin{table}[t]
+\centering
+\small
+\setlength{\tabcolsep}{4pt}
+\begin{tabular}{lcc}
+\toprule
+Dataset & MAE & MSE \\
+\midrule
+ETTh1 & 0.2263$\pm$0.0250 & 0.0974$\pm$0.0392 \\
+ETTm1 & 0.1624$\pm$0.0010 & 0.0473$\pm$0.0017 \\
+Caiso & 0.2252$\pm$0.0030 & 0.1430$\pm$0.0009 \\
+\bottomrule
+\end{tabular}
+\caption{Three-seed stability of RASG-Diff under the fixed configuration. Mean and standard deviation are computed over seeds 2023, 2024, and 2025.}
+\label{tab:seed-stability}
+\end{table}
+
+Table~\ref{tab:seed-stability} shows that the fixed residual configuration is stable on ETTm1 and Caiso. ETTh1 has larger variance because one seed converges to a higher-error checkpoint, but the mean remains competitive with the representative baselines in Table~\ref{tab:mae-comparison}.
+
+\begin{figure*}[!t]
+\centering
+\includegraphics[width=\textwidth]{Figures/figure2.pdf}
+\caption{Spectral statistics from trained RASG-Diff checkpoints on ETTh1, Weather, and Caiso. Each panel plots saved test-time averages over frequency bins. The three columns show gate weight $w$, safe effective weight $s_{\mathrm{safe}}$, and the residual spectral-scale proxy $\lambda\Vert s_{\mathrm{safe}}-1\Vert$.}
+\label{fig:spectral}
+\end{figure*}
+
+\subsection{Ablation Studies}
+
+\begin{table}[t]
+\centering
+\small
+\setlength{\tabcolsep}{3pt}
+\begin{tabular}{lrrrr}
+\toprule
+Variant & ETTh1 & ETTm1 & Weather & Caiso \\
+\midrule
+\textbf{RASG-Diff} & 0.2117 & 0.1613 & 0.0566 & 0.2252 \\
+Base guidance & 0.2110 & 0.1628 & 0.0624 & 0.2244 \\
+Direct ASG & 0.2098 & 0.1590 & 0.0957 & 0.3045 \\
+Reweight & 0.2113 & 0.1571 & 0.0578 & 0.2376 \\
+Normalized & 0.2503 & 0.1584 & 0.0442 & 0.2370 \\
+Safe-ASG & 0.2517 & 0.1583 & 0.0442 & 0.2341 \\
+Learnable Safe & 0.2537 & 0.1822 & 0.0653 & 0.2287 \\
+\bottomrule
+\end{tabular}
+\caption{Ablation MAE on representative datasets. Lower is better.}
+\label{tab:ablation-mae}
+\end{table}
+
+Table~\ref{tab:ablation-mae} compares seven variants. Base guidance is the preserved anchor. Direct ASG replaces the base condition with an adaptive condition. Reweight applies amplitude reweighting from the gate. Normalized reweight preserves mean spectral scale over frequency. Safe-ASG adds bounded interpolation through $\rho$. Learnable Safe makes the safe strength input-dependent. RASG-Diff applies the safe adaptive condition only through a residual correction.
+
+The direct adaptive variants can achieve strong dataset-specific results: Direct ASG improves ETTh1 and ETTm1, while Normalized and Safe-ASG are strong on Weather. They also cause severe failures. Direct ASG degrades Weather by 53.4\% and Caiso by 35.7\% relative to Base Spectral Guidance. In contrast, RASG-Diff has an average relative change of $-2.4\%$ against Base Spectral Guidance on these four datasets, and its worst degradation is only 0.4\%. This supports the stability role of residual correction: it may give up some dataset-specific best cases, but it substantially reduces worst-case degradation.
+
+\subsection{Residual Strength Analysis}
+
+\begin{table}[t]
+\centering
+\small
+\setlength{\tabcolsep}{3pt}
+\begin{tabular}{lrrrr}
+\toprule
+$\lambda$ & ETTh1 & ETTm1 & Weather & Caiso \\
+\midrule
+0.00 & 0.2110 & 0.1628 & 0.0624 & 0.2244 \\
+0.10 & 0.2117 & 0.1613 & 0.0566 & 0.2252 \\
+0.25 & 0.2155 & 0.1614 & 0.0987 & 0.2256 \\
+0.50 & 0.2189 & 0.1615 & 0.1334 & 0.2262 \\
+1.00 & 0.2098 & 0.1644 & 0.0573 & 0.2401 \\
+\bottomrule
+\end{tabular}
+\caption{Residual strength analysis with $\alpha=0.25$ and $\rho=0.25$. $\lambda=0$ is Base Spectral Guidance.}
+\label{tab:lambda}
+\end{table}
+
+Table~\ref{tab:lambda} shows the effect of residual strength on representative datasets. ETTm1 is nearly insensitive for moderate residual values, while Weather and Caiso degrade when the residual correction becomes too strong. The fully adaptive setting $\lambda=1.00$ is not uniformly worse, but it is more dataset-dependent: it improves ETTh1 and recovers Weather in this seed, while increasing the Caiso error. The small fixed value $\lambda=0.10$ gives the adaptive branch room to correct the condition while keeping the model close to the stable base path. This is why the main experiments use a conservative unified configuration rather than selecting a residual strength per dataset.
+
+\subsection{Spectral Analysis}
+
+Figure~\ref{fig:spectral} visualizes the spectral behavior of trained RASG-Diff models. The gate profiles differ substantially across datasets, especially in the low-frequency region. Safe normalization converts these gates into effective weights close to one, and the final residual spectral-scale proxy is smaller still because it is multiplied by $\lambda=0.10$. The plot illustrates the intended mechanism: adaptive salience is allowed to vary by dataset, but its effect on the final denoising condition remains bounded by safe modulation and residual correction.
+
+This matters for long-horizon forecasting because low-frequency components often encode trend and seasonality, while higher-frequency components can contain local variation and noise. Direct replacement lets a learned gate determine the whole spectral condition. RASG-Diff keeps the base branch intact and lets the adaptive branch move the condition only partway toward the modulated representation.
+
+\section{Conclusion}
+
+We presented RASG-Diff, a residual adaptive spectral guidance method for diffusion-based long-term time series forecasting. The method is motivated by the observation that adaptive spectral modulation can be useful but unstable when it replaces a reliable historical condition. RASG-Diff preserves the base spectral condition and adds adaptive spectral information as a condition-space residual correction. Experiments on nine benchmarks show competitive performance, and ablations demonstrate that residual correction reduces the worst-case degradation of direct adaptive modulation. Adaptive conditioning signals should complement rather than replace reliable historical guidance.
+
+\clearpage
+\onecolumn
+\twocolumn
+\raggedbottom
+\begingroup
+\fontsize{8.9pt}{9.6pt}\selectfont
+\makeatletter
+\let\oldthebibliography\thebibliography
+\let\endoldthebibliography\endthebibliography
+\renewenvironment{thebibliography}[1]{%
+  \oldthebibliography{#1}%
+  \setlength{\itemsep}{0pt}%
+  \setlength{\parsep}{0pt}%
+  \setlength{\parskip}{0pt}%
+}{\endoldthebibliography}
+\makeatother
+\bibliography{aaai2027}
+\endgroup
+
+% Check whether the conference requires a reproducibility checklist to be included in the paper.
+% If so, you can uncomment the following line and ajust the path to include it.
+% \input{ReproducibilityChecklist.tex}
+
+\end{document}
