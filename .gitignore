@@ -1,5 +1,5 @@
 # 数据集和压缩包
-*.zip
+# *.zip
 *.csv
 datasets/
 data/
