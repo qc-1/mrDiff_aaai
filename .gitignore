@@ -1,14 +1,14 @@
 # 数据集和压缩包
-*.zip
-*.csv
-datasets/
-data/
+# *.zip
+# *.csv
+# datasets/
+# data/
 
-# 模型检查点
-checkpoints/
-*.pkl
-*.pth
-*.ckpt
+# # 模型检查点
+# checkpoints/
+# *.pkl
+# *.pth
+# *.ckpt
 
 # 图片和可视化结果
 *.png
